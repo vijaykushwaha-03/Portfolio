@@ -408,12 +408,14 @@
   pointer-events: none;
   will-change: transform, opacity;
   opacity: 0;
+  visibility: hidden;
   transition: opacity 180ms var(--amicro-ease-out);
 }
 
 .amicro-cursor.is-visible .amicro-cursor__dot,
 .amicro-cursor.is-visible .amicro-cursor__ring {
   opacity: 1;
+  visibility: visible;
 }
 
 .amicro-cursor__dot {

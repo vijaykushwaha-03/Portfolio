@@ -50,14 +50,25 @@ function initWorkbench() {
   const traceBtn = $('#wb-trace-btn');
   const skTabs = $('#wb-sakuga-tabs');
   const progressWrap = $('#wb-progress-wrap');
-  const progressEl = $('#wb-progress');
   const traceDrawer = window.AmicroMorph?.initReasoningTrace?.();
 
   if (!nodesWrap || !inspector) return;
 
   let activeSystemKey = 'storm';
   let traceTimer = null;
+  let hideProgressTimer = null;
   let isTracing = false;
+  let progressEl = null;
+
+  const unmountProgress = () => {
+    clearTimeout(hideProgressTimer);
+    hideProgressTimer = null;
+    if (progressWrap) {
+      progressWrap.innerHTML = '';
+      progressWrap.hidden = true;
+    }
+    progressEl = null;
+  };
 
   const stopTrace = (keepProgress = false) => {
     clearInterval(traceTimer);
@@ -66,9 +77,8 @@ function initWorkbench() {
     traceBtn?.classList.remove('is-tracing');
     if (traceBtn) traceBtn.textContent = 'Simulate Trace';
     $$('.wb-node', nodesWrap).forEach((n) => n.classList.remove('is-active-trace'));
-    if (!keepProgress && progressWrap) {
-      progressWrap.hidden = true;
-      if (progressEl && typeof progressEl.reset === 'function') progressEl.reset();
+    if (!keepProgress) {
+      unmountProgress();
     }
   };
 
@@ -129,17 +139,6 @@ function initWorkbench() {
     if (val && SYSTEMS[val]) renderSystem(val);
   });
 
-  progressEl?.addEventListener('sakuga:done', () => {
-    if (traceBtn && typeof traceBtn.done === 'function') traceBtn.done();
-    showToast(`${activeSystemKey.toUpperCase()} trace complete`);
-    setTimeout(() => {
-      if (!isTracing && progressWrap) {
-        progressWrap.hidden = true;
-        if (typeof progressEl.reset === 'function') progressEl.reset();
-      }
-    }, 1500);
-  });
-
   traceBtn?.addEventListener('click', () => {
     if (isTracing) {
       stopTrace(false);
@@ -151,9 +150,20 @@ function initWorkbench() {
     traceBtn.classList.add('is-tracing');
     traceBtn.textContent = 'Stop Trace';
 
-    if (progressWrap && progressEl) {
+    unmountProgress();
+    if (progressWrap) {
       progressWrap.hidden = false;
-      if (typeof progressEl.reset === 'function') progressEl.reset();
+      progressEl = document.createElement('sakuga-progress');
+      progressEl.id = 'wb-progress';
+      progressEl.setAttribute('label', 'Pipeline Execution Trace');
+      progressWrap.appendChild(progressEl);
+      progressEl.addEventListener('sakuga:done', () => {
+        if (traceBtn && typeof traceBtn.done === 'function') traceBtn.done();
+        showToast(`${activeSystemKey.toUpperCase()} trace complete`);
+        hideProgressTimer = setTimeout(() => {
+          if (!isTracing) unmountProgress();
+        }, 1600);
+      });
     }
     traceDrawer?.setOpen(true);
 

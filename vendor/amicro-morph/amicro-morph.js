@@ -193,6 +193,7 @@
 
     document.addEventListener('pointermove', (e) => {
       if (e.pointerType && e.pointerType !== 'mouse') return;
+      if (e.clientX <= 0 && e.clientY <= 0) return;
       mx = e.clientX;
       my = e.clientY;
       if (!cursor.classList.contains('is-visible')) {
