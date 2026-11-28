@@ -259,10 +259,10 @@ const KB_ITEMS = [
     href: '#github-builds'
   },
   {
-    title: 'ShipTrade (CargoFluxx) — Live Maritime Container Platform',
-    category: 'PROJECT · SYS—04 · LIVE DEPLOYED',
-    keywords: 'shiptrade cargofluxx shipping container booking vercel render react vite django rest postgresql celery otp kyc bill of lading cro ai-built',
-    snippet: 'Live full-stack maritime logistics platform (cargofluxx.vercel.app) with 10-step BL workflow, React/Vite UI, and 16-app Django DRF backend.',
+    title: 'ShipTrade (CargoFluxx) — Freelance Maritime Container Platform',
+    category: 'FREELANCE PROJECT · SYS—04 · LIVE DEPLOYED',
+    keywords: 'shiptrade cargofluxx personal freelance project shipping container booking vercel render react vite django rest postgresql celery otp kyc bill of lading cro ai-built',
+    snippet: 'Personal freelance full-stack maritime logistics platform (cargofluxx.vercel.app) with 10-step BL workflow, React/Vite UI, and 16-app Django DRF backend.',
     href: '#systems'
   }
 ];
@@ -307,7 +307,7 @@ const KB_ITEMS = [
     freelance: {
       badge: 'FREELANCE & STARTUP FOUNDERS',
       headline: 'From raw idea to live AI product or SaaS MVP — built cleanly and fast.',
-      copy: 'Looking to launch a custom AI assistant, automated calling/support workflow, or full-stack web platform? I handle system architecture, APIs, database design, AI integration, and deployment — demonstrated by ShipTrade (CargoFluxx) live on Vercel & Render.',
+      copy: 'Looking to launch a custom AI assistant, automated calling/support workflow, or full-stack web platform? I handle architecture, APIs, database design, AI integration, and deployment — proven by ShipTrade (CargoFluxx), my personal freelance product running live on Vercel & Render.',
       highlights: [
         'End-to-End MVP: React + Django / FastAPI',
         'Custom RAG, Voice Agents & Workflow Automation',
