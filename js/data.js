@@ -267,5 +267,56 @@ const KB_ITEMS = [
   }
 ];
 
-  global.__VK_DATA = { SYSTEMS, KB_ITEMS };
+  const LENS_CONTENT = {
+    overview: {
+      badge: 'AT A GLANCE · FOR EVERY VISITOR',
+      headline: 'Bridging dependable backend code with practical, trustworthy AI.',
+      copy: 'From writing my first backend APIs during college to shipping production AI platforms at Vrinsoft Technology, I care about software that actually works for people — fast, honest, well-tested, and easy to maintain.',
+      highlights: [
+        '1+ Yr Production AI & Python Backend',
+        '4 Flagship Production & Live Apps',
+        '70+ Open-Source GitHub Repositories'
+      ],
+      ctaLabel: 'Jump to My Journey ↓',
+      ctaHref: '#experience'
+    },
+    recruiter: {
+      badge: 'HR & RECRUITER SNAPSHOT',
+      headline: 'Hire-ready AI / ML & Python Backend Engineer with verified production impact.',
+      copy: 'Currently an Associate JR AI / ML Developer at Vrinsoft Technology (Aug 2025–Present), following Python/Django backend training at Wisenetic Solutions (Jan–Jul 2025). Holds MCA (2025, 7.49 CGPA) & BCA (2023, 7.52 CGPA) plus OpenAI Academy & Google Cloud credentials.',
+      highlights: [
+        'Base: Ahmedabad · Open to On-Site / Hybrid / Remote',
+        'Verified Track Record: Wisenetic → Vrinsoft',
+        'Instant PDF Resume & Public Cert Links'
+      ],
+      ctaLabel: 'Inspect Experience & Education ↓',
+      ctaHref: '#experience'
+    },
+    tech: {
+      badge: 'ENGINEERING LEAD & ARCHITECT VIEW',
+      headline: 'Stateful LangGraph agents, evaluated RAG, async APIs & safe ML rollouts.',
+      copy: 'Daily stack spans FastAPI, Django DRF, Celery + Redis queues, PostgreSQL/PGVector, Qdrant hybrid search + dynamic reranking, and RAGAS/LangSmith/LangFuse telemetry — with shadow V2→V3 evaluations and rollback safeguards in production.',
+      highlights: [
+        'LangGraph · MCP · OpenAI & Local LLMs',
+        'PGVector · Qdrant · Neo4j · Redis',
+        'RAGAS · LangSmith · APM · Shadow Eval'
+      ],
+      ctaLabel: 'Explore Blueprint Workbench & Stack ↓',
+      ctaHref: '#workbench-card'
+    },
+    freelance: {
+      badge: 'FREELANCE & STARTUP FOUNDERS',
+      headline: 'From raw idea to live AI product or SaaS MVP — built cleanly and fast.',
+      copy: 'Looking to launch a custom AI assistant, automated calling/support workflow, or full-stack web platform? I handle system architecture, APIs, database design, AI integration, and deployment — demonstrated by ShipTrade (CargoFluxx) live on Vercel & Render.',
+      highlights: [
+        'End-to-End MVP: React + Django / FastAPI',
+        'Custom RAG, Voice Agents & Workflow Automation',
+        'Transparent Communication & AI-Accelerated Speed'
+      ],
+      ctaLabel: 'Start a Project Conversation ↓',
+      ctaHref: '#contact'
+    }
+  };
+
+  global.__VK_DATA = { SYSTEMS, KB_ITEMS, LENS_CONTENT };
 })(window);

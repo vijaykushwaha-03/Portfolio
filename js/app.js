@@ -1,5 +1,9 @@
 (function () {
-  const { SYSTEMS, KB_ITEMS } = window.__VK_DATA || { SYSTEMS: {}, KB_ITEMS: [] };
+  const { SYSTEMS, KB_ITEMS, LENS_CONTENT } = window.__VK_DATA || {
+    SYSTEMS: {},
+    KB_ITEMS: [],
+    LENS_CONTENT: {}
+  };
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -461,7 +465,7 @@ function initUtilities() {
 
   // Highlight active section link on scroll
   const navLinks = $$('.nav__link');
-  const sections = ['systems', 'experience', 'capabilities', 'credentials', 'contact']
+  const sections = ['experience', 'systems', 'capabilities', 'credentials', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -482,11 +486,75 @@ function initUtilities() {
   }
 }
 
+/* --------------------------------------------------------------------------
+   8. Visitor Audience Lens (HR / Recruiters, Tech Leads, Freelance)
+   -------------------------------------------------------------------------- */
+function initAudienceLens() {
+  const bar = $('#lens-bar');
+  const panel = $('#lens-panel');
+  if (!bar || !panel || !LENS_CONTENT) return;
+
+  const btns = $$('.lens-btn', bar);
+
+  function renderLens(key) {
+    const data = LENS_CONTENT[key] || LENS_CONTENT.overview;
+    if (!data) return;
+
+    btns.forEach((b) => {
+      const active = b.dataset.lens === key;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    panel.replaceChildren();
+
+    const badge = document.createElement('span');
+    badge.className = 'mono-label lens-panel__badge';
+    badge.textContent = data.badge;
+
+    const headline = document.createElement('h2');
+    headline.className = 'lens-panel__headline';
+    headline.textContent = data.headline;
+
+    const copy = document.createElement('p');
+    copy.className = 'lens-panel__copy';
+    copy.textContent = data.copy;
+
+    const chips = document.createElement('div');
+    chips.className = 'lens-panel__chips';
+    data.highlights.forEach((txt) => {
+      const chip = document.createElement('span');
+      chip.className = 'lens-chip';
+      chip.textContent = txt;
+      chips.appendChild(chip);
+    });
+
+    const foot = document.createElement('div');
+    foot.className = 'lens-panel__foot';
+    const cta = document.createElement('a');
+    cta.href = data.ctaHref;
+    cta.className = 'lens-panel__cta';
+    cta.textContent = data.ctaLabel;
+    foot.appendChild(cta);
+
+    panel.append(badge, headline, copy, chips, foot);
+  }
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      renderLens(btn.dataset.lens);
+    });
+  });
+
+  renderLens('overview');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   window.AmicroMorph?.initDynamicIsland?.();
   window.AmicroMorph?.initScrollStagger?.();
   window.AmicroMorph?.initFloatingCursor?.();
   initTheme();
+  initAudienceLens();
   initWorkbench();
   initDossiers();
   initCapabilitiesFilter();

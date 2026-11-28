@@ -405,6 +405,24 @@ try {
       document.getElementById('close-drawer-btn').click();
       out.mobileDrawerWorks = drawerOpened && document.getElementById('mobile-drawer').hidden;
 
+      // 10. Audience Lens switcher & Journey flow checks
+      const lensPanel = document.getElementById('lens-panel');
+      document.querySelector('.lens-btn[data-lens="recruiter"]').click();
+      const recOk = lensPanel.textContent.includes('HR & RECRUITER');
+      document.querySelector('.lens-btn[data-lens="tech"]').click();
+      const techOk = lensPanel.textContent.includes('ENGINEERING LEAD');
+      document.querySelector('.lens-btn[data-lens="freelance"]').click();
+      const freeOk = lensPanel.textContent.includes('FREELANCE & STARTUP');
+      document.querySelector('.lens-btn[data-lens="overview"]').click();
+      out.lensWorks = recOk && techOk && freeOk && lensPanel.textContent.includes('AT A GLANCE');
+
+      const expEl = document.getElementById('experience');
+      const sysEl = document.getElementById('systems');
+      const flowOrderOk = !!(expEl && sysEl && (expEl.compareDocumentPosition(sysEl) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const achieveCount = document.querySelectorAll('#achievements-grid .achieve-card').length;
+      const spotlightCount = document.querySelectorAll('.skills-spotlight .spotlight-card').length;
+      out.journeyFlowWorks = flowOrderOk && achieveCount === 4 && spotlightCount === 4;
+
       out.jsErrors = window.__e2eErrors;
       return out;
     })()
@@ -428,6 +446,8 @@ try {
   Assert-True $res.themeToggled "Theme toggle switches to Blueprint Dark and persists in localStorage"
   Assert-True $res.linksValid "All Resume, LinkedIn, GitHub, Mail, Phone, and 3 Cert links verified"
   Assert-True $res.mobileDrawerWorks "Mobile navigation drawer opens and closes cleanly"
+  Assert-True $res.lensWorks "Audience Lens switches cleanly across Overview, HR/Recruiters, Tech Leads, and Freelance/Founders"
+  Assert-True $res.journeyFlowWorks "Journey & 4 Achievement cards precede Systems and 4 Skills Spotlight cards are rendered"
   Assert-True ($res.jsErrors.Count -eq 0) "Zero runtime JS errors after full interactive flow"
 
   if ($SaveScreenshots) {
