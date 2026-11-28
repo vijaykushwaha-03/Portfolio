@@ -257,13 +257,6 @@ const KB_ITEMS = [
     keywords: 'calling agent asterisk sip whisper tts coqui mcp fastmcp samarth data.gov.in',
     snippet: 'Local Whisper + Gemini + Coqui XTTS voice calling agent and FastMCP tool-discovery servers.',
     href: '#github-builds'
-  },
-  {
-    title: 'Foodi MERN & FashionHub E-Commerce (Full-Stack Trade)',
-    category: 'GITHUB · FULL-STACK & COMMERCE',
-    keywords: 'mern foodi react node mongodb express fashionhub laravel php mysql trade ecommerce frontend backend',
-    snippet: 'Full-stack frontend + backend commerce systems: Foodi MERN with Admin panel and FashionHub Laravel + MySQL.',
-    href: '#github-builds'
   }
 ];
 

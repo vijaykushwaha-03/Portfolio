@@ -306,18 +306,16 @@ try {
       traceRealBtn.click();
       out.traceStopped = !traceBtn.classList.contains('is-tracing') && progWrap.hidden;
 
-      // 2b. GitHub Shipped Builds filter (9 -> 4 -> 3 -> 2 -> 9)
+      // 2b. GitHub Shipped Builds filter (7 -> 4 -> 3 -> 7)
       const countRepoVis = () => Array.from(document.querySelectorAll('#repo-grid .repo-card')).filter(c => !c.hidden).length;
       const rAll1 = countRepoVis();
       document.querySelector('[data-repo-filter="agents"]').click();
       const rAgents = countRepoVis();
       document.querySelector('[data-repo-filter="vision"]').click();
       const rVision = countRepoVis();
-      document.querySelector('[data-repo-filter="fullstack"]').click();
-      const rFull = countRepoVis();
       document.querySelector('[data-repo-filter="all"]').click();
       const rAll2 = countRepoVis();
-      out.repoFilterWorks = (rAll1 === 9 && rAgents === 4 && rVision === 3 && rFull === 2 && rAll2 === 9);
+      out.repoFilterWorks = (rAll1 === 7 && rAgents === 4 && rVision === 3 && rAll2 === 7);
 
       // 2c. Floating cursor active on desktop fine-pointer
       const cur = document.getElementById('amicro-cursor');
@@ -407,7 +405,7 @@ try {
   Assert-True $res.diversNode3 "Blueprint Workbench node click inspects Dynamic Reranker"
   Assert-True $res.flowLoaded "Blueprint Workbench switches to Flow CFO (19 Features)"
   Assert-True ($res.traceStarted -and $res.traceStopped) "Simulate Trace runs with compact Sakuga Progress (<=145px) and stops cleanly"
-  Assert-True $res.repoFilterWorks "GitHub Builds filter switches cleanly (9 -> 4 AI/Agents -> 3 ML/Vision -> 2 Full-Stack -> 9)"
+  Assert-True $res.repoFilterWorks "GitHub Builds filter switches cleanly (7 -> 4 AI/Agents -> 3 ML/Vision -> 7)"
   Assert-True $res.floatingCursorWorks "Amicro Floating Cursor initializes on desktop and morphs to contextual pill on hover"
   Assert-True $res.dossierTabSwitched "Case study dossier tabs switch panels"
   Assert-True $res.evalFilterWorks "All 5 Capabilities discipline filters (AI, Data, Backend, Eval, All) hide/show rows & update count"
