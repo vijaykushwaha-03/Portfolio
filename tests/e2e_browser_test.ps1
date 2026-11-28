@@ -294,13 +294,39 @@ try {
       skTabs.shadowRoot.querySelector('button[data-value="flow"]').click();
       out.flowLoaded = document.querySelector('#wb-subtitle').textContent.includes('19 Features');
 
-      // 2. Simulate Trace start & stop (drives Sakuga Progress)
+      // 2. Simulate Trace start & compact Sakuga Progress size check
       const traceBtn = document.getElementById('wb-trace-btn');
       const traceRealBtn = traceBtn.shadowRoot.querySelector('button');
       traceRealBtn.click();
-      out.traceStarted = traceBtn.classList.contains('is-tracing') && !document.getElementById('wb-progress-wrap').hidden;
+      const progWrap = document.getElementById('wb-progress-wrap');
+      const progEl = document.getElementById('wb-progress');
+      if (progEl && typeof progEl.set === 'function') progEl.set(1, true);
+      const progRect = progWrap.getBoundingClientRect();
+      out.traceStarted = traceBtn.classList.contains('is-tracing') && !progWrap.hidden && progRect.height > 40 && progRect.height <= 145;
       traceRealBtn.click();
-      out.traceStopped = !traceBtn.classList.contains('is-tracing') && document.getElementById('wb-progress-wrap').hidden;
+      out.traceStopped = !traceBtn.classList.contains('is-tracing') && progWrap.hidden;
+
+      // 2b. GitHub Shipped Builds filter (9 -> 4 -> 3 -> 2 -> 9)
+      const countRepoVis = () => Array.from(document.querySelectorAll('#repo-grid .repo-card')).filter(c => !c.hidden).length;
+      const rAll1 = countRepoVis();
+      document.querySelector('[data-repo-filter="agents"]').click();
+      const rAgents = countRepoVis();
+      document.querySelector('[data-repo-filter="vision"]').click();
+      const rVision = countRepoVis();
+      document.querySelector('[data-repo-filter="fullstack"]').click();
+      const rFull = countRepoVis();
+      document.querySelector('[data-repo-filter="all"]').click();
+      const rAll2 = countRepoVis();
+      out.repoFilterWorks = (rAll1 === 9 && rAgents === 4 && rVision === 3 && rFull === 2 && rAll2 === 9);
+
+      // 2c. Floating cursor active on desktop fine-pointer
+      const cur = document.getElementById('amicro-cursor');
+      const firstRepo = document.querySelector('.repo-card');
+      if (firstRepo) {
+        const rr = firstRepo.getBoundingClientRect();
+        firstRepo.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: rr.left + 20, clientY: rr.top + 20, pointerType: 'mouse' }));
+      }
+      out.floatingCursorWorks = !!cur && cur.classList.contains('is-enabled') && cur.classList.contains('is-pill');
 
       // 3. Dossier case study tabs
       const storm = document.querySelector('.dossier[data-dossier="storm"]');
@@ -380,7 +406,9 @@ try {
   Assert-True $res.diversSelected "Sakuga Tabs Workbench switches to DiversAbilities"
   Assert-True $res.diversNode3 "Blueprint Workbench node click inspects Dynamic Reranker"
   Assert-True $res.flowLoaded "Blueprint Workbench switches to Flow CFO (19 Features)"
-  Assert-True ($res.traceStarted -and $res.traceStopped) "Simulate Trace starts and stops cleanly"
+  Assert-True ($res.traceStarted -and $res.traceStopped) "Simulate Trace runs with compact Sakuga Progress (<=145px) and stops cleanly"
+  Assert-True $res.repoFilterWorks "GitHub Builds filter switches cleanly (9 -> 4 AI/Agents -> 3 ML/Vision -> 2 Full-Stack -> 9)"
+  Assert-True $res.floatingCursorWorks "Amicro Floating Cursor initializes on desktop and morphs to contextual pill on hover"
   Assert-True $res.dossierTabSwitched "Case study dossier tabs switch panels"
   Assert-True $res.evalFilterWorks "All 5 Capabilities discipline filters (AI, Data, Backend, Eval, All) hide/show rows & update count"
   Assert-True $res.cmdRagWorks "Command Palette (Ctrl+K) chips & RAG search open, match, and close"
@@ -391,6 +419,17 @@ try {
   Assert-True ($res.jsErrors.Count -eq 0) "Zero runtime JS errors after full interactive flow"
 
   if ($SaveScreenshots) {
+    $null = Eval-Js "window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('wb-trace-btn').shadowRoot.querySelector('button').click(); document.getElementById('wb-progress').set(1, true);"
+    Start-Sleep -Milliseconds 450
+    $sTrace = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
+    [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "laptop_1366_trace.png"), [Convert]::FromBase64String($sTrace.data))
+    $null = Eval-Js "document.getElementById('wb-trace-btn').shadowRoot.querySelector('button').click();"
+
+    $null = Eval-Js "document.getElementById('github-builds').scrollIntoView({ behavior: 'instant' });"
+    Start-Sleep -Milliseconds 350
+    $sGh = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
+    [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "laptop_1366_github.png"), [Convert]::FromBase64String($sGh.data))
+
     $null = Eval-Js "document.getElementById('experience').scrollIntoView({ behavior: 'instant' });"
     Start-Sleep -Milliseconds 250
     $sExp = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
