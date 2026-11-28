@@ -273,7 +273,7 @@
           <div class="section__title-row">
             <h2 class="section__title">Engineered Dossiers</h2>
             <p class="section__desc">
-              Three production systems spanning council-isolated policy RAG, multi-tenant multilingual SSE streaming, and shadow-evaluated financial risk ML.
+              Four shipped production systems spanning council-isolated policy RAG, multi-tenant multilingual SSE streaming, financial risk ML, and a live B2B maritime logistics marketplace.
             </p>
           </div>
         </header>
@@ -466,18 +466,99 @@
               </div>
             </div>
           </article>
+
+          <!-- Dossier 04: ShipTrade (CargoFluxx) -->
+          <article class="dossier amicro-stagger" data-dossier="shiptrade">
+            <div class="dossier__meta">
+              <span class="dossier__num"><span class="amicro-shape amicro-shape--squircle" aria-hidden="true"></span> SYS—04</span>
+              <span class="dossier__domain">B2B MARITIME LOGISTICS · FULL-STACK</span>
+              <span class="dossier__status">LIVE DEPLOYED · AI-BUILT</span>
+            </div>
+
+            <div class="dossier__body">
+              <div class="dossier__head-grid">
+                <div>
+                  <h3 class="dossier__title">ShipTrade (CargoFluxx) — Global Shipping Container Booking Platform</h3>
+                  <p class="dossier__summary">
+                    Full-stack maritime container booking marketplace connecting Exporters, Vendors (Shipping Lines), and Admins across a 10-step Bill of Lading lifecycle. Built end-to-end using AI-assisted engineering with a React + Vite frontend on Vercel and a 16-app Django REST + PostgreSQL + Celery backend on Render.
+                  </p>
+                </div>
+                <div class="dossier__tags">
+                  <span>React 18</span>
+                  <span>Vite</span>
+                  <span>Tailwind CSS</span>
+                  <span>Django REST</span>
+                  <span>PostgreSQL</span>
+                  <span>Celery</span>
+                  <span>SimpleJWT</span>
+                  <span>AI-Built</span>
+                </div>
+              </div>
+
+              <div class="dossier__showcase">
+                <a href="https://cargofluxx.vercel.app/login" target="_blank" rel="noopener noreferrer" class="dossier__shot-link" data-cursor="OPEN LIVE ↗">
+                  <img id="cargofluxx-img" src="assets/cargofluxx_preview.png" alt="ShipTrade CargoFluxx live login and global logistics UI preview" class="dossier__shot" loading="lazy" />
+                </a>
+                <div class="dossier__live-meta">
+                  <h4>Live Deployment &amp; Dual-Repo Architecture</h4>
+                  <p>
+                    Frontend (<code>Shipping-Container-Booking-UI</code>) is live on Vercel at <strong>cargofluxx.vercel.app</strong>, wired to the production Django API &amp; OpenAPI Swagger backend (<code>Shipping-Container-Booking</code>) on Render PostgreSQL.
+                  </p>
+                  <div class="dossier__live-actions">
+                    <a href="https://cargofluxx.vercel.app/login" target="_blank" rel="noopener noreferrer" class="channel-pill" data-cursor="LIVE ↗">Live App · cargofluxx.vercel.app ↗</a>
+                    <a href="https://shipping-container-booking.onrender.com/api/docs/" target="_blank" rel="noopener noreferrer" class="channel-pill" data-cursor="API DOCS ↗">Swagger API Docs ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dossier__tabs" role="tablist" aria-label="ShipTrade details">
+                <button type="button" class="d-tab is-active" role="tab" aria-selected="true" data-tab="overview">Frontend + Backend Overview</button>
+                <button type="button" class="d-tab" role="tab" aria-selected="false" data-tab="pipeline">10-Step Booking Workflow</button>
+                <button type="button" class="d-tab" role="tab" aria-selected="false" data-tab="reliability">Security, Billing &amp; AI Build</button>
+              </div>
+
+              <div class="dossier__panels">
+                <div class="d-panel is-active" data-panel="overview">
+                  <div class="d-panel__grid">
+                    <div class="d-card">
+                      <h4>Frontend (React 18 · Vite · Tailwind)</h4>
+                      <p>Role-guarded Admin, Vendor, and Exporter dashboards featuring route &amp; port search, shipment timelines, booking/revenue charts, document uploads, PDF invoices, and OTP auth flows.</p>
+                    </div>
+                    <div class="d-card">
+                      <h4>Backend (16-App Django DRF · PostgreSQL)</h4>
+                      <p>Modular Django apps (<code>accounts</code>, <code>bookings</code>, <code>commissions</code>, <code>documents</code>, <code>invoices</code>, <code>payments</code>, <code>ports</code>, <code>schedules</code>, <code>shipping_routes</code>) with Render PostgreSQL &amp; <code>drf-spectacular</code> OpenAPI docs.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-panel" data-panel="pipeline" hidden>
+                  <ul class="d-list">
+                    <li><strong>Steps 1–3 (Order &amp; Allocation):</strong> Exporter creates booking (<code>PENDING</code>) → Vendor confirms &amp; releases Delivery Order / Container Release Order (<code>DO_CRO_RELEASED</code>) → Exporter submits container &amp; seal numbers.</li>
+                    <li><strong>Steps 4–7 (Docs &amp; Draft BL Loop):</strong> Exporter uploads shipping documents → Vendor shares Draft Bill of Lading (<code>DRAFT_BL_SHARED</code>) → Exporter approves (<code>BL_VERIFIED</code>) or requests revision.</li>
+                    <li><strong>Steps 8–10 (Invoice &amp; Release):</strong> Vendor generates Tax Invoice (PDF) → Payment verification (<code>PAYMENT_RECEIVED</code>) → Final BL shared &amp; booking marked <code>COMPLETED</code>.</li>
+                  </ul>
+                </div>
+                <div class="d-panel" data-panel="reliability" hidden>
+                  <ul class="d-list">
+                    <li><strong>Auth, KYC &amp; Async Ops:</strong> UUID custom user model, SimpleJWT with token blacklisting, Gmail SMTP OTP verification, mandatory Admin KYC approval, Celery + Redis async notifications, and full booking audit logs.</li>
+                    <li><strong>Commissions &amp; AI-Assisted Engineering:</strong> Configurable platform markup/commission ledger, container CBM/HS code tracking, and accelerated full-stack delivery built with AI-assisted architecture, testing, and API mapping docs.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
         <!-- 01B // GITHUB ARCHIVE & SHIPPED FULL-STACK / AI BUILDS -->
         <div class="repo-archive" id="github-builds">
           <div class="repo-archive__head">
             <div>
-              <span class="mono-label">01B // GITHUB SHIPPED BUILDS · 56+ PUBLIC REPOSITORIES</span>
-              <h3 class="repo-archive__title">AI Agents, Computer Vision &amp; ML Deployments</h3>
+              <span class="mono-label">01B // GITHUB SHIPPED BUILDS · 70+ REPOSITORIES</span>
+              <h3 class="repo-archive__title">AI Agents, Computer Vision &amp; Full-Stack Apps</h3>
             </div>
             <div class="repo-filters" role="group" aria-label="Filter GitHub builds by domain">
-              <button type="button" class="filter-btn is-active" data-repo-filter="all">All Builds (7)</button>
+              <button type="button" class="filter-btn is-active" data-repo-filter="all">All Builds (8)</button>
               <button type="button" class="filter-btn" data-repo-filter="agents">AI &amp; Agents</button>
               <button type="button" class="filter-btn" data-repo-filter="vision">ML &amp; Vision</button>
+              <button type="button" class="filter-btn" data-repo-filter="fullstack">Full-Stack &amp; Deployed</button>
             </div>
           </div>
 
@@ -563,6 +644,18 @@
               <p>Intelligent Q&amp;A system sourcing agricultural economy and climate data from India's data.gov.in portal with natural-language synthesis via Google Gemini and Streamlit.</p>
               <div class="repo-card__tags">
                 <span>Python</span><span>Gemini AI</span><span>data.gov.in</span><span>Streamlit</span>
+              </div>
+            </a>
+
+            <a href="https://cargofluxx.vercel.app/login" target="_blank" rel="noopener noreferrer" class="repo-card amicro-stagger" data-repo-cat="fullstack" data-cursor="LIVE ↗">
+              <div class="repo-card__top">
+                <span class="repo-card__cat">LIVE DEPLOYED · AI-BUILT</span>
+                <span class="repo-card__ext" aria-hidden="true">Live App ↗</span>
+              </div>
+              <h4>ShipTrade (CargoFluxx) — Maritime Container Platform</h4>
+              <p>Live multi-role container booking platform (Admin, Vendor, Exporter) built with AI-assisted full-stack engineering: React 18 + Vite UI on Vercel &amp; 16-app Django DRF + PostgreSQL + Celery backend on Render.</p>
+              <div class="repo-card__tags">
+                <span>React + Vite</span><span>Django DRF</span><span>PostgreSQL</span><span>Celery</span>
               </div>
             </a>
           </div>

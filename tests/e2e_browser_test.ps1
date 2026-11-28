@@ -107,6 +107,7 @@ try {
     @{ path = '/vendor/sakuga-vfx/progress.js'; type = 'application/javascript' },
     @{ path = '/vendor/sakuga-vfx/toast.js'; type = 'application/javascript' },
     @{ path = '/vendor/sakuga-vfx/tooltip.js'; type = 'application/javascript' },
+    @{ path = '/assets/cargofluxx_preview.png'; type = 'image/png' },
     @{ path = '/assets/Vijay_Kushwaha_AI_ML_Resume.pdf'; type = 'application/pdf' }
   )
   foreach ($item in $assetChecks) {
@@ -306,16 +307,26 @@ try {
       traceRealBtn.click();
       out.traceStopped = !traceBtn.classList.contains('is-tracing') && progWrap.hidden;
 
-      // 2b. GitHub Shipped Builds filter (7 -> 4 -> 3 -> 7)
+      // 2b. GitHub Shipped Builds filter (8 -> 4 -> 3 -> 1 -> 8)
       const countRepoVis = () => Array.from(document.querySelectorAll('#repo-grid .repo-card')).filter(c => !c.hidden).length;
       const rAll1 = countRepoVis();
       document.querySelector('[data-repo-filter="agents"]').click();
       const rAgents = countRepoVis();
       document.querySelector('[data-repo-filter="vision"]').click();
       const rVision = countRepoVis();
+      document.querySelector('[data-repo-filter="fullstack"]').click();
+      const rFull = countRepoVis();
       document.querySelector('[data-repo-filter="all"]').click();
       const rAll2 = countRepoVis();
-      out.repoFilterWorks = (rAll1 === 7 && rAgents === 4 && rVision === 3 && rAll2 === 7);
+      out.repoFilterWorks = (rAll1 === 8 && rAgents === 4 && rVision === 3 && rFull === 1 && rAll2 === 8);
+
+      // 2d. ShipTrade (CargoFluxx) dossier image, tabs & live URLs
+      const shipDossier = document.querySelector('.dossier[data-dossier="shiptrade"]');
+      shipDossier?.querySelector('.d-tab[data-tab="pipeline"]').click();
+      const shipTabOk = !!shipDossier && !shipDossier.querySelector('.d-panel[data-panel="pipeline"]').hidden;
+      const cargoImg = document.getElementById('cargofluxx-img');
+      if (cargoImg) cargoImg.scrollIntoView({ behavior: 'instant' });
+      out.shipTradeWorks = shipTabOk && !!cargoImg && cargoImg.getAttribute('src') === 'assets/cargofluxx_preview.png';
 
       // 2c. Floating cursor active on desktop fine-pointer
       const cur = document.getElementById('amicro-cursor');
@@ -382,7 +393,9 @@ try {
         hrefs.includes('tel:+919558228161') &&
         hrefs.includes('https://academy.openai.com/home/certificate/qb3dhri73h') &&
         hrefs.includes('https://www.skills.google/public_profiles/0d44f082-c8be-45c9-b3cd-fd922502d53e') &&
-        hrefs.includes('https://courses.analyticsvidhya.com/certificates/qmyyrsoilo')
+        hrefs.includes('https://courses.analyticsvidhya.com/certificates/qmyyrsoilo') &&
+        hrefs.includes('https://cargofluxx.vercel.app/login') &&
+        hrefs.includes('https://shipping-container-booking.onrender.com/api/docs/')
       );
 
       // 9. Mobile drawer open/close test
@@ -405,7 +418,8 @@ try {
   Assert-True $res.diversNode3 "Blueprint Workbench node click inspects Dynamic Reranker"
   Assert-True $res.flowLoaded "Blueprint Workbench switches to Flow CFO (19 Features)"
   Assert-True ($res.traceStarted -and $res.traceStopped) "Simulate Trace runs with compact Sakuga Progress (<=145px) and stops cleanly"
-  Assert-True $res.repoFilterWorks "GitHub Builds filter switches cleanly (7 -> 4 AI/Agents -> 3 ML/Vision -> 7)"
+  Assert-True $res.repoFilterWorks "GitHub Builds filter switches cleanly (8 -> 4 AI/Agents -> 3 ML/Vision -> 1 Full-Stack -> 8)"
+  Assert-True $res.shipTradeWorks "ShipTrade (CargoFluxx) dossier image, workflow tabs & live links verified"
   Assert-True $res.floatingCursorWorks "Amicro Floating Cursor initializes on desktop and morphs to contextual pill on hover"
   Assert-True $res.dossierTabSwitched "Case study dossier tabs switch panels"
   Assert-True $res.evalFilterWorks "All 5 Capabilities discipline filters (AI, Data, Backend, Eval, All) hide/show rows & update count"
@@ -422,6 +436,11 @@ try {
     $sTrace = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
     [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "laptop_1366_trace.png"), [Convert]::FromBase64String($sTrace.data))
     $null = Eval-Js "document.getElementById('wb-trace-btn').shadowRoot.querySelector('button').click();"
+
+    $null = Eval-Js 'document.querySelector("[data-dossier=shiptrade]").scrollIntoView({ behavior: "instant" });'
+    Start-Sleep -Milliseconds 350
+    $sShip = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
+    [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "laptop_1366_shiptrade.png"), [Convert]::FromBase64String($sShip.data))
 
     $null = Eval-Js "document.getElementById('github-builds').scrollIntoView({ behavior: 'instant' });"
     Start-Sleep -Milliseconds 350
