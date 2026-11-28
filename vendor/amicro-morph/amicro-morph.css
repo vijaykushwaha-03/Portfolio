@@ -1,0 +1,383 @@
+/* ==========================================================================
+   AMICO MICRO-TRANSITIONS & MORPHING PRIMITIVES (Vanilla Zero-Build Port)
+   Adapted from Subhan-code/Amicro--Micro-transitions- (MIT)
+   Design system laws: <= 290ms UI transitions, ease-out cubic-bezier(0.16, 1, 0.3, 1),
+   spring overshoot cubic-bezier(0.34, 1.45, 0.64, 1), strict reduced-motion support.
+   ========================================================================== */
+
+:root {
+  --amicro-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --amicro-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --amicro-dur: 240ms;
+  --amicro-dur-fast: 170ms;
+}
+
+/* 1. Blur-Text & Staggered Micro-Entrance (<= 260ms) */
+@keyframes amicro-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.amicro-blur-text {
+  animation: amicro-blur-in 260ms var(--amicro-ease-out) both;
+}
+
+.amicro-stagger {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 250ms var(--amicro-ease-out),
+    transform 250ms var(--amicro-ease-out);
+}
+.amicro-stagger.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 2. Morphing Shape Keyframes (from keyframeMorphs.tsx) */
+@keyframes amicro-morph-squircle {
+  0%, 100% { border-radius: 22%; transform: rotate(0deg) scale(1); }
+  25%      { border-radius: 50%; transform: rotate(90deg) scale(1.14); }
+  50%      { border-radius: 22%; transform: rotate(180deg) scale(0.92); }
+  75%      { border-radius: 50%; transform: rotate(270deg) scale(1.14); }
+}
+
+@keyframes amicro-morph-diamond {
+  0%, 100% { border-radius: 4%; transform: rotate(45deg) scale(0.92); }
+  50%      { border-radius: 38%; transform: rotate(225deg) scale(1.08); }
+}
+
+@keyframes amicro-morph-blob {
+  0%, 100% { border-radius: 32% 68% 66% 34% / 34% 34% 66% 66%; transform: rotate(0deg) scale(1); }
+  33%      { border-radius: 62% 38% 34% 66% / 58% 32% 68% 42%; transform: rotate(120deg) scale(1.06); }
+  66%      { border-radius: 40% 60% 58% 42% / 42% 60% 40% 58%; transform: rotate(240deg) scale(0.95); }
+}
+
+.amicro-shape {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  background: var(--accent);
+}
+.amicro-shape--squircle { animation: amicro-morph-squircle 2.6s ease-in-out infinite; }
+.amicro-shape--diamond  { animation: amicro-morph-diamond 2.4s ease-in-out infinite; }
+.amicro-shape--blob     { animation: amicro-morph-blob 3.2s ease-in-out infinite; }
+
+/* 3. Dynamic Island Morphing Status Pill */
+.amicro-island-wrap {
+  position: relative;
+  margin-bottom: 1.25rem;
+  max-width: 100%;
+}
+
+.amicro-island {
+  display: inline-flex;
+  flex-direction: column;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-radius var(--amicro-dur) var(--amicro-spring),
+    border-color var(--amicro-dur-fast) var(--amicro-ease-out),
+    box-shadow var(--amicro-dur) var(--amicro-ease-out),
+    background-color var(--amicro-dur-fast) var(--amicro-ease-out);
+  overflow: hidden;
+}
+
+.amicro-island:hover {
+  border-color: var(--ink-muted);
+}
+
+.amicro-island.is-expanded {
+  width: min(100%, 490px);
+  border-radius: 14px;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lg);
+  background: var(--surface-elevated);
+}
+
+.amicro-island__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.42rem 0.85rem;
+  min-height: 36px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+}
+
+.amicro-island__left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.amicro-island__chevron {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  transition: transform 220ms var(--amicro-ease-out);
+}
+.amicro-island.is-expanded .amicro-island__chevron {
+  transform: rotate(180deg);
+}
+
+.amicro-island__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--amicro-dur) var(--amicro-ease-out),
+    opacity 180ms var(--amicro-ease-out);
+}
+.amicro-island.is-expanded .amicro-island__body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.amicro-island__body-inner {
+  overflow: hidden;
+}
+.amicro-island__content {
+  padding: 0.75rem 0.95rem 0.9rem;
+  border-top: 1px dashed var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.amicro-island__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+.amicro-island__meta div span {
+  display: block;
+  font-size: 0.64rem;
+  color: var(--ink-faint);
+}
+.amicro-island__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
+}
+.amicro-island__chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 160ms var(--amicro-ease-out), transform 160ms var(--amicro-spring);
+}
+.amicro-island__chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* 4. AI Reasoning Trace Accordion Morph (from ai-reasoning-trace.tsx) */
+.amicro-trace {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  overflow: hidden;
+  transition: border-color 200ms var(--amicro-ease-out);
+}
+.amicro-trace.is-streaming {
+  border-color: var(--blueprint);
+}
+.amicro-trace__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid transparent;
+  background: var(--bg-alt);
+}
+.amicro-trace.is-open .amicro-trace__head {
+  border-bottom-color: var(--rule);
+}
+.amicro-trace__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0;
+  min-width: 0;
+  text-align: left;
+}
+.amicro-trace__chev {
+  transition: transform 200ms var(--amicro-ease-out);
+}
+.amicro-trace.is-open .amicro-trace__chev {
+  transform: rotate(180deg);
+}
+.amicro-trace__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 240ms var(--amicro-ease-out),
+    opacity 180ms var(--amicro-ease-out);
+}
+.amicro-trace.is-open .amicro-trace__body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.amicro-trace__inner {
+  overflow: hidden;
+}
+.amicro-trace__steps {
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.amicro-trace__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  transition: color 180ms var(--amicro-ease-out), transform 200ms var(--amicro-ease-out);
+}
+.amicro-trace__step.is-done {
+  color: var(--ink);
+}
+.amicro-trace__step.is-active {
+  color: var(--blueprint);
+  font-weight: 600;
+  transform: translateX(3px);
+}
+.amicro-trace__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rule-strong);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.amicro-trace__step.is-done .amicro-trace__dot {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.amicro-trace__step.is-active .amicro-trace__dot {
+  background: var(--blueprint-soft);
+  border-color: var(--blueprint);
+  color: var(--blueprint);
+}
+
+/* 5. Icon Swap Morph (Copy -> Checkmark) */
+.amicro-icon-swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.amicro-icon-swap .icon-glyph {
+  display: inline-block;
+  transition: transform 200ms var(--amicro-spring), opacity 160ms var(--amicro-ease-out);
+}
+.amicro-icon-swap.is-copied {
+  border-color: var(--ok) !important;
+  color: var(--ok) !important;
+}
+.amicro-icon-swap.is-copied .icon-glyph {
+  transform: scale(1.12);
+}
+
+/* 6. Capabilities Sliding Morph Pill */
+.filter-bar {
+  position: relative;
+  padding: 0.25rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--bg-alt);
+}
+.amicro-filter-pill {
+  position: absolute;
+  top: 0.25rem;
+  left: 0;
+  height: calc(100% - 0.5rem);
+  border-radius: 999px;
+  background: var(--ink);
+  transition:
+    transform 240ms var(--amicro-spring),
+    width 240ms var(--amicro-spring);
+  pointer-events: none;
+  z-index: 0;
+}
+.filter-bar .filter-btn {
+  position: relative;
+  z-index: 1;
+  border-color: transparent;
+  background: transparent;
+}
+.filter-bar .filter-btn.is-active {
+  background: transparent;
+  border-color: transparent;
+  color: var(--bg);
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 639px) {
+  .amicro-island__meta {
+    grid-template-columns: 1fr;
+  }
+  .filter-bar {
+    border-radius: var(--r-md);
+  }
+  .amicro-filter-pill {
+    display: none;
+  }
+  .filter-bar .filter-btn.is-active {
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amicro-blur-text,
+  .amicro-shape {
+    animation: none !important;
+  }
+  .amicro-stagger {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .amicro-island,
+  .amicro-island__body,
+  .amicro-trace__body,
+  .amicro-filter-pill {
+    transition-duration: 0.01ms !important;
+  }
+}
