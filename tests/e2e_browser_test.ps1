@@ -101,6 +101,7 @@ try {
     @{ path = '/vendor/amicro-morph/amicro-morph.js'; type = 'application/javascript' },
     @{ path = '/js/data.js'; type = 'application/javascript' },
     @{ path = '/js/app.js'; type = 'application/javascript' },
+    @{ path = '/js/chatbot.js'; type = 'application/javascript' },
     @{ path = '/vendor/sakuga-vfx/button.js'; type = 'application/javascript' },
     @{ path = '/vendor/sakuga-vfx/tabs.js'; type = 'application/javascript' },
     @{ path = '/vendor/sakuga-vfx/input.js'; type = 'application/javascript' },
@@ -423,6 +424,21 @@ try {
       const spotlightCount = document.querySelectorAll('.skills-spotlight .spotlight-card').length;
       out.journeyFlowWorks = flowOrderOk && achieveCount === 4 && spotlightCount === 4;
 
+      // 11. Floating AI Chatbot widget UI, Inquiry form toggle, and close
+      const chatFab = document.getElementById('vk-chat-fab');
+      const chatPanel = document.getElementById('vk-chat-panel');
+      chatFab.click();
+      const chatOpened = !chatPanel.hidden && chatFab.hidden;
+      const hasWelcome = document.querySelectorAll('#vk-chat-messages .vk-msg--bot').length >= 1;
+      document.getElementById('vk-chat-notify-btn').click();
+      const inqEl = document.getElementById('vk-chat-inquiry');
+      const inqOpened = !inqEl.hidden;
+      document.getElementById('vk-inq-close').click();
+      const inqClosed = inqEl.hidden;
+      document.getElementById('vk-chat-close').click();
+      const chatClosed = chatPanel.hidden && !chatFab.hidden;
+      out.chatbotUiWorks = chatOpened && hasWelcome && inqOpened && inqClosed && chatClosed;
+
       out.jsErrors = window.__e2eErrors;
       return out;
     })()
@@ -448,9 +464,29 @@ try {
   Assert-True $res.mobileDrawerWorks "Mobile navigation drawer opens and closes cleanly"
   Assert-True $res.lensWorks "Audience Lens switches cleanly across Overview, HR/Recruiters, Tech Leads, and Freelance/Founders"
   Assert-True $res.journeyFlowWorks "Journey & 4 Achievement cards precede Systems and 4 Skills Spotlight cards are rendered"
+  Assert-True $res.chatbotUiWorks "Floating AI Chatbot opens bottom-right, toggles email notification form, and closes cleanly"
+
+  # Live Coarena AI reply + HR Pack verification inside real headless browser
+  $null = Eval-Js "document.getElementById('vk-chat-fab').click(); document.querySelector('[data-prompt*=recruiter]').click();"
+  $botReplyOk = $false
+  for ($i = 0; $i -lt 30; $i++) {
+    Start-Sleep -Milliseconds 500
+    $chk = Eval-Js "(() => { const msgs = document.querySelectorAll('#vk-chat-messages .vk-msg--bot:not(.vk-msg--typing)'); const hr = document.querySelectorAll('#vk-chat-messages .vk-hr-pack').length; return { count: msgs.length, hr: hr }; })()"
+    if ($chk.count -ge 2 -and $chk.hr -ge 1) {
+      $botReplyOk = $true
+      break
+    }
+  }
+  Assert-True $botReplyOk "AI Chatbot answers HR query with Coarena/grounded response and renders inline HR Resume Pack"
+  $null = Eval-Js "document.getElementById('vk-chat-close').click();"
   Assert-True ($res.jsErrors.Count -eq 0) "Zero runtime JS errors after full interactive flow"
 
   if ($SaveScreenshots) {
+    $null = Eval-Js "window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('vk-chat-fab').click();"
+    Start-Sleep -Milliseconds 350
+    $sChat = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
+    [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "laptop_1366_chatbot.png"), [Convert]::FromBase64String($sChat.data))
+    $null = Eval-Js "document.getElementById('vk-chat-close').click();"
     $null = Eval-Js "window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('wb-trace-btn').shadowRoot.querySelector('button').click(); document.getElementById('wb-progress').set(1, true);"
     Start-Sleep -Milliseconds 450
     $sTrace = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
@@ -484,6 +520,12 @@ try {
     Start-Sleep -Milliseconds 300
     $sMobBot = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
     [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "mobile_375_bottom.png"), [Convert]::FromBase64String($sMobBot.data))
+
+    $null = Eval-Js "window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('vk-chat-fab').click();"
+    Start-Sleep -Milliseconds 300
+    $sMobChat = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
+    [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "mobile_375_chatbot.png"), [Convert]::FromBase64String($sMobChat.data))
+    $null = Eval-Js "document.getElementById('vk-chat-close').click();"
   }
 
   Write-Host "`n=== 5. DIRECT FILE:// PROTOCOL VERIFICATION ==="

@@ -1094,6 +1094,69 @@
     </div>
   </div>
 
+  <!-- FLOATING VIJAY AI CHATBOT WIDGET (HR & Freelance Concierge) -->
+  <button type="button" class="vk-chat-fab" id="vk-chat-fab" aria-label="Open Vijay AI Assistant" aria-expanded="false" aria-controls="vk-chat-panel">
+    <span class="vk-chat-fab__pulse" aria-hidden="true"></span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span class="vk-chat-fab__label">Ask Vijay AI</span>
+  </button>
+
+  <section class="vk-chat-panel" id="vk-chat-panel" aria-label="Vijay AI Portfolio Assistant" hidden>
+    <header class="vk-chat__head">
+      <div class="vk-chat__identity">
+        <span class="vk-chat__avatar" aria-hidden="true">VK</span>
+        <div>
+          <h2 class="vk-chat__title">Vijay AI Concierge</h2>
+          <p class="vk-chat__sub">HR-Ready · Coarena Model API</p>
+        </div>
+      </div>
+      <div class="vk-chat__head-actions">
+        <button type="button" class="vk-head-btn" id="vk-chat-resume-btn" title="Preview Resume PDF">CV</button>
+        <button type="button" class="vk-head-btn vk-head-btn--accent" id="vk-chat-notify-btn" title="Notify Vijay by Email">Notify</button>
+        <button type="button" class="icon-btn vk-chat__close" id="vk-chat-close" aria-label="Close AI Assistant">✕</button>
+      </div>
+    </header>
+
+    <!-- Slide-down Email Notification Form (Triggers when HR/Client is interested) -->
+    <div class="vk-inq" id="vk-chat-inquiry" hidden>
+      <div class="vk-inq__head">
+        <span class="mono-label">NOTIFY VIJAY DIRECTLY · EMAIL ALERT</span>
+        <button type="button" class="mini-copy" id="vk-inq-close" aria-label="Close inquiry form">Back to chat</button>
+      </div>
+      <form class="vk-inq__form" id="vk-inq-form">
+        <input type="text" id="vk-inq-name" class="vk-inq__field" placeholder="Your Name (e.g. Priya, Talent Lead)" required />
+        <input type="email" id="vk-inq-email" class="vk-inq__field" placeholder="Your Email (e.g. hr@company.com)" required />
+        <select id="vk-inq-intent" class="vk-inq__field" aria-label="Inquiry purpose">
+          <option value="HR / Full-Time AI-ML Role">HR / Full-Time AI-ML Role</option>
+          <option value="Interview / Screening Call">Interview / Screening Call</option>
+          <option value="Freelance / AI Product Build">Freelance / AI Product Build</option>
+        </select>
+        <textarea id="vk-inq-message" class="vk-inq__field vk-inq__textarea" rows="2" placeholder="Role details, project idea, or interview slot..."></textarea>
+        <div class="vk-inq__btns">
+          <button type="submit" class="vk-pack-btn vk-pack-btn--primary" id="vk-inq-submit">Send Email Alert</button>
+          <button type="button" class="vk-pack-btn" id="vk-inq-mailto">Open Mail App ↗</button>
+        </div>
+        <p class="vk-inq__status" id="vk-inq-status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="vk-chat__messages" id="vk-chat-messages" aria-live="polite"></div>
+
+    <div class="vk-chat__prompts" id="vk-chat-prompts" aria-label="Suggested HR and project prompts">
+      <button type="button" class="vk-prompt-chip" data-prompt="Why should our team hire Vijay as an AI / ML Engineer?">Why hire Vijay?</button>
+      <button type="button" class="vk-prompt-chip" data-prompt="I am an HR recruiter. Please share his resume, experience and contact details.">HR &amp; Resume PDF</button>
+      <button type="button" class="vk-prompt-chip" data-prompt="Compare his Vrinsoft company projects with ShipTrade freelance build.">Company vs Freelance</button>
+      <button type="button" class="vk-prompt-chip" data-action="inquiry">Notify Vijay ✉</button>
+    </div>
+
+    <form class="vk-chat__composer" id="vk-chat-form">
+      <input type="text" id="vk-chat-input" class="vk-chat__input" placeholder="Ask about skills, RAG, availability, or hire..." autocomplete="off" enterkeyhint="send" aria-label="Ask Vijay AI a question" />
+      <sakuga-button id="vk-chat-send" type="submit" class="sk-btn-compact">Send</sakuga-button>
+    </form>
+  </section>
+
   <!-- Sakuga VFX Toast Notification -->
   <sakuga-toast id="sk-toast" class="sk-toast-dock" duration="2600"></sakuga-toast>
 
@@ -1107,5 +1170,6 @@
   <script defer src="vendor/amicro-morph/amicro-morph.js"></script>
   <script defer src="js/data.js"></script>
   <script defer src="js/app.js"></script>
+  <script defer src="js/chatbot.js"></script>
 </body>
 </html>
