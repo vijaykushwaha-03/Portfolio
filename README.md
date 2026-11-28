@@ -2,6 +2,9 @@
 
 Zero-build, editorial systems portfolio engineered for **Vijay Kushwaha** (AI / ML Engineer — LangGraph, Hybrid RAG, RAGAS, MCP, FastAPI, Django, Financial Risk ML).
 
+- **Live Portfolio**: https://vijaykushwaha-03.github.io/Portfolio/
+- **Repository**: https://github.com/vijaykushwaha-03/Portfolio
+
 ## Structure
 - `index.html` — Semantic editorial layout, command palette (`Ctrl+K` / `⌘K`), resume PDF preview modal, and mobile quick-action dock.
 - `css/styles.css` — Archival Paper (light) & Blueprint (dark) design tokens, fluid responsive grids from `375px` mobile through `2560px` wide displays.
