@@ -257,6 +257,13 @@ const KB_ITEMS = [
     keywords: 'calling agent asterisk sip whisper tts coqui mcp fastmcp samarth data.gov.in',
     snippet: 'Local Whisper + Gemini + Coqui XTTS voice calling agent and FastMCP tool-discovery servers.',
     href: '#github-builds'
+  },
+  {
+    title: 'ShipTrade (CargoFluxx) — Live Maritime Container Platform',
+    category: 'PROJECT · SYS—04 · LIVE DEPLOYED',
+    keywords: 'shiptrade cargofluxx shipping container booking vercel render react vite django rest postgresql celery otp kyc bill of lading cro ai-built',
+    snippet: 'Live full-stack maritime logistics platform (cargofluxx.vercel.app) with 10-step BL workflow, React/Vite UI, and 16-app Django DRF backend.',
+    href: '#systems'
   }
 ];
 
