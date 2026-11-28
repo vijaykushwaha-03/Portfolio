@@ -1,0 +1,442 @@
+<#
+.SYNOPSIS
+  Automated End-to-End Browser & Responsive Test Suite for Vijay Kushwaha's Portfolio.
+.DESCRIPTION
+  1. Spins up a local HTTP server for the portfolio workspace.
+  2. Verifies HTTP 200 & MIME types for HTML, CSS, JS modules, and the downloadable PDF resume.
+  3. Launches headless Microsoft Edge with Chrome DevTools Protocol (CDP).
+  4. Audits layout & zero horizontal overflow across Mobile (375x812), Tablet (768x1024),
+     Laptop (1366x768), Full HD Desktop (1920x1080), and Big Screen (2560x1440).
+  5. Exercises interactive UI features (Blueprint Workbench, Trace simulation, Dossier tabs,
+     Capabilities filter, Command Palette RAG search, Resume PDF modal, Theme toggle, and links).
+  6. Fails with non-zero exit code if any assertion fails or JS runtime errors occur.
+#>
+param(
+  [switch]$SaveScreenshots,
+  [string]$ScreenshotDir = (Join-Path $PSScriptRoot "screenshots")
+)
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$port = 18955
+$cdpPort = 19232
+
+$edgeCandidates = @(
+  'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
+  'C:\Program Files\Microsoft\Edge\Application\msedge.exe',
+  'C:\Program Files\Google\Chrome\Application\chrome.exe'
+)
+$browserPath = $edgeCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $browserPath) {
+  throw "No Chromium/Edge browser binary found in standard locations."
+}
+
+$userDataDir = Join-Path $env:TEMP "vk_portfolio_e2e_profile_$([Guid]::NewGuid().ToString('N').Substring(0,8))"
+New-Item -ItemType Directory -Force -Path $userDataDir | Out-Null
+if ($SaveScreenshots) {
+  New-Item -ItemType Directory -Force -Path $ScreenshotDir | Out-Null
+}
+
+$failures = New-Object System.Collections.Generic.List[string]
+function Assert-True($condition, $message) {
+  if ($condition) {
+    Write-Host "  [PASS] $message" -ForegroundColor Green
+  } else {
+    Write-Host "  [FAIL] $message" -ForegroundColor Red
+    $script:failures.Add($message)
+  }
+}
+
+# Start local static HTTP server
+$shared = [hashtable]::Synchronized(@{ Listener = $null })
+$rs = [runspacefactory]::CreateRunspace()
+$rs.Open()
+$ps = [powershell]::Create()
+$ps.Runspace = $rs
+$null = $ps.AddScript({
+  param($rootDir, $listenPort, $sharedState)
+  $mime = @{
+    '.html' = 'text/html; charset=utf-8'
+    '.css'  = 'text/css; charset=utf-8'
+    '.js'   = 'application/javascript; charset=utf-8'
+    '.pdf'  = 'application/pdf'
+    '.svg'  = 'image/svg+xml'
+    '.png'  = 'image/png'
+  }
+  $listener = New-Object System.Net.HttpListener
+  $listener.Prefixes.Add("http://127.0.0.1:$listenPort/")
+  $listener.Start()
+  $sharedState.Listener = $listener
+  while ($listener.IsListening) {
+    try {
+      $ctx = $listener.GetContext()
+      $rel = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath.TrimStart('/'))
+      if ([string]::IsNullOrEmpty($rel)) { $rel = 'index.html' }
+      $file = Join-Path $rootDir ($rel -replace '/', '\')
+      if ((Test-Path $file) -and -not (Get-Item $file).PSIsContainer) {
+        $ext = [System.IO.Path]::GetExtension($file).ToLowerInvariant()
+        $ctx.Response.ContentType = if ($mime.ContainsKey($ext)) { $mime[$ext] } else { 'application/octet-stream' }
+        $bytes = [System.IO.File]::ReadAllBytes($file)
+        $ctx.Response.ContentLength64 = $bytes.Length
+        $ctx.Response.StatusCode = 200
+        $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
+      } else {
+        $ctx.Response.StatusCode = 404
+      }
+      $ctx.Response.OutputStream.Close()
+    } catch { break }
+  }
+}).AddArgument($root).AddArgument($port).AddArgument($shared)
+$null = $ps.BeginInvoke()
+Start-Sleep -Milliseconds 450
+
+$edgeProc = $null
+$ws = $null
+try {
+  Write-Host "`n=== 1. ASSET & RESUME PDF HTTP CHECKS ==="
+  $assetChecks = @(
+    @{ path = '/'; type = 'text/html' },
+    @{ path = '/css/styles.css'; type = 'text/css' },
+    @{ path = '/js/data.js'; type = 'application/javascript' },
+    @{ path = '/js/app.js'; type = 'application/javascript' },
+    @{ path = '/assets/Vijay_Kushwaha_AI_ML_Resume.pdf'; type = 'application/pdf' }
+  )
+  foreach ($item in $assetChecks) {
+    $resp = Invoke-WebRequest -Uri "http://127.0.0.1:$port$($item.path)" -UseBasicParsing
+    Assert-True ($resp.StatusCode -eq 200) "$($item.path) returns HTTP 200"
+    Assert-True ($resp.Headers['Content-Type'] -like "*$($item.type)*") "$($item.path) has Content-Type $($item.type)"
+    if ($item.path -like '*.pdf') {
+      $pdfSig = [System.Text.Encoding]::ASCII.GetString($resp.Content[0..4])
+      Assert-True ($pdfSig -eq '%PDF-') "Resume PDF has valid %PDF- binary signature ($($resp.RawContentLength) bytes)"
+    }
+  }
+
+  Write-Host "`n=== 2. HEADLESS BROWSER LAUNCH & CDP ATTACH ==="
+  $edgeArgs = @(
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--window-size=1440,900",
+    "--remote-debugging-port=$cdpPort",
+    "--user-data-dir=`"$userDataDir`"",
+    "about:blank"
+  )
+  $edgeProc = Start-Process -FilePath $browserPath -ArgumentList $edgeArgs -PassThru
+
+  $wsUri = $null
+  for ($i = 0; $i -lt 30; $i++) {
+    Start-Sleep -Milliseconds 300
+    try {
+      $targets = Invoke-RestMethod -Uri "http://127.0.0.1:$cdpPort/json"
+      $page = $targets | Where-Object { $_.type -eq 'page' } | Select-Object -First 1
+      if ($page -and $page.webSocketDebuggerUrl) { $wsUri = $page.webSocketDebuggerUrl; break }
+    } catch {}
+  }
+  Assert-True ([bool]$wsUri) "Connected to browser DevTools Protocol"
+
+  $ws = New-Object System.Net.WebSockets.ClientWebSocket
+  $ct = [System.Threading.CancellationToken]::None
+  $ws.ConnectAsync([Uri]$wsUri, $ct).GetAwaiter().GetResult()
+
+  $script:msgId = 0
+  function Invoke-Cdp($method, $params = @{}) {
+    $script:msgId++
+    $id = $script:msgId
+    $payload = @{ id = $id; method = $method; params = $params } | ConvertTo-Json -Depth 10 -Compress
+    $bytes = [System.Text.Encoding]::UTF8.GetBytes($payload)
+    $seg = New-Object System.ArraySegment[byte](,$bytes)
+    $ws.SendAsync($seg, [System.Net.WebSockets.WebSocketMessageType]::Text, $true, $ct).GetAwaiter().GetResult()
+
+    $buf = New-Object byte[] 1048576
+    while ($true) {
+      $ms = New-Object System.IO.MemoryStream
+      do {
+        $rseg = New-Object System.ArraySegment[byte](,$buf)
+        $res = $ws.ReceiveAsync($rseg, $ct).GetAwaiter().GetResult()
+        $ms.Write($buf, 0, $res.Count)
+      } while (-not $res.EndOfMessage)
+      $obj = ([System.Text.Encoding]::UTF8.GetString($ms.ToArray())) | ConvertFrom-Json
+      if ($obj.id -eq $id) {
+        if ($obj.error) { throw "CDP error on $method : $($obj.error.message)" }
+        return $obj.result
+      }
+    }
+  }
+  function Eval-Js($expr) {
+    $r = Invoke-Cdp 'Runtime.evaluate' @{ expression = $expr; returnByValue = $true; awaitPromise = $true }
+    if ($r.exceptionDetails) { throw "JS Eval Error: $($r.exceptionDetails | ConvertTo-Json -Depth 5)" }
+    return $r.result.value
+  }
+
+  $null = Invoke-Cdp 'Page.enable'
+  $null = Invoke-Cdp 'Runtime.enable'
+  $null = Invoke-Cdp 'Page.addScriptToEvaluateOnNewDocument' @{
+    source = @"
+      window.__e2eErrors = [];
+      window.addEventListener('error', (e) => window.__e2eErrors.push('ERR: ' + e.message));
+      window.addEventListener('unhandledrejection', (e) => window.__e2eErrors.push('REJ: ' + String(e.reason)));
+"@
+  }
+
+  $null = Invoke-Cdp 'Page.navigate' @{ url = "http://127.0.0.1:$port/" }
+  Start-Sleep -Seconds 2
+
+  Write-Host "`n=== 3. RESPONSIVE MULTI-DEVICE LAYOUT AUDIT ==="
+  $viewports = @(
+    @{ name = 'mobile_375';   w = 375;  h = 812;  mobile = $true },
+    @{ name = 'tablet_768';   w = 768;  h = 1024; mobile = $true },
+    @{ name = 'laptop_1366';  w = 1366; h = 768;  mobile = $false },
+    @{ name = 'desktop_1920'; w = 1920; h = 1080; mobile = $false },
+    @{ name = 'big_2560';     w = 2560; h = 1440; mobile = $false }
+  )
+
+  foreach ($vp in $viewports) {
+    $null = Invoke-Cdp 'Emulation.setDeviceMetricsOverride' @{
+      width = $vp.w; height = $vp.h; deviceScaleFactor = 1; mobile = $vp.mobile
+      screenWidth = $vp.w; screenHeight = $vp.h
+    }
+    Start-Sleep -Milliseconds 350
+    $m = Eval-Js @"
+      (() => {
+        const vw = window.innerWidth;
+        const docScrollW = document.documentElement.scrollWidth;
+        const culprits = [];
+        document.querySelectorAll('section, header, footer, h1, h2, .workbench, .dossier, .contact-box').forEach(el => {
+          const r = el.getBoundingClientRect();
+          if (r.width > 0 && r.right > vw + 2) {
+            culprits.push(el.tagName + '.' + el.className + ' right=' + Math.round(r.right) + ' > vw=' + vw);
+          }
+        });
+        return {
+          innerWidth: vw,
+          scrollWidth: docScrollW,
+          overflowX: docScrollW > vw + 1,
+          culprits: culprits,
+          navDisplay: getComputedStyle(document.querySelector('.nav')).display,
+          dockDisplay: getComputedStyle(document.querySelector('.mobile-dock')).display,
+          jsErrors: window.__e2eErrors.length
+        };
+      })()
+"@
+    Assert-True ($m.innerWidth -eq $vp.w) "$($vp.name): viewport width matches $($vp.w)px (got $($m.innerWidth)px)"
+    Assert-True (-not $m.overflowX) "$($vp.name): zero horizontal overflow (scrollWidth=$($m.scrollWidth), innerWidth=$($m.innerWidth))"
+    Assert-True ($m.culprits.Count -eq 0) "$($vp.name): all major containers stay within viewport bounds ($($m.culprits -join '; '))"
+    Assert-True ($m.jsErrors -eq 0) "$($vp.name): zero console/runtime JS errors"
+    if ($vp.mobile -and $vp.w -le 639) {
+      Assert-True ($m.dockDisplay -eq 'grid') "$($vp.name): mobile quick-action dock is visible"
+    }
+    if (-not $vp.mobile) {
+      Assert-True ($m.navDisplay -eq 'flex') "$($vp.name): desktop masthead nav is visible"
+    }
+
+    if ($SaveScreenshots) {
+      $shot = Invoke-Cdp 'Page.captureScreenshot' @{
+        format = 'png'
+        clip = @{ x = 0; y = 0; width = $vp.w; height = $vp.h; scale = 1 }
+      }
+      [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "$($vp.name).png"), [Convert]::FromBase64String($shot.data))
+    }
+  }
+
+  Write-Host "`n=== 4. INTERACTIVE END-TO-END FUNCTIONAL TESTS ==="
+  $null = Invoke-Cdp 'Emulation.setDeviceMetricsOverride' @{
+    width = 1366; height = 768; deviceScaleFactor = 1; mobile = $false; screenWidth = 1366; screenHeight = 768
+  }
+  Start-Sleep -Milliseconds 250
+
+  $res = Eval-Js @"
+    (() => {
+      const out = {};
+
+      // 1. Workbench system switching & node selection
+      document.querySelector('.wb-tab[data-system="divers"]').click();
+      out.diversSelected = document.querySelector('#wb-subtitle').textContent.includes('Qdrant');
+      document.querySelector('.wb-node[data-node-idx="2"]').click();
+      out.diversNode3 = document.querySelector('.wb-insp__title').textContent.includes('Dynamic Reranker');
+
+      document.querySelector('.wb-tab[data-system="flow"]').click();
+      out.flowLoaded = document.querySelector('#wb-subtitle').textContent.includes('19 Features');
+
+      // 2. Simulate trace start & stop
+      const traceBtn = document.getElementById('wb-trace-btn');
+      traceBtn.click();
+      out.traceStarted = traceBtn.classList.contains('is-tracing');
+      traceBtn.click();
+      out.traceStopped = !traceBtn.classList.contains('is-tracing');
+
+      // 3. Dossier case study tabs
+      const storm = document.querySelector('.dossier[data-dossier="storm"]');
+      storm.querySelector('.d-tab[data-tab="pipeline"]').click();
+      out.dossierTabSwitched = !storm.querySelector('.d-panel[data-panel="pipeline"]').hidden;
+
+      // 4. Capabilities discipline filter (all 5 filter buttons)
+      const countVisible = () => Array.from(document.querySelectorAll('#capability-matrix .matrix__row')).filter(r => !r.hidden).length;
+      document.querySelector('.filter-btn[data-filter="ai"]').click();
+      const aiVis = countVisible();
+      document.querySelector('.filter-btn[data-filter="data"]').click();
+      const dataVis = countVisible();
+      document.querySelector('.filter-btn[data-filter="backend"]').click();
+      const backendVis = countVisible();
+      document.querySelector('.filter-btn[data-filter="eval"]').click();
+      const evalVis = countVisible();
+      const evalStatus = document.getElementById('capability-status')?.textContent || '';
+      document.querySelector('.filter-btn[data-filter="all"]').click();
+      const allVis = countVisible();
+      out.evalFilterWorks = (aiVis === 2 && dataVis === 1 && backendVis === 2 && evalVis === 1 && evalStatus.includes('1 OF 5') && allVis === 5);
+
+      // 5. Command Palette RAG retriever + chip clicks
+      document.getElementById('open-cmd-btn').click();
+      const cmdOpen = !document.getElementById('cmd-modal').hidden;
+      document.querySelector('.cmd-chip[data-query="LangGraph"]').click();
+      const chipMatches = document.querySelectorAll('#cmd-results .cmd-item').length;
+      const input = document.getElementById('cmd-input');
+      input.value = 'RAGAS';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      const matches = document.querySelectorAll('#cmd-results .cmd-item').length;
+      document.querySelector('#cmd-modal [data-close-modal]').click();
+      out.cmdRagWorks = cmdOpen && chipMatches >= 2 && matches >= 2 && document.getElementById('cmd-modal').hidden;
+
+      // 6. Resume PDF preview modal
+      document.getElementById('open-resume-modal-btn').click();
+      const src = document.getElementById('resume-iframe').getAttribute('src') || '';
+      document.querySelector('#resume-modal [data-close-modal]').click();
+      out.resumeModalWorks = src.includes('Vijay_Kushwaha_AI_ML_Resume.pdf') && document.getElementById('resume-modal').hidden;
+
+      // 7. Theme toggle & persistence
+      document.getElementById('theme-toggle').click();
+      out.themeToggled = document.documentElement.getAttribute('data-theme') === 'blueprint' && localStorage.getItem('vk-theme') === 'blueprint';
+      document.getElementById('theme-toggle').click(); // back to paper
+
+      // 8. Required external & action links
+      const hrefs = Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href'));
+      out.linksValid = (
+        hrefs.includes('assets/Vijay_Kushwaha_AI_ML_Resume.pdf') &&
+        hrefs.includes('https://www.linkedin.com/in/vijay-kushwaha-b31ba6218') &&
+        hrefs.includes('https://github.com/vijaykushwaha-03') &&
+        hrefs.some(h => h.startsWith('mailto:vijaykushwaha86885@gmail.com')) &&
+        hrefs.includes('tel:+919558228161') &&
+        hrefs.includes('https://academy.openai.com/home/certificate/qb3dhri73h') &&
+        hrefs.includes('https://www.skills.google/public_profiles/0d44f082-c8be-45c9-b3cd-fd922502d53e') &&
+        hrefs.includes('https://courses.analyticsvidhya.com/certificates/qmyyrsoilo')
+      );
+
+      // 9. Mobile drawer open/close test
+      out.mobileDrawerWorks = false;
+      document.getElementById('mobile-menu-btn').click();
+      const drawerOpened = !document.getElementById('mobile-drawer').hidden;
+      document.getElementById('close-drawer-btn').click();
+      out.mobileDrawerWorks = drawerOpened && document.getElementById('mobile-drawer').hidden;
+
+      out.jsErrors = window.__e2eErrors;
+      return out;
+    })()
+"@
+
+  Assert-True $res.diversSelected "Blueprint Workbench switches to DiversAbilities"
+  Assert-True $res.diversNode3 "Blueprint Workbench node click inspects Dynamic Reranker"
+  Assert-True $res.flowLoaded "Blueprint Workbench switches to Flow CFO (19 Features)"
+  Assert-True ($res.traceStarted -and $res.traceStopped) "Simulate Trace starts and stops cleanly"
+  Assert-True $res.dossierTabSwitched "Case study dossier tabs switch panels"
+  Assert-True $res.evalFilterWorks "All 5 Capabilities discipline filters (AI, Data, Backend, Eval, All) hide/show rows & update count"
+  Assert-True $res.cmdRagWorks "Command Palette (Ctrl+K) chips & RAG search open, match, and close"
+  Assert-True $res.resumeModalWorks "Resume Preview modal lazy-loads PDF iframe and closes"
+  Assert-True $res.themeToggled "Theme toggle switches to Blueprint Dark and persists in localStorage"
+  Assert-True $res.linksValid "All Resume, LinkedIn, GitHub, Mail, Phone, and 3 Cert links verified"
+  Assert-True $res.mobileDrawerWorks "Mobile navigation drawer opens and closes cleanly"
+  Assert-True ($res.jsErrors.Count -eq 0) "Zero runtime JS errors after full interactive flow"
+
+  if ($SaveScreenshots) {
+    $null = Eval-Js "document.getElementById('experience').scrollIntoView({ behavior: 'instant' });"
+    Start-Sleep -Milliseconds 250
+    $sExp = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
+    [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "laptop_1366_experience.png"), [Convert]::FromBase64String($sExp.data))
+
+    $null = Eval-Js "document.getElementById('contact').scrollIntoView({ behavior: 'instant' });"
+    Start-Sleep -Milliseconds 250
+    $sCon = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
+    [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "laptop_1366_contact.png"), [Convert]::FromBase64String($sCon.data))
+  }
+
+  Write-Host "`n=== 5. DIRECT FILE:// PROTOCOL VERIFICATION ==="
+  $fileUri = ([Uri](Join-Path $root 'index.html')).AbsoluteUri
+  $fileProf = Join-Path $env:TEMP "vk_portfolio_file_prof_$([Guid]::NewGuid().ToString('N').Substring(0,8))"
+  New-Item -ItemType Directory -Force -Path $fileProf | Out-Null
+  $fileCdpPort = $cdpPort + 1
+  $fileProc = Start-Process -FilePath $browserPath -ArgumentList @(
+    "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+    "--remote-debugging-port=$fileCdpPort", "--user-data-dir=$fileProf", $fileUri
+  ) -PassThru
+  $fileWsUri = $null
+  for ($i = 0; $i -lt 30; $i++) {
+    Start-Sleep -Milliseconds 300
+    try {
+      $ft = Invoke-RestMethod -Uri "http://127.0.0.1:$fileCdpPort/json"
+      $fp = @($ft) | Where-Object { $_.type -eq 'page' -and $_.url -like 'file://*' } | Select-Object -First 1
+      if ($fp -and $fp.webSocketDebuggerUrl) { $fileWsUri = $fp.webSocketDebuggerUrl; break }
+    } catch {}
+  }
+  $wsFile = New-Object System.Net.WebSockets.ClientWebSocket
+  $wsFile.ConnectAsync([Uri]$fileWsUri, $ct).GetAwaiter().GetResult()
+  Start-Sleep -Milliseconds 1500
+  $fileExpr = @'
+    JSON.stringify((() => {
+      const fBtn = document.querySelector('.filter-btn[data-filter="eval"]');
+      if (fBtn) fBtn.click();
+      const vis = Array.from(document.querySelectorAll('#capability-matrix .matrix__row')).filter(r => !r.hidden).length;
+      const wbTab = document.querySelector('.wb-tab[data-system="divers"]');
+      if (wbTab) wbTab.click();
+      return {
+        ready: document.readyState,
+        hasData: !!window.__VK_DATA,
+        visAfterFilter: vis,
+        wbSub: document.querySelector('#wb-subtitle')?.textContent || ''
+      };
+    })())
+'@
+  $filePayload = @{ id = 999; method = 'Runtime.evaluate'; params = @{ expression = $fileExpr; returnByValue = $true } } | ConvertTo-Json -Compress
+  $fb = [System.Text.Encoding]::UTF8.GetBytes($filePayload)
+  $null = $wsFile.SendAsync((New-Object System.ArraySegment[byte](,$fb)), [System.Net.WebSockets.WebSocketMessageType]::Text, $true, $ct).GetAwaiter().GetResult()
+  $fbuf = New-Object byte[] 65536
+  $fileRes = $null
+  while ($true) {
+    $fms = New-Object System.IO.MemoryStream
+    do {
+      $fr = $wsFile.ReceiveAsync((New-Object System.ArraySegment[byte](,$fbuf)), $ct).GetAwaiter().GetResult()
+      $fms.Write($fbuf, 0, $fr.Count)
+    } while (-not $fr.EndOfMessage)
+    $rawMsg = [System.Text.Encoding]::UTF8.GetString($fms.ToArray())
+    $fObj = $rawMsg | ConvertFrom-Json
+    if ($fObj.id -eq 999) {
+      if ($fObj.result.result.value) {
+        $fileRes = $fObj.result.result.value | ConvertFrom-Json
+      } else {
+        Write-Host "  [DEBUG file://] $rawMsg" -ForegroundColor Yellow
+      }
+      break
+    }
+  }
+  $wsFile.Dispose()
+  if ($fileProc -and -not $fileProc.HasExited) { $fileProc.Kill() }
+  Remove-Item $fileProf -Recurse -Force -ErrorAction SilentlyContinue
+  Assert-True $fileRes.hasData "file:// protocol: local data script loads without CORS errors"
+  Assert-True ($fileRes.visAfterFilter -eq 1) "file:// protocol: capability click filter hides non-matching rows"
+  Assert-True ($fileRes.wbSub.Contains('Qdrant')) "file:// protocol: workbench tabs work interactively"
+}
+finally {
+  if ($ws) { try { $ws.Dispose() } catch {} }
+  if ($edgeProc -and -not $edgeProc.HasExited) { try { $edgeProc.Kill() } catch {} }
+  if ($shared.Listener) { try { $shared.Listener.Stop(); $shared.Listener.Close() } catch {} }
+  try { $ps.Stop(); $ps.Dispose(); $rs.Close(); $rs.Dispose() } catch {}
+  Remove-Item $userDataDir -Recurse -Force -ErrorAction SilentlyContinue
+}
+
+Write-Host "`n=== SUMMARY ==="
+if ($failures.Count -eq 0) {
+  Write-Host "ALL AUTOMATED BROWSER & RESPONSIVE E2E TESTS PASSED." -ForegroundColor Green
+  exit 0
+} else {
+  Write-Host "$($failures.Count) TEST(S) FAILED:" -ForegroundColor Red
+  $failures | ForEach-Object { Write-Host " - $_" -ForegroundColor Red }
+  exit 1
+}

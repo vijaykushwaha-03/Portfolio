@@ -1,0 +1,243 @@
+/**
+ * Grounded architectural topologies & knowledge index derived strictly
+ * from Vijay Kushwaha's resume (Copy of vijay_aiml_latest.pdf).
+ */
+
+(function (global) {
+  const SYSTEMS = {
+  storm: {
+    id: 'storm',
+    subtitle: 'Council Policy Intelligence · PGVector + LangGraph + RAGAS',
+    stack: ['Python', 'LangGraph', 'PostgreSQL', 'PGVector', 'RAGAS', 'LLMs'],
+    nodes: [
+      {
+        step: '01 · INGEST',
+        name: 'Council Scope Guard',
+        badge: 'ISOLATION',
+        desc: 'Enforces council-aware context isolation so policy queries and vector filters remain strictly scoped to the authorized council boundary.',
+        input: 'Council ID + Policy Query',
+        output: 'Scoped Tenant Filter'
+      },
+      {
+        step: '02 · RETRIEVE',
+        name: 'PGVector Hybrid Search',
+        badge: 'POSTGRESQL',
+        desc: 'Executes semantic + relational retrieval inside PostgreSQL & PGVector over domain-specific policy documents.',
+        input: 'Query Embedding + SQL Filter',
+        output: 'Ranked Policy Passages'
+      },
+      {
+        step: '03 · REASON',
+        name: 'LangGraph Workflow',
+        badge: 'AGENTIC DAG',
+        desc: 'Orchestrates stateful reasoning nodes, policy cross-checks, and structured evidence synthesis via LangGraph.',
+        input: 'Scoped Context + State',
+        output: 'Draft Policy Synthesis'
+      },
+      {
+        step: '04 · VALIDATE',
+        name: 'Grounding & Constraints',
+        badge: 'GUARDRAILS',
+        desc: 'Applies strict grounding, schema validation, and response constraints to prevent ungrounded claims and preserve data integrity.',
+        input: 'Draft Answer + Citations',
+        output: 'Constrained Response'
+      },
+      {
+        step: '05 · EVALUATE',
+        name: 'RAGAS & APM Loop',
+        badge: 'OBSERVABILITY',
+        desc: 'Monitors retrieval precision, faithfulness, and production performance continuously with RAGAS pipelines and APM.',
+        input: 'Trace + Retrieved Chunks',
+        output: 'RAGAS Quality Telemetry'
+      }
+    ]
+  },
+
+  divers: {
+    id: 'divers',
+    subtitle: 'Multilingual Enterprise RAG · Qdrant + Reranking + SSE + Redis',
+    stack: ['Python', 'Django', 'OpenAI', 'Qdrant', 'RAGAS', 'Redis', 'SSE'],
+    nodes: [
+      {
+        step: '01 · INGEST',
+        name: 'Structured Chunking',
+        badge: 'MULTI-FORMAT',
+        desc: 'Processes diverse file formats using structured chunking and metadata enrichment for multi-tenant document intelligence.',
+        input: 'PDF / Docs / Multi-Format',
+        output: 'Enriched Tenant Chunks'
+      },
+      {
+        step: '02 · SEARCH',
+        name: 'Qdrant Hybrid Search',
+        badge: 'MULTI-TENANT',
+        desc: 'Queries Qdrant vector collections with tenant isolation plus Global AI Search and Content Recommendation endpoints.',
+        input: 'Multilingual Query + Tenant',
+        output: 'Candidate Embeddings'
+      },
+      {
+        step: '03 · RERANK',
+        name: 'Dynamic Reranker',
+        badge: 'PRECISION',
+        desc: 'Re-scores retrieved contexts dynamically before prompt assembly to sharpen context precision and minimize hallucination.',
+        input: 'Top-K Candidates',
+        output: 'High-Precision Context'
+      },
+      {
+        step: '04 · STREAM',
+        name: 'SSE + Redis Cache',
+        badge: 'REAL-TIME',
+        desc: 'Delivers multilingual OpenAI-powered responses over Server-Sent Events (SSE) accelerated with Redis caching.',
+        input: 'Prompt + Language Context',
+        output: 'Low-Latency SSE Stream'
+      },
+      {
+        step: '05 · BENCHMARK',
+        name: 'Continuous RAGAS',
+        badge: 'FAITHFULNESS',
+        desc: 'Continuously benchmarks retrieval accuracy and response faithfulness with RAGAS evaluation frameworks.',
+        input: 'Streamed QA Pairs',
+        output: 'Accuracy & Faithfulness'
+      }
+    ]
+  },
+
+  flow: {
+    id: 'flow',
+    subtitle: 'ML Financial Risk Engine · 19 Features + Celery + V2→V3 Shadow Eval',
+    stack: ['Python', 'Django', 'SQL', 'Celery', 'Scikit-learn', 'MLOps'],
+    nodes: [
+      {
+        step: '01 · FEATURES',
+        name: '19-Feature Pipeline',
+        badge: 'SQL + PYTHON',
+        desc: 'Builds 19 risk features covering payment history, overdue receivables, write-offs, credit utilization, seasonality, and collections.',
+        input: 'Historical Invoice & Behavior',
+        output: '19-Dim Feature Vector'
+      },
+      {
+        step: '02 · INFERENCE',
+        name: 'Celery Risk Worker',
+        badge: 'ASYNC ML',
+        desc: 'Executes asynchronous Scikit-learn risk inference predicting late payments, severe delays, and non-payment risk.',
+        input: 'Tenant Feature Batch',
+        output: 'Risk Tier Probabilities'
+      },
+      {
+        step: '03 · SHADOW',
+        name: 'V2 → V3 Shadow Eval',
+        badge: 'MIGRATION',
+        desc: 'Runs V3 ML predictions in shadow mode alongside V2 deterministic rules for side-by-side risk-score comparison.',
+        input: 'V2 Rule Score + V3 ML Score',
+        output: 'Delta Comparison Log'
+      },
+      {
+        step: '04 · SAFEGUARD',
+        name: 'Validation & Rollback',
+        badge: 'OPERATIONAL GATE',
+        desc: 'Enforces outcome-data requirements, tenant-specific training gates, controlled ML adjustments, and instant rollback safeguards.',
+        input: 'Model Metrics + Thresholds',
+        output: 'Validated Score Release'
+      },
+      {
+        step: '05 · PERSIST',
+        name: 'Versioned Risk Ledger',
+        badge: 'CONFIGURABLE',
+        desc: 'Persists predictions with explicit model version metadata into a configurable financial risk-scoring architecture.',
+        input: 'Approved Risk Adjustment',
+        output: 'Auditable DB Record'
+      }
+    ]
+  }
+};
+
+const KB_ITEMS = [
+  {
+    title: 'Download Resume PDF',
+    category: 'ACTION · RESUME',
+    keywords: 'resume cv pdf download vijay kushwaha',
+    snippet: 'Download Copy of Vijay Kushwaha AI / ML Engineer Resume (PDF).',
+    action: 'download'
+  },
+  {
+    title: 'Open LinkedIn Profile',
+    category: 'ACTION · SOCIAL',
+    keywords: 'linkedin profile social contact network',
+    snippet: 'linkedin.com/in/vijay-kushwaha-b31ba6218',
+    href: 'https://www.linkedin.com/in/vijay-kushwaha-b31ba6218',
+    external: true
+  },
+  {
+    title: 'Open GitHub Profile',
+    category: 'ACTION · CODE',
+    keywords: 'github repositories code vijaykushwaha-03',
+    snippet: 'github.com/vijaykushwaha-03',
+    href: 'https://github.com/vijaykushwaha-03',
+    external: true
+  },
+  {
+    title: 'Storm AI — Council Policy Intelligence System',
+    category: 'PROJECT · SYS—01',
+    keywords: 'storm ai council policy rag postgresql pgvector langgraph llms ragas grounding isolation',
+    snippet: 'Domain-specific policy RAG with council-aware context isolation, LangGraph reasoning, strict grounding, and RAGAS evaluation.',
+    href: '#systems'
+  },
+  {
+    title: 'DiversAbilities — Multilingual AI / RAG Platform',
+    category: 'PROJECT · SYS—02',
+    keywords: 'diversabilities multilingual rag qdrant hybrid search reranking sse streaming redis openai django ragas recommendations',
+    snippet: 'Multi-tenant Qdrant RAG platform with structured chunking, dynamic reranking, SSE streaming, Redis caching, and Global AI Search APIs.',
+    href: '#systems'
+  },
+  {
+    title: 'Flow CFO — ML Financial Risk Assessment Engine',
+    category: 'PROJECT · SYS—03',
+    keywords: 'flow cfo financial risk ml 19 features scikit-learn celery django sql v2 v3 shadow evaluation rollback mlops',
+    snippet: 'Customer payment-risk ML pipeline with 19 risk features, model versioning, shadow V2-to-V3 evaluation, and rollback safeguards.',
+    href: '#systems'
+  },
+  {
+    title: 'Vrinsoft Technology Pvt. Ltd. — Associate JR AI / ML Developer',
+    category: 'EXPERIENCE · AUG 2025 – PRESENT',
+    keywords: 'vrinsoft experience fastapi django langgraph pgvector openai local llm celery redis apm ragas',
+    snippet: 'Architecting AI microservices (FastAPI, Django), hybrid PGVector RAG pipelines, LangGraph agents, Celery/Redis async workers, and RAGAS/APM.',
+    href: '#experience'
+  },
+  {
+    title: 'Wisenetic Solutions — Software Engineer Trainee (Python Backend)',
+    category: 'EXPERIENCE · JAN 2025 – JUL 2025',
+    keywords: 'wisenetic python backend django rest framework drf postgresql query optimization third-party apis',
+    snippet: 'Built Django REST Framework APIs, optimized PostgreSQL queries, and implemented rigorous validation & third-party API integrations.',
+    href: '#experience'
+  },
+  {
+    title: 'AI Observability, Evaluation & MCP Stack',
+    category: 'CAPABILITIES · EVAL',
+    keywords: 'ragas langsmith langfuse model context protocol mcp observability evaluation',
+    snippet: 'Production experience with RAGAS, LangSmith, LangFuse, and Model Context Protocol (MCP).',
+    href: '#capabilities'
+  },
+  {
+    title: 'Databases & Vector Stores (Qdrant, PGVector, Neo4j, Redis, PostgreSQL)',
+    category: 'CAPABILITIES · DATA',
+    keywords: 'qdrant pgvector neo4j redis postgresql sql vector graph database',
+    snippet: 'Hybrid vector search, knowledge graphs, caching, and relational query tuning across Qdrant, PGVector, Neo4j, Redis, and PostgreSQL.',
+    href: '#capabilities'
+  },
+  {
+    title: 'Certifications (OpenAI Academy, Google Cloud, Analytics Vidhya)',
+    category: 'CREDENTIALS',
+    keywords: 'certifications openai academy agents workflows google cloud badges analytics vidhya ml ai',
+    snippet: 'Verified credentials from OpenAI Academy (Agents & Workflows), Google Cloud Badges, and Analytics Vidhya.',
+    href: '#credentials'
+  },
+  {
+    title: 'Education — MCA (LJ University) & BCA (President Institute)',
+    category: 'EDUCATION',
+    keywords: 'education mca bca lj university president institute ahmedabad cgpa 7.49 7.52 2025 2023',
+    snippet: 'MCA from LJ University (2025, CGPA 7.49) and BCA from President Institute (2023, CGPA 7.52), Ahmedabad.',
+    href: '#experience'
+  }
+];
+
+  global.__VK_DATA = { SYSTEMS, KB_ITEMS };
+})(window);

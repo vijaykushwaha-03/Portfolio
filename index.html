@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vijay Kushwaha — AI / ML Engineer · Agentic Systems &amp; Hybrid RAG</title>
+  <meta name="description" content="Portfolio of Vijay Kushwaha, AI / ML Engineer specializing in LangGraph multi-agent orchestration, hybrid RAG pipelines (Qdrant, PGVector), RAGAS evaluation, MCP, FastAPI, Django, and production ML systems." />
+  <meta name="author" content="Vijay Kushwaha" />
+  <meta name="theme-color" content="#F5F2EB" />
+  <meta property="og:title" content="Vijay Kushwaha — AI / ML Engineer" />
+  <meta property="og:description" content="Production AI systems, LangGraph agentic workflows, hybrid vector search, and financial ML risk engines." />
+  <meta property="og:type" content="website" />
+
+  <!-- Editorial + Technical Typography (non-blocking load with system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+  <!-- Crisp Geometric SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23141413'/%3E%3Cpath d='M16 20L27 44L38 20' stroke='%23F5F2EB' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Cpath d='M42 20V44M42 32L51 20M42 32L51 44' stroke='%23D94126' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Architectural Masthead -->
+  <header class="masthead" id="top">
+    <div class="masthead__inner container">
+      <a href="#top" class="brand" aria-label="Vijay Kushwaha Home">
+        <span class="brand__mark" aria-hidden="true">VK</span>
+        <span class="brand__meta">
+          <span class="brand__name">Vijay Kushwaha</span>
+          <span class="brand__role">AI / ML Systems</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#systems" class="nav__link"><span>01</span> Systems</a>
+        <a href="#experience" class="nav__link"><span>02</span> Ledger</a>
+        <a href="#capabilities" class="nav__link"><span>03</span> Stack</a>
+        <a href="#credentials" class="nav__link"><span>04</span> Certs</a>
+        <a href="#contact" class="nav__link"><span>05</span> Contact</a>
+      </nav>
+
+      <div class="masthead__actions">
+        <button type="button" class="icon-btn cmd-trigger" id="open-cmd-btn" aria-label="Query portfolio with Command Palette" title="Ask Portfolio (Ctrl+K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <span class="cmd-trigger__label">Query</span>
+          <kbd class="kbd">⌘K</kbd>
+        </button>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Switch Paper / Blueprint mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf" class="btn btn--primary btn--sm masthead__resume">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Resume</span>
+        </a>
+
+        <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer" id="mobile-drawer" hidden>
+    <div class="drawer__backdrop" data-close-drawer></div>
+    <aside class="drawer__panel" aria-label="Mobile menu">
+      <div class="drawer__head">
+        <span class="mono-label">INDEX // NAVIGATION</span>
+        <button type="button" class="icon-btn" id="close-drawer-btn" aria-label="Close navigation menu">✕</button>
+      </div>
+      <nav class="drawer__links">
+        <a href="#systems" class="drawer__link" data-drawer-link><span>01</span> Production Systems</a>
+        <a href="#experience" class="drawer__link" data-drawer-link><span>02</span> Experience &amp; Education</a>
+        <a href="#capabilities" class="drawer__link" data-drawer-link><span>03</span> Technical Capabilities</a>
+        <a href="#credentials" class="drawer__link" data-drawer-link><span>04</span> Verified Credentials</a>
+        <a href="#contact" class="drawer__link" data-drawer-link><span>05</span> Direct Channels</a>
+      </nav>
+      <div class="drawer__actions">
+        <a href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf" class="btn btn--primary btn--full">Download Resume PDF</a>
+        <button type="button" class="btn btn--outline btn--full" id="drawer-preview-resume">Preview Resume</button>
+        <div class="drawer__socials">
+          <a href="https://www.linkedin.com/in/vijay-kushwaha-b31ba6218" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/vijaykushwaha-03" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="mailto:vijaykushwaha86885@gmail.com">Email ↗</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <main id="main-content">
+    <!-- HERO: Editorial Thesis + Interactive Agentic Architecture Workbench -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__editorial">
+          <div class="hero__eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono-label">AI / ML ENGINEER · VRINSOFT TECHNOLOGY · AHMEDABAD</span>
+          </div>
+
+          <h1 class="hero__title">
+            Engineering <em>autonomous</em> agents, hybrid retrieval &amp; verifiable AI systems.
+          </h1>
+
+          <p class="hero__lead">
+            I am <strong>Vijay Kushwaha</strong> — an AI / ML Engineer with 1+ years of production experience building enterprise LLM platforms, multi-agent LangGraph workflows, high-throughput FastAPI &amp; Django microservices, and RAGAS-evaluated retrieval pipelines.
+          </p>
+
+          <div class="hero__cta-row">
+            <a href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf" class="btn btn--primary" id="hero-download-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Resume (PDF)
+            </a>
+            <button type="button" class="btn btn--outline" id="open-resume-modal-btn">
+              Inspect Resume
+            </button>
+            <button type="button" class="btn btn--ghost" id="hero-ask-btn">
+              <span class="mono-tag">⌘K</span> Ask Portfolio
+            </button>
+          </div>
+
+          <div class="hero__channels" aria-label="Direct profile links">
+            <a href="https://www.linkedin.com/in/vijay-kushwaha-b31ba6218" target="_blank" rel="noopener noreferrer" class="channel-pill">
+              <span>LinkedIn</span>
+              <span class="channel-pill__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/vijaykushwaha-03" target="_blank" rel="noopener noreferrer" class="channel-pill">
+              <span>GitHub</span>
+              <span class="channel-pill__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="mailto:vijaykushwaha86885@gmail.com" class="channel-pill">
+              <span>vijaykushwaha86885@gmail.com</span>
+            </a>
+            <button type="button" class="channel-pill channel-pill--copy" data-copy="vijaykushwaha86885@gmail.com" aria-label="Copy email address">
+              Copy Email
+            </button>
+            <a href="tel:+919558228161" class="channel-pill">
+              <span>+91-9558228161</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Signature Interactive Workbench: Production Pipeline Inspector -->
+        <div class="workbench" aria-label="Interactive AI Architecture Blueprint Workbench">
+          <div class="workbench__bar">
+            <div class="workbench__title-wrap">
+              <span class="mono-label">SYSTEMS BLUEPRINT // LIVE INSPECTOR</span>
+              <span class="workbench__sub" id="wb-subtitle">Select a production topology or trace execution</span>
+            </div>
+            <button type="button" class="btn btn--accent btn--xs" id="wb-trace-btn">
+              <span class="trace-pulse" aria-hidden="true"></span>
+              Simulate Trace
+            </button>
+          </div>
+
+          <div class="workbench__tabs" role="tablist" aria-label="Select production architecture">
+            <button type="button" class="wb-tab is-active" role="tab" aria-selected="true" data-system="storm">
+              <span>01</span> Storm AI
+            </button>
+            <button type="button" class="wb-tab" role="tab" aria-selected="false" data-system="divers">
+              <span>02</span> DiversAbilities
+            </button>
+            <button type="button" class="wb-tab" role="tab" aria-selected="false" data-system="flow">
+              <span>03</span> Flow CFO
+            </button>
+          </div>
+
+          <div class="workbench__stage">
+            <div class="workbench__nodes" id="wb-nodes" aria-label="Architecture pipeline stages">
+              <!-- Populated dynamically by js/app.js -->
+            </div>
+
+            <div class="workbench__inspector" id="wb-inspector" aria-live="polite">
+              <!-- Populated dynamically by js/app.js -->
+            </div>
+          </div>
+
+          <div class="workbench__footer">
+            <div class="workbench__stack" id="wb-stack"></div>
+            <a href="#systems" class="workbench__jump">Read full dossier ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architectural Spec Strip -->
+      <div class="spec-strip">
+        <div class="container spec-strip__grid">
+          <div class="spec-cell">
+            <span class="spec-cell__k">CURRENT ROLE</span>
+            <span class="spec-cell__v">Associate JR AI / ML Developer</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-cell__k">AGENTIC &amp; LLM CORE</span>
+            <span class="spec-cell__v">LangGraph · LangChain · MCP · OpenAI &amp; Local LLMs</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-cell__k">RETRIEVAL &amp; DATA</span>
+            <span class="spec-cell__v">Qdrant · PGVector · Neo4j · Redis · PostgreSQL</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-cell__k">OBSERVABILITY &amp; EVAL</span>
+            <span class="spec-cell__v">RAGAS · LangSmith · LangFuse · Shadow Eval</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: PRODUCTION SYSTEMS / CASE STUDY DOSSIERS -->
+    <section class="section" id="systems">
+      <div class="container">
+        <header class="section__head">
+          <div class="section__index">01 // PRODUCTION SYSTEMS</div>
+          <div class="section__title-row">
+            <h2 class="section__title">Engineered Dossiers</h2>
+            <p class="section__desc">
+              Three production systems spanning council-isolated policy RAG, multi-tenant multilingual SSE streaming, and shadow-evaluated financial risk ML.
+            </p>
+          </div>
+        </header>
+
+        <div class="dossier-list">
+          <!-- Dossier 01: Storm AI -->
+          <article class="dossier" data-dossier="storm">
+            <div class="dossier__meta">
+              <span class="dossier__num">SYS—01</span>
+              <span class="dossier__domain">DOMAIN-SPECIFIC POLICY RAG</span>
+              <span class="dossier__status">PRODUCTION · MONITORED</span>
+            </div>
+
+            <div class="dossier__body">
+              <div class="dossier__head-grid">
+                <div>
+                  <h3 class="dossier__title">Storm AI — Council Policy Intelligence System</h3>
+                  <p class="dossier__summary">
+                    Enterprise, domain-specific RAG architecture engineered for council and policy intelligence with strict council-aware context isolation, grounded generation, and continuous RAGAS verification.
+                  </p>
+                </div>
+                <div class="dossier__tags">
+                  <span>Python</span>
+                  <span>LangGraph</span>
+                  <span>PostgreSQL</span>
+                  <span>PGVector</span>
+                  <span>RAGAS</span>
+                  <span>LLMs</span>
+                </div>
+              </div>
+
+              <div class="dossier__tabs" role="tablist" aria-label="Storm AI details">
+                <button type="button" class="d-tab is-active" role="tab" aria-selected="true" data-tab="overview">Architecture Brief</button>
+                <button type="button" class="d-tab" role="tab" aria-selected="false" data-tab="pipeline">Retrieval &amp; Grounding</button>
+                <button type="button" class="d-tab" role="tab" aria-selected="false" data-tab="reliability">Evaluation &amp; Ops</button>
+              </div>
+
+              <div class="dossier__panels">
+                <div class="d-panel is-active" data-panel="overview">
+                  <div class="d-panel__grid">
+                    <div class="d-card">
+                      <h4>The Core Challenge</h4>
+                      <p>Policy and council intelligence requires zero cross-council data leakage and strict factual adherence — generic open-domain RAG risks blending council rules or hallucinating non-existent clauses.</p>
+                    </div>
+                    <div class="d-card">
+                      <h4>Architectural Solution</h4>
+                      <p>Built a council-aware isolated retrieval and LangGraph reasoning pipeline backed by PostgreSQL + PGVector, enforcing strict grounding, validation, and response constraints at every generation stage.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-panel" data-panel="pipeline" hidden>
+                  <ul class="d-list">
+                    <li><strong>Council-Aware Context Isolation:</strong> Partitioned retrieval queries and context boundaries per council scope inside PostgreSQL &amp; PGVector so retrieved policy embeddings stay strictly scoped.</li>
+                    <li><strong>Agentic Reasoning Graph:</strong> Orchestrated multi-step query interpretation, retrieval, and constraint verification using LangGraph workflows.</li>
+                    <li><strong>Strict Grounding &amp; Response Constraints:</strong> Enforced citation/context validation layers before returning policy answers to protect enterprise data integrity.</li>
+                  </ul>
+                </div>
+                <div class="d-panel" data-panel="reliability" hidden>
+                  <ul class="d-list">
+                    <li><strong>RAGAS Evaluation Pipelines:</strong> Implemented automated RAGAS metric tracking to continuously benchmark retrieval precision and response accuracy.</li>
+                    <li><strong>Production Support &amp; APM:</strong> Managed live production support, latency profiling, and iterative reliability optimization alongside cross-functional engineering teams.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dossier 02: DiversAbilities -->
+          <article class="dossier" data-dossier="divers">
+            <div class="dossier__meta">
+              <span class="dossier__num">SYS—02</span>
+              <span class="dossier__domain">MULTI-TENANT ENTERPRISE RAG</span>
+              <span class="dossier__status">HIGH-THROUGHPUT · SSE</span>
+            </div>
+
+            <div class="dossier__body">
+              <div class="dossier__head-grid">
+                <div>
+                  <h3 class="dossier__title">DiversAbilities — Multilingual AI / RAG Platform</h3>
+                  <p class="dossier__summary">
+                    Multi-tenant, multilingual document intelligence and recommendation platform combining Qdrant hybrid search, dynamic reranking, Redis caching, and real-time Server-Sent Events (SSE) token streaming.
+                  </p>
+                </div>
+                <div class="dossier__tags">
+                  <span>Python</span>
+                  <span>Django</span>
+                  <span>OpenAI</span>
+                  <span>Qdrant</span>
+                  <span>Hybrid Search</span>
+                  <span>RAGAS</span>
+                  <span>Redis</span>
+                  <span>SSE</span>
+                </div>
+              </div>
+
+              <div class="dossier__tabs" role="tablist" aria-label="DiversAbilities details">
+                <button type="button" class="d-tab is-active" role="tab" aria-selected="true" data-tab="overview">Architecture Brief</button>
+                <button type="button" class="d-tab" role="tab" aria-selected="false" data-tab="pipeline">Ingestion &amp; Reranking</button>
+                <button type="button" class="d-tab" role="tab" aria-selected="false" data-tab="reliability">Streaming &amp; Eval</button>
+              </div>
+
+              <div class="dossier__panels">
+                <div class="d-panel is-active" data-panel="overview">
+                  <div class="d-panel__grid">
+                    <div class="d-card">
+                      <h4>Multi-Tenant Intelligence</h4>
+                      <p>Designed tenant-isolated vector indexing in Qdrant paired with Global AI Search and Content Recommendation APIs across multiple content types.</p>
+                    </div>
+                    <div class="d-card">
+                      <h4>Precision Over Raw Recall</h4>
+                      <p>Combined structured multi-format document chunking, metadata enrichment, hybrid search, and dynamic reranking to maximize context precision and suppress hallucination.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-panel" data-panel="pipeline" hidden>
+                  <ul class="d-list">
+                    <li><strong>Diverse Format Processing:</strong> Built ingestion pipelines for heterogeneous document formats with structured chunking and rich metadata tagging.</li>
+                    <li><strong>Hybrid Semantic Retrieval + Reranking:</strong> Paired Qdrant vector search with hybrid lexical signals and dynamic reranking before context assembly.</li>
+                    <li><strong>Global Search &amp; Recommendations:</strong> Exposed high-performance recommendation and semantic search APIs powered by vector embeddings.</li>
+                  </ul>
+                </div>
+                <div class="d-panel" data-panel="reliability" hidden>
+                  <ul class="d-list">
+                    <li><strong>Multilingual Real-Time Streaming:</strong> Delivered low-latency multilingual responses via Server-Sent Events (SSE) backed by Redis caching.</li>
+                    <li><strong>Continuous RAGAS Benchmarking:</strong> Benchmarked retrieval accuracy and response faithfulness continuously to catch regressions before users see them.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dossier 03: Flow CFO -->
+          <article class="dossier" data-dossier="flow">
+            <div class="dossier__meta">
+              <span class="dossier__num">SYS—03</span>
+              <span class="dossier__domain">FINANCIAL RISK MLOPS</span>
+              <span class="dossier__status">V2 → V3 SHADOW MIGRATION</span>
+            </div>
+
+            <div class="dossier__body">
+              <div class="dossier__head-grid">
+                <div>
+                  <h3 class="dossier__title">Flow CFO — ML-Based Financial Risk Assessment Engine</h3>
+                  <p class="dossier__summary">
+                    Predictive customer payment-risk ML system utilizing 19 engineered financial behavior features, Celery async inference, prediction versioning, and a safeguarded V2-to-V3 shadow evaluation migration.
+                  </p>
+                </div>
+                <div class="dossier__tags">
+                  <span>Python</span>
+                  <span>Django</span>
+                  <span>SQL</span>
+                  <span>Celery</span>
+                  <span>Scikit-learn</span>
+                  <span>Feature Engineering</span>
+                  <span>MLOps</span>
+                </div>
+              </div>
+
+              <div class="dossier__tabs" role="tablist" aria-label="Flow CFO details">
+                <button type="button" class="d-tab is-active" role="tab" aria-selected="true" data-tab="overview">Architecture Brief</button>
+                <button type="button" class="d-tab" role="tab" aria-selected="false" data-tab="pipeline">19-Feature Pipeline</button>
+                <button type="button" class="d-tab" role="tab" aria-selected="false" data-tab="reliability">V2→V3 Safeguards</button>
+              </div>
+
+              <div class="dossier__panels">
+                <div class="d-panel is-active" data-panel="overview">
+                  <div class="d-panel__grid">
+                    <div class="d-card">
+                      <h4>Predictive Risk Scoring</h4>
+                      <p>Forecasts late payments, severe payment delays, and non-payment risk from historical invoice and customer-behavior signals, persisted into a configurable scoring engine.</p>
+                    </div>
+                    <div class="d-card">
+                      <h4>Production MLOps Rigor</h4>
+                      <p>Integrated model versioning, prediction persistence, tenant-specific training readiness, and strict operational gates preventing unvalidated ML outputs from affecting live scores.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-panel" data-panel="pipeline" hidden>
+                  <ul class="d-list">
+                    <li><strong>19 Risk-Related Features:</strong> Engineered features spanning payment history, overdue receivables, historical write-offs, credit utilization, seasonality, and collection activity.</li>
+                    <li><strong>Configurable Inference &amp; Persistence:</strong> Built end-to-end training, evaluation, model versioning, and prediction persistence orchestrated with Celery and SQL.</li>
+                  </ul>
+                </div>
+                <div class="d-panel" data-panel="reliability" hidden>
+                  <ul class="d-list">
+                    <li><strong>Shadow Evaluation Strategy:</strong> Contributed to the V2-to-V3 risk engine migration featuring shadow evaluation, risk-score comparison, and controlled ML adjustments.</li>
+                    <li><strong>Rollback &amp; Validation Gates:</strong> Enforced outcome-data requirements, tenant-specific validation, and instant rollback safeguards against unvalidated ML predictions.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: EXPERIENCE & EDUCATION LEDGER -->
+    <section class="section section--tinted" id="experience">
+      <div class="container">
+        <header class="section__head">
+          <div class="section__index">02 // ENGINEERING LEDGER</div>
+          <div class="section__title-row">
+            <h2 class="section__title">Experience &amp; Education</h2>
+            <p class="section__desc">
+              From Python backend foundations and SQL query tuning to architecting multi-agent AI microservices and production RAG pipelines.
+            </p>
+          </div>
+        </header>
+
+        <div class="ledger">
+          <!-- Role 1 -->
+          <article class="ledger__row">
+            <div class="ledger__period">
+              <span class="ledger__dates">AUG 2025 — PRESENT</span>
+              <span class="ledger__loc">Ahmedabad, India</span>
+              <span class="ledger__badge ledger__badge--live">CURRENT</span>
+            </div>
+            <div class="ledger__content">
+              <div class="ledger__header">
+                <h3>Associate JR AI / ML Developer</h3>
+                <span class="ledger__org">Vrinsoft Technology Pvt. Ltd.</span>
+              </div>
+              <ul class="ledger__bullets">
+                <li>Architected and developed scalable microservices for AI-driven backend systems utilizing <strong>Python, FastAPI, and Django</strong>.</li>
+                <li>Engineered production-grade <strong>RAG pipelines</strong>, implementing ingestion, data processing, and hybrid search retrieval with <strong>PostgreSQL and PGVector</strong>.</li>
+                <li>Orchestrated advanced agentic workflows using <strong>LangGraph</strong> to enable complex reasoning and autonomous task execution.</li>
+                <li>Integrated <strong>OpenAI APIs and local LLM deployments</strong> to build low-latency inference pipelines for content generation and retrieval.</li>
+                <li>Designed asynchronous background processing systems using <strong>Celery and Redis</strong> to handle high-throughput workloads efficiently.</li>
+                <li>Enhanced system reliability through <strong>Application Performance Monitoring (APM)</strong>, evaluation pipelines (<strong>RAGAS</strong>), and database performance tuning.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="ledger__row">
+            <div class="ledger__period">
+              <span class="ledger__dates">JAN 2025 — JUL 2025</span>
+              <span class="ledger__loc">Ahmedabad, India</span>
+              <span class="ledger__badge">7 MONTHS</span>
+            </div>
+            <div class="ledger__content">
+              <div class="ledger__header">
+                <h3>Software Engineer Trainee (Python Backend)</h3>
+                <span class="ledger__org">Wisenetic Solutions</span>
+              </div>
+              <ul class="ledger__bullets">
+                <li>Developed and maintained RESTful APIs using <strong>Django and Django REST Framework</strong>, ensuring secure and scalable service communication.</li>
+                <li>Optimized <strong>PostgreSQL</strong> database queries, improving application performance and data retrieval speeds.</li>
+                <li>Implemented rigorous data validation and error-handling mechanisms to ensure business logic integrity.</li>
+                <li>Collaborated with cross-functional teams to integrate third-party APIs and improve overall service reliability.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Education Sub-Ledger -->
+        <div class="edu-grid" aria-label="Academic background">
+          <div class="edu-card">
+            <div class="edu-card__top">
+              <span class="mono-label">POSTGRADUATE · 2025</span>
+              <span class="edu-card__gpa">CGPA 7.49</span>
+            </div>
+            <h3>Master of Computer Applications (MCA)</h3>
+            <p>LJ University · Ahmedabad, India</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-card__top">
+              <span class="mono-label">UNDERGRADUATE · 2023</span>
+              <span class="edu-card__gpa">CGPA 7.52</span>
+            </div>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p>President Institute · Ahmedabad, India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: TECHNICAL CAPABILITIES MATRIX -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <header class="section__head">
+          <div class="section__index">03 // SYSTEMS &amp; STACK</div>
+          <div class="section__title-row">
+            <h2 class="section__title">Technical Capabilities</h2>
+            <div class="filter-bar" role="group" aria-label="Filter capabilities by engineering domain">
+              <button type="button" class="filter-btn is-active" data-filter="all">All Disciplines</button>
+              <button type="button" class="filter-btn" data-filter="ai">AI &amp; Agents</button>
+              <button type="button" class="filter-btn" data-filter="data">Retrieval &amp; DBs</button>
+              <button type="button" class="filter-btn" data-filter="backend">Backend &amp; Async</button>
+              <button type="button" class="filter-btn" data-filter="eval">Eval &amp; Protocol</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="matrix" id="capability-matrix">
+          <div class="matrix__row" data-cat="ai">
+            <div class="matrix__cat">
+              <span class="mono-label">01 / AGENTIC &amp; LLM</span>
+              <h3>AI / ML &amp; NLP</h3>
+            </div>
+            <div class="matrix__items">
+              <span class="chip chip--strong">LangGraph</span>
+              <span class="chip chip--strong">LangChain</span>
+              <span class="chip chip--strong">RAG (Retrieval-Augmented Generation)</span>
+              <span class="chip">Hybrid Search</span>
+              <span class="chip">LLMs (OpenAI &amp; Local)</span>
+              <span class="chip">NLP</span>
+              <span class="chip">Prompt Engineering</span>
+              <span class="chip">Machine Learning</span>
+              <span class="chip">Scikit-learn</span>
+            </div>
+          </div>
+
+          <div class="matrix__row" data-cat="eval">
+            <div class="matrix__cat">
+              <span class="mono-label">02 / GROUNDING &amp; PROTOCOLS</span>
+              <h3>AI Observability &amp; Eval</h3>
+            </div>
+            <div class="matrix__items">
+              <span class="chip chip--accent">RAGAS</span>
+              <span class="chip chip--accent">LangSmith</span>
+              <span class="chip chip--accent">LangFuse</span>
+              <span class="chip chip--accent">Model Context Protocol (MCP)</span>
+              <span class="chip">Shadow Evaluation</span>
+              <span class="chip">APM Monitoring</span>
+            </div>
+          </div>
+
+          <div class="matrix__row" data-cat="data">
+            <div class="matrix__cat">
+              <span class="mono-label">03 / VECTOR, GRAPH &amp; SQL</span>
+              <h3>Databases &amp; Stores</h3>
+            </div>
+            <div class="matrix__items">
+              <span class="chip chip--strong">Qdrant</span>
+              <span class="chip chip--strong">PGVector</span>
+              <span class="chip chip--strong">PostgreSQL</span>
+              <span class="chip">Neo4j</span>
+              <span class="chip">Redis</span>
+              <span class="chip">SQL Optimization</span>
+            </div>
+          </div>
+
+          <div class="matrix__row" data-cat="backend ai">
+            <div class="matrix__cat">
+              <span class="mono-label">04 / SERVICE ARCHITECTURE</span>
+              <h3>Frameworks &amp; Languages</h3>
+            </div>
+            <div class="matrix__items">
+              <span class="chip chip--strong">Python</span>
+              <span class="chip chip--strong">FastAPI</span>
+              <span class="chip chip--strong">Django</span>
+              <span class="chip">Django REST Framework</span>
+              <span class="chip">LangChain &amp; LangGraph</span>
+              <span class="chip">SQL</span>
+              <span class="chip">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="matrix__row" data-cat="backend">
+            <div class="matrix__cat">
+              <span class="mono-label">05 / THROUGHPUT &amp; OPS</span>
+              <h3>Infrastructure &amp; Async</h3>
+            </div>
+            <div class="matrix__items">
+              <span class="chip">Celery</span>
+              <span class="chip">Asynchronous Processing</span>
+              <span class="chip">Server-Sent Events (SSE)</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Git</span>
+              <span class="chip">REST API Development</span>
+            </div>
+          </div>
+        </div>
+        <p class="matrix__status mono-label" id="capability-status" aria-live="polite">SHOWING 5 OF 5 DISCIPLINES</p>
+      </div>
+    </section>
+
+    <!-- SECTION 04: VERIFIED CERTIFICATIONS -->
+    <section class="section section--tinted" id="credentials">
+      <div class="container">
+        <header class="section__head">
+          <div class="section__index">04 // VERIFIED CREDENTIALS</div>
+          <div class="section__title-row">
+            <h2 class="section__title">Certifications</h2>
+            <p class="section__desc">
+              All credential links below resolve directly to verified public certificates and cloud skill profiles from the resume.
+            </p>
+          </div>
+        </header>
+
+        <div class="cert-grid">
+          <a href="https://academy.openai.com/home/certificate/qb3dhri73h" target="_blank" rel="noopener noreferrer" class="cert-card">
+            <div class="cert-card__top">
+              <span class="mono-label">OPENAI ACADEMY</span>
+              <span class="cert-card__ext" aria-hidden="true">Verify ↗</span>
+            </div>
+            <h3>Agents and Workflows Certification</h3>
+            <p>Verified certification covering agentic reasoning loops, tool orchestration, and production workflow design.</p>
+            <span class="cert-card__id">ID: qb3dhri73h</span>
+          </a>
+
+          <a href="https://www.skills.google/public_profiles/0d44f082-c8be-45c9-b3cd-fd922502d53e" target="_blank" rel="noopener noreferrer" class="cert-card">
+            <div class="cert-card__top">
+              <span class="mono-label">GOOGLE CLOUD</span>
+              <span class="cert-card__ext" aria-hidden="true">Verify ↗</span>
+            </div>
+            <h3>Google Cloud Certifications: Cloud Badges</h3>
+            <p>Verified public Google Cloud Skills profile showcasing completed cloud infrastructure and AI/ML skill badges.</p>
+            <span class="cert-card__id">Public Profile · skills.google</span>
+          </a>
+
+          <a href="https://courses.analyticsvidhya.com/certificates/qmyyrsoilo" target="_blank" rel="noopener noreferrer" class="cert-card">
+            <div class="cert-card__top">
+              <span class="mono-label">ANALYTICS VIDHYA</span>
+              <span class="cert-card__ext" aria-hidden="true">Verify ↗</span>
+            </div>
+            <h3>Machine Learning / AI Certification</h3>
+            <p>Verified credential covering machine learning modeling, feature engineering, evaluation, and applied AI foundations.</p>
+            <span class="cert-card__id">ID: qmyyrsoilo</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: CONTACT & RESUME DISPATCH -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-box__left">
+            <span class="mono-label">05 // DIRECT DISPATCH</span>
+            <h2 class="contact-box__title">Let’s build reliable, intelligent systems.</h2>
+            <p class="contact-box__copy">
+              Available for AI / ML Engineer, LLM Systems, and Agentic Architecture roles. Download my full resume or reach out directly via email, LinkedIn, GitHub, or phone.
+            </p>
+            <div class="contact-box__cta">
+              <a href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf" class="btn btn--primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Resume PDF
+              </a>
+              <button type="button" class="btn btn--outline" id="footer-preview-resume">Preview PDF</button>
+              <a href="mailto:vijaykushwaha86885@gmail.com?subject=AI%2FML%20Engineering%20Opportunity" class="btn btn--ghost">Compose Mail ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-box__right">
+            <div class="contact-row">
+              <span class="contact-row__label">EMAIL</span>
+              <div class="contact-row__val">
+                <a href="mailto:vijaykushwaha86885@gmail.com">vijaykushwaha86885@gmail.com</a>
+                <button type="button" class="mini-copy" data-copy="vijaykushwaha86885@gmail.com">Copy</button>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__label">PHONE</span>
+              <div class="contact-row__val">
+                <a href="tel:+919558228161">+91-9558228161</a>
+                <button type="button" class="mini-copy" data-copy="+91-9558228161">Copy</button>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__label">LINKEDIN</span>
+              <div class="contact-row__val">
+                <a href="https://www.linkedin.com/in/vijay-kushwaha-b31ba6218" target="_blank" rel="noopener noreferrer">linkedin.com/in/vijay-kushwaha-b31ba6218 ↗</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__label">GITHUB</span>
+              <div class="contact-row__val">
+                <a href="https://github.com/vijaykushwaha-03" target="_blank" rel="noopener noreferrer">github.com/vijaykushwaha-03 ↗</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__label">LOCATION</span>
+              <div class="contact-row__val">
+                <span>Ahmedabad, Gujarat, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <span class="mono-label">VIJAY KUSHWAHA · AI / ML ENGINEER</span>
+        <span class="footer__note">Hand-crafted systems portfolio · Zero template bloat</span>
+      </div>
+      <div class="footer__links">
+        <a href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf">Resume PDF</a>
+        <a href="https://www.linkedin.com/in/vijay-kushwaha-b31ba6218" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/vijaykushwaha-03" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:vijaykushwaha86885@gmail.com">Email</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Quick-Action Dock (Only shown on small screens) -->
+  <div class="mobile-dock" aria-label="Quick contact and resume actions">
+    <a href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf" class="mobile-dock__btn mobile-dock__btn--primary">Download Resume</a>
+    <a href="https://www.linkedin.com/in/vijay-kushwaha-b31ba6218" target="_blank" rel="noopener noreferrer" class="mobile-dock__btn">LinkedIn</a>
+    <a href="https://github.com/vijaykushwaha-03" target="_blank" rel="noopener noreferrer" class="mobile-dock__btn">GitHub</a>
+    <a href="mailto:vijaykushwaha86885@gmail.com" class="mobile-dock__btn">Mail</a>
+  </div>
+
+  <!-- COMMAND PALETTE / GROUNDED PORTFOLIO RETRIEVER (Ctrl+K) -->
+  <div class="modal" id="cmd-modal" role="dialog" aria-modal="true" aria-labelledby="cmd-title" hidden>
+    <div class="modal__backdrop" data-close-modal="cmd-modal"></div>
+    <div class="modal__dialog cmd-dialog">
+      <div class="cmd-head">
+        <span class="mono-label" id="cmd-title">PORTFOLIO RAG // GROUNDED RETRIEVER</span>
+        <button type="button" class="icon-btn" data-close-modal="cmd-modal" aria-label="Close retriever">ESC</button>
+      </div>
+      <div class="cmd-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input type="search" id="cmd-input" class="cmd-input" placeholder="Query skills, LangGraph, RAGAS, Storm AI, Flow CFO, MCA, or actions..." autocomplete="off" />
+      </div>
+      <div class="cmd-prompts" aria-label="Suggested queries">
+        <button type="button" class="cmd-chip" data-query="LangGraph">LangGraph</button>
+        <button type="button" class="cmd-chip" data-query="Qdrant">Qdrant &amp; RAG</button>
+        <button type="button" class="cmd-chip" data-query="RAGAS">RAGAS &amp; Eval</button>
+        <button type="button" class="cmd-chip" data-query="Flow CFO">19 Risk Features</button>
+        <button type="button" class="cmd-chip" data-query="Vrinsoft">Vrinsoft Experience</button>
+        <button type="button" class="cmd-chip" data-query="certifications">Certifications</button>
+      </div>
+      <div class="cmd-results" id="cmd-results" aria-live="polite">
+        <!-- Populated by js/app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUME PDF PREVIEW MODAL -->
+  <div class="modal" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal="resume-modal"></div>
+    <div class="modal__dialog resume-dialog">
+      <div class="resume-dialog__head">
+        <div>
+          <span class="mono-label">DOCUMENT VIEWER</span>
+          <h3 id="resume-modal-title">Vijay_Kushwaha_AI_ML_Resume.pdf</h3>
+        </div>
+        <div class="resume-dialog__actions">
+          <a href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf" class="btn btn--primary btn--sm">Download PDF</a>
+          <a href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Open in Tab ↗</a>
+          <button type="button" class="icon-btn" data-close-modal="resume-modal" aria-label="Close resume preview">✕</button>
+        </div>
+      </div>
+      <div class="resume-dialog__frame-wrap">
+        <iframe id="resume-iframe" title="Vijay Kushwaha Resume PDF Preview" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
