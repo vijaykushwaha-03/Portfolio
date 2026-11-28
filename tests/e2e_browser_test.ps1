@@ -466,18 +466,25 @@ try {
   Assert-True $res.journeyFlowWorks "Journey & 4 Achievement cards precede Systems and 4 Skills Spotlight cards are rendered"
   Assert-True $res.chatbotUiWorks "Floating AI Chatbot opens bottom-right, toggles email notification form, and closes cleanly"
 
-  # Live Coarena AI reply + HR Pack verification inside real headless browser
-  $null = Eval-Js "document.getElementById('vk-chat-fab').click(); document.querySelector('[data-prompt*=recruiter]').click();"
+  # Live AI reply, clean assistant framing (no Coarena/model leak), & dynamic follow-up prompts check
+  $initialPrompts = (Eval-Js "Array.from(document.querySelectorAll('#vk-chat-prompts .vk-prompt-chip')).map(c => c.textContent).join('|')")
+  $null = Eval-Js "document.getElementById('vk-chat-fab').click(); document.querySelector('#vk-chat-prompts .vk-prompt-chip[data-prompt*=resume]').click();"
   $botReplyOk = $false
+  $noApiLeak = $false
+  $dynamicPromptsOk = $false
   for ($i = 0; $i -lt 30; $i++) {
     Start-Sleep -Milliseconds 500
-    $chk = Eval-Js "(() => { const msgs = document.querySelectorAll('#vk-chat-messages .vk-msg--bot:not(.vk-msg--typing)'); const hr = document.querySelectorAll('#vk-chat-messages .vk-hr-pack').length; return { count: msgs.length, hr: hr }; })()"
+    $chk = Eval-Js "(() => { const msgs = document.querySelectorAll('#vk-chat-messages .vk-msg--bot:not(.vk-msg--typing)'); const hr = document.querySelectorAll('#vk-chat-messages .vk-hr-pack').length; const panelText = document.getElementById('vk-chat-panel').textContent; const nextPrompts = Array.from(document.querySelectorAll('#vk-chat-prompts .vk-prompt-chip')).map(c => c.textContent).join('|'); return { count: msgs.length, hr: hr, nextPrompts: nextPrompts, leaked: /coarena|deepseek|verified profile rag|hr-ready/i.test(panelText) }; })()"
     if ($chk.count -ge 2 -and $chk.hr -ge 1) {
       $botReplyOk = $true
+      $noApiLeak = -not $chk.leaked
+      $dynamicPromptsOk = ($chk.nextPrompts -ne $initialPrompts) -and ($chk.nextPrompts.Length -gt 10)
       break
     }
   }
-  Assert-True $botReplyOk "AI Chatbot answers HR query with Coarena/grounded response and renders inline HR Resume Pack"
+  Assert-True $botReplyOk "AI Chatbot answers HR query with natural personalized response and renders inline HR Resume Pack"
+  Assert-True $noApiLeak "Chatbot UI & replies contain zero internal Coarena/model/HR-Ready technical labels"
+  Assert-True $dynamicPromptsOk "Suggested questions dynamically update based on the conversation"
   $null = Eval-Js "document.getElementById('vk-chat-close').click();"
   Assert-True ($res.jsErrors.Count -eq 0) "Zero runtime JS errors after full interactive flow"
 
