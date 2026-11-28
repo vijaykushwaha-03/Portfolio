@@ -176,23 +176,23 @@ const KB_ITEMS = [
   },
   {
     title: 'Storm AI — Council Policy Intelligence System',
-    category: 'PROJECT · SYS—01',
-    keywords: 'storm ai council policy rag postgresql pgvector langgraph llms ragas grounding isolation',
-    snippet: 'Domain-specific policy RAG with council-aware context isolation, LangGraph reasoning, strict grounding, and RAGAS evaluation.',
+    category: 'COMPANY PROJECT · SYS—01 · PRODUCTION',
+    keywords: 'storm ai company vrinsoft production council policy rag postgresql pgvector langgraph llms ragas grounding isolation',
+    snippet: 'Production company policy RAG with council-aware context isolation, LangGraph reasoning, strict grounding, and RAGAS evaluation.',
     href: '#systems'
   },
   {
     title: 'DiversAbilities — Multilingual AI / RAG Platform',
-    category: 'PROJECT · SYS—02',
-    keywords: 'diversabilities multilingual rag qdrant hybrid search reranking sse streaming redis openai django ragas recommendations',
-    snippet: 'Multi-tenant Qdrant RAG platform with structured chunking, dynamic reranking, SSE streaming, Redis caching, and Global AI Search APIs.',
+    category: 'COMPANY PROJECT · SYS—02 · PRODUCTION',
+    keywords: 'diversabilities company vrinsoft production multilingual rag qdrant hybrid search reranking sse streaming redis openai django ragas recommendations',
+    snippet: 'Production company multi-tenant Qdrant RAG platform with structured chunking, dynamic reranking, SSE streaming, Redis caching, and Global AI Search APIs.',
     href: '#systems'
   },
   {
     title: 'Flow CFO — ML Financial Risk Assessment Engine',
-    category: 'PROJECT · SYS—03',
-    keywords: 'flow cfo financial risk ml 19 features scikit-learn celery django sql v2 v3 shadow evaluation rollback mlops',
-    snippet: 'Customer payment-risk ML pipeline with 19 risk features, model versioning, shadow V2-to-V3 evaluation, and rollback safeguards.',
+    category: 'COMPANY PROJECT · SYS—03 · PRODUCTION',
+    keywords: 'flow cfo company vrinsoft production financial risk ml 19 features scikit-learn celery django sql v2 v3 shadow evaluation rollback mlops',
+    snippet: 'Production company payment-risk ML pipeline with 19 risk features, model versioning, shadow V2-to-V3 evaluation, and rollback safeguards.',
     href: '#systems'
   },
   {
