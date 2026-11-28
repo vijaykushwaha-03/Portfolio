@@ -97,8 +97,16 @@ try {
   $assetChecks = @(
     @{ path = '/'; type = 'text/html' },
     @{ path = '/css/styles.css'; type = 'text/css' },
+    @{ path = '/vendor/amicro-morph/amicro-morph.css'; type = 'text/css' },
+    @{ path = '/vendor/amicro-morph/amicro-morph.js'; type = 'application/javascript' },
     @{ path = '/js/data.js'; type = 'application/javascript' },
     @{ path = '/js/app.js'; type = 'application/javascript' },
+    @{ path = '/vendor/sakuga-vfx/button.js'; type = 'application/javascript' },
+    @{ path = '/vendor/sakuga-vfx/tabs.js'; type = 'application/javascript' },
+    @{ path = '/vendor/sakuga-vfx/input.js'; type = 'application/javascript' },
+    @{ path = '/vendor/sakuga-vfx/progress.js'; type = 'application/javascript' },
+    @{ path = '/vendor/sakuga-vfx/toast.js'; type = 'application/javascript' },
+    @{ path = '/vendor/sakuga-vfx/tooltip.js'; type = 'application/javascript' },
     @{ path = '/assets/Vijay_Kushwaha_AI_ML_Resume.pdf'; type = 'application/pdf' }
   )
   foreach ($item in $assetChecks) {
@@ -249,21 +257,50 @@ try {
     (() => {
       const out = {};
 
-      // 1. Workbench system switching & node selection
-      document.querySelector('.wb-tab[data-system="divers"]').click();
+      // 0. Sakuga VFX & Amicro Morphing runtimes loaded
+      out.sakugaLoaded = !!window.SakugaFX &&
+        !!customElements.get('sakuga-button') &&
+        !!customElements.get('sakuga-tabs') &&
+        !!customElements.get('sakuga-input') &&
+        !!customElements.get('sakuga-progress') &&
+        !!customElements.get('sakuga-toast') &&
+        !!customElements.get('sakuga-tooltip');
+
+      out.amicroLoaded = !!window.AmicroMorph && !!document.getElementById('amicro-island');
+
+      // 0b. Amicro Dynamic Island expand/collapse & Reasoning Trace drawer
+      const island = document.getElementById('amicro-island');
+      const islandTrigger = document.getElementById('amicro-island-trigger');
+      islandTrigger.click();
+      const islandOpened = island.classList.contains('is-expanded');
+      islandTrigger.click();
+      const islandClosed = !island.classList.contains('is-expanded');
+      out.amicroIslandWorks = islandOpened && islandClosed;
+
+      const traceBox = document.getElementById('amicro-trace');
+      document.getElementById('amicro-trace-toggle').click();
+      const traceOpened = traceBox.classList.contains('is-open');
+      const traceStepsCount = document.querySelectorAll('#amicro-trace-steps .amicro-trace__step').length;
+      document.getElementById('amicro-trace-toggle').click();
+      out.amicroTraceWorks = traceOpened && traceStepsCount === 5 && !traceBox.classList.contains('is-open');
+
+      // 1. Sakuga Tabs Workbench system switching & node inspection
+      const skTabs = document.getElementById('wb-sakuga-tabs');
+      skTabs.shadowRoot.querySelector('button[data-value="divers"]').click();
       out.diversSelected = document.querySelector('#wb-subtitle').textContent.includes('Qdrant');
       document.querySelector('.wb-node[data-node-idx="2"]').click();
       out.diversNode3 = document.querySelector('.wb-insp__title').textContent.includes('Dynamic Reranker');
 
-      document.querySelector('.wb-tab[data-system="flow"]').click();
+      skTabs.shadowRoot.querySelector('button[data-value="flow"]').click();
       out.flowLoaded = document.querySelector('#wb-subtitle').textContent.includes('19 Features');
 
-      // 2. Simulate trace start & stop
+      // 2. Simulate Trace start & stop (drives Sakuga Progress)
       const traceBtn = document.getElementById('wb-trace-btn');
-      traceBtn.click();
-      out.traceStarted = traceBtn.classList.contains('is-tracing');
-      traceBtn.click();
-      out.traceStopped = !traceBtn.classList.contains('is-tracing');
+      const traceRealBtn = traceBtn.shadowRoot.querySelector('button');
+      traceRealBtn.click();
+      out.traceStarted = traceBtn.classList.contains('is-tracing') && !document.getElementById('wb-progress-wrap').hidden;
+      traceRealBtn.click();
+      out.traceStopped = !traceBtn.classList.contains('is-tracing') && document.getElementById('wb-progress-wrap').hidden;
 
       // 3. Dossier case study tabs
       const storm = document.querySelector('.dossier[data-dossier="storm"]');
@@ -285,27 +322,30 @@ try {
       const allVis = countVisible();
       out.evalFilterWorks = (aiVis === 2 && dataVis === 1 && backendVis === 2 && evalVis === 1 && evalStatus.includes('1 OF 5') && allVis === 5);
 
-      // 5. Command Palette RAG retriever + chip clicks
+      // 5. Command Palette Sakuga Input & RAG retriever + chip clicks
       document.getElementById('open-cmd-btn').click();
       const cmdOpen = !document.getElementById('cmd-modal').hidden;
       document.querySelector('.cmd-chip[data-query="LangGraph"]').click();
       const chipMatches = document.querySelectorAll('#cmd-results .cmd-item').length;
-      const input = document.getElementById('cmd-input');
-      input.value = 'RAGAS';
-      input.dispatchEvent(new Event('input', { bubbles: true }));
+      const skInput = document.getElementById('cmd-input');
+      const innerInput = skInput.shadowRoot.querySelector('input');
+      innerInput.value = 'RAGAS';
+      innerInput.dispatchEvent(new Event('input', { bubbles: true }));
       const matches = document.querySelectorAll('#cmd-results .cmd-item').length;
       document.querySelector('#cmd-modal [data-close-modal]').click();
       out.cmdRagWorks = cmdOpen && chipMatches >= 2 && matches >= 2 && document.getElementById('cmd-modal').hidden;
 
-      // 6. Resume PDF preview modal
-      document.getElementById('open-resume-modal-btn').click();
+      // 6. Resume PDF preview modal (via Sakuga secondary button)
+      document.getElementById('open-resume-modal-btn').shadowRoot.querySelector('button').click();
       const src = document.getElementById('resume-iframe').getAttribute('src') || '';
       document.querySelector('#resume-modal [data-close-modal]').click();
       out.resumeModalWorks = src.includes('Vijay_Kushwaha_AI_ML_Resume.pdf') && document.getElementById('resume-modal').hidden;
 
-      // 7. Theme toggle & persistence
+      // 7. Theme toggle & Sakuga Toast verification
       document.getElementById('theme-toggle').click();
-      out.themeToggled = document.documentElement.getAttribute('data-theme') === 'blueprint' && localStorage.getItem('vk-theme') === 'blueprint';
+      out.themeToggled = document.documentElement.getAttribute('data-theme') === 'blueprint' &&
+        localStorage.getItem('vk-theme') === 'blueprint' &&
+        document.getElementById('sk-toast').open;
       document.getElementById('theme-toggle').click(); // back to paper
 
       // 8. Required external & action links
@@ -333,7 +373,11 @@ try {
     })()
 "@
 
-  Assert-True $res.diversSelected "Blueprint Workbench switches to DiversAbilities"
+  Assert-True $res.sakugaLoaded "Sakuga VFX runtime (window.SakugaFX) and all 6 custom elements registered"
+  Assert-True $res.amicroLoaded "Amicro Morphing runtime (window.AmicroMorph) and Dynamic Island loaded"
+  Assert-True $res.amicroIslandWorks "Amicro Dynamic Island expands and collapses cleanly"
+  Assert-True $res.amicroTraceWorks "Amicro AI Reasoning Trace opens, shows 5 stages, and closes"
+  Assert-True $res.diversSelected "Sakuga Tabs Workbench switches to DiversAbilities"
   Assert-True $res.diversNode3 "Blueprint Workbench node click inspects Dynamic Reranker"
   Assert-True $res.flowLoaded "Blueprint Workbench switches to Flow CFO (19 Features)"
   Assert-True ($res.traceStarted -and $res.traceStopped) "Simulate Trace starts and stops cleanly"
@@ -384,11 +428,13 @@ try {
       const fBtn = document.querySelector('.filter-btn[data-filter="eval"]');
       if (fBtn) fBtn.click();
       const vis = Array.from(document.querySelectorAll('#capability-matrix .matrix__row')).filter(r => !r.hidden).length;
-      const wbTab = document.querySelector('.wb-tab[data-system="divers"]');
-      if (wbTab) wbTab.click();
+      const skTabs = document.getElementById('wb-sakuga-tabs');
+      if (skTabs && skTabs.shadowRoot) {
+        skTabs.shadowRoot.querySelector('button[data-value="divers"]')?.click();
+      }
       return {
         ready: document.readyState,
-        hasData: !!window.__VK_DATA,
+        hasData: !!window.__VK_DATA && !!window.SakugaFX,
         visAfterFilter: vis,
         wbSub: document.querySelector('#wb-subtitle')?.textContent || ''
       };

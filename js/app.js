@@ -5,18 +5,13 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
 /* --------------------------------------------------------------------------
-   1. Toast Feedback
+   1. Sakuga VFX Toast Feedback
    -------------------------------------------------------------------------- */
-let toastTimer = null;
 function showToast(msg) {
-  const el = $('#toast');
-  if (!el) return;
-  el.textContent = msg;
-  el.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    el.hidden = true;
-  }, 2400);
+  const skToast = $('#sk-toast');
+  if (skToast && typeof skToast.show === 'function') {
+    skToast.show(msg);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -45,7 +40,7 @@ function initTheme() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Interactive Systems Blueprint Workbench
+   3. Interactive Systems Blueprint Workbench (Sakuga Tabs + Progress + Button)
    -------------------------------------------------------------------------- */
 function initWorkbench() {
   const nodesWrap = $('#wb-nodes');
@@ -53,24 +48,28 @@ function initWorkbench() {
   const subtitle = $('#wb-subtitle');
   const stackWrap = $('#wb-stack');
   const traceBtn = $('#wb-trace-btn');
-  const tabs = $$('.wb-tab');
+  const skTabs = $('#wb-sakuga-tabs');
+  const progressWrap = $('#wb-progress-wrap');
+  const progressEl = $('#wb-progress');
+  const traceDrawer = window.AmicroMorph?.initReasoningTrace?.();
 
   if (!nodesWrap || !inspector) return;
 
   let activeSystemKey = 'storm';
-  let activeNodeIndex = 0;
   let traceTimer = null;
   let isTracing = false;
 
-  const stopTrace = () => {
+  const stopTrace = (keepProgress = false) => {
     clearInterval(traceTimer);
     traceTimer = null;
     isTracing = false;
     traceBtn?.classList.remove('is-tracing');
-    if (traceBtn) {
-      traceBtn.innerHTML = '<span class="trace-pulse" aria-hidden="true"></span> Simulate Trace';
-    }
+    if (traceBtn) traceBtn.textContent = 'Simulate Trace';
     $$('.wb-node', nodesWrap).forEach((n) => n.classList.remove('is-active-trace'));
+    if (!keepProgress && progressWrap) {
+      progressWrap.hidden = true;
+      if (progressEl && typeof progressEl.reset === 'function') progressEl.reset();
+    }
   };
 
   const renderInspector = (node, tracing = false) => {
@@ -88,16 +87,10 @@ function initWorkbench() {
   };
 
   const renderSystem = (key) => {
-    stopTrace();
+    stopTrace(false);
     activeSystemKey = key;
-    activeNodeIndex = 0;
     const sys = SYSTEMS[key];
-
-    tabs.forEach((tab) => {
-      const selected = tab.dataset.system === key;
-      tab.classList.toggle('is-active', selected);
-      tab.setAttribute('aria-selected', String(selected));
-    });
+    if (!sys) return;
 
     if (subtitle) subtitle.textContent = sys.subtitle;
     if (stackWrap) {
@@ -115,54 +108,74 @@ function initWorkbench() {
       .join('');
 
     renderInspector(sys.nodes[0]);
+    traceDrawer?.render(
+      sys.nodes.map((n) => `${n.step}: ${n.name} — ${n.output}`),
+      sys.nodes.length,
+      false
+    );
   };
 
   nodesWrap.addEventListener('click', (e) => {
     const btn = e.target.closest('.wb-node');
     if (!btn) return;
-    stopTrace();
+    stopTrace(false);
     const idx = Number(btn.dataset.nodeIdx);
-    activeNodeIndex = idx;
     $$('.wb-node', nodesWrap).forEach((n, i) => n.classList.toggle('is-selected', i === idx));
     renderInspector(SYSTEMS[activeSystemKey].nodes[idx]);
   });
 
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => renderSystem(tab.dataset.system));
+  skTabs?.addEventListener('change', (e) => {
+    const val = e.detail?.value || skTabs.value;
+    if (val && SYSTEMS[val]) renderSystem(val);
+  });
+
+  progressEl?.addEventListener('sakuga:done', () => {
+    if (traceBtn && typeof traceBtn.done === 'function') traceBtn.done();
+    showToast(`${activeSystemKey.toUpperCase()} trace complete`);
   });
 
   traceBtn?.addEventListener('click', () => {
     if (isTracing) {
-      stopTrace();
+      stopTrace(false);
       return;
     }
     const sys = SYSTEMS[activeSystemKey];
     let step = 0;
     isTracing = true;
     traceBtn.classList.add('is-tracing');
-    traceBtn.innerHTML = '<span class="trace-pulse" aria-hidden="true"></span> Stop Trace';
+    traceBtn.textContent = 'Stop Trace';
 
+    if (progressWrap && progressEl) {
+      progressWrap.hidden = false;
+      if (typeof progressEl.reset === 'function') progressEl.reset();
+    }
+    traceDrawer?.setOpen(true);
+
+    const stepLabels = sys.nodes.map((n) => `${n.step}: ${n.name} — ${n.output}`);
     const highlightStep = (i) => {
       $$('.wb-node', nodesWrap).forEach((n, idx) => {
         n.classList.toggle('is-active-trace', idx === i);
         n.classList.toggle('is-selected', idx === i);
       });
       renderInspector(sys.nodes[i], true);
+      traceDrawer?.render(stepLabels, i, true);
+      const frac = (i + 1) / sys.nodes.length;
+      if (progressEl && typeof progressEl.set === 'function') progressEl.set(frac);
     };
 
     highlightStep(step);
     traceTimer = setInterval(() => {
       step += 1;
       if (step >= sys.nodes.length) {
-        stopTrace();
+        stopTrace(true);
         const lastIdx = sys.nodes.length - 1;
         $$('.wb-node', nodesWrap).forEach((n, idx) => n.classList.toggle('is-selected', idx === lastIdx));
         renderInspector(sys.nodes[lastIdx], false);
-        showToast(`${activeSystemKey.toUpperCase()} pipeline trace complete`);
+        traceDrawer?.render(stepLabels, sys.nodes.length, false);
         return;
       }
       highlightStep(step);
-    }, 1050);
+    }, 950);
   });
 
   renderSystem('storm');
@@ -201,6 +214,7 @@ function initCapabilitiesFilter() {
   const buttons = $$('.filter-btn');
   const rows = $$('#capability-matrix .matrix__row');
   const statusEl = $('#capability-status');
+  const pillCtrl = window.AmicroMorph?.initFilterSlidingPill?.();
 
   const applyFilter = (cat) => {
     let visibleCount = 0;
@@ -223,6 +237,7 @@ function initCapabilitiesFilter() {
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
+      pillCtrl?.moveTo(btn);
       applyFilter(cat);
     });
   });
@@ -375,6 +390,17 @@ function initModalsAndDrawer() {
    7. Copy Buttons & Active Nav Highlight
    -------------------------------------------------------------------------- */
 function initUtilities() {
+  const dlAnchor = $('#resume-dl-anchor');
+  ['hero-download-sk', 'contact-download-sk'].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      dlAnchor?.click();
+      if (typeof btn.done === 'function') btn.done();
+      showToast('Resume PDF download started');
+    });
+  });
+
   $$('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const value = btn.dataset.copy;
@@ -418,6 +444,8 @@ function initUtilities() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  window.AmicroMorph?.initDynamicIsland?.();
+  window.AmicroMorph?.initScrollStagger?.();
   initTheme();
   initWorkbench();
   initDossiers();

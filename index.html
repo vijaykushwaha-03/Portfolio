@@ -20,6 +20,7 @@
   <!-- Crisp Geometric SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23141413'/%3E%3Cpath d='M16 20L27 44L38 20' stroke='%23F5F2EB' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3Cpath d='M42 20V44M42 32L51 20M42 32L51 44' stroke='%23D94126' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3C/svg%3E" />
 
+  <link rel="stylesheet" href="vendor/amicro-morph/amicro-morph.css" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -113,12 +114,36 @@
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__editorial">
-          <div class="hero__eyebrow">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span class="mono-label">AI / ML ENGINEER · VRINSOFT TECHNOLOGY · AHMEDABAD</span>
+          <!-- Amicro Dynamic Island Morphing Status Pill -->
+          <div class="amicro-island-wrap">
+            <div class="amicro-island" id="amicro-island">
+              <button type="button" class="amicro-island__trigger" id="amicro-island-trigger" aria-expanded="false" aria-controls="amicro-island-body">
+                <span class="amicro-island__left">
+                  <span class="amicro-shape amicro-shape--squircle" aria-hidden="true"></span>
+                  <span class="mono-label">AI / ML ENGINEER · VRINSOFT TECHNOLOGY · AHMEDABAD</span>
+                </span>
+                <span class="amicro-island__chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="amicro-island__body" id="amicro-island-body">
+                <div class="amicro-island__body-inner">
+                  <div class="amicro-island__content">
+                    <div class="amicro-island__meta">
+                      <div><span>CURRENT ROLE</span>Associate JR AI / ML Developer</div>
+                      <div><span>CORE SPECIALTY</span>LangGraph · Hybrid RAG · RAGAS · MCP</div>
+                    </div>
+                    <div class="amicro-island__actions">
+                      <a href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf" class="amicro-island__chip">Resume PDF ↓</a>
+                      <a href="https://github.com/vijaykushwaha-03" target="_blank" rel="noopener noreferrer" class="amicro-island__chip">GitHub ↗</a>
+                      <a href="https://www.linkedin.com/in/vijay-kushwaha-b31ba6218" target="_blank" rel="noopener noreferrer" class="amicro-island__chip">LinkedIn ↗</a>
+                      <button type="button" class="amicro-island__chip" data-copy="vijaykushwaha86885@gmail.com">Copy Email</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <h1 class="hero__title">
+          <h1 class="hero__title amicro-blur-text">
             Engineering <em>autonomous</em> agents, hybrid retrieval &amp; verifiable AI systems.
           </h1>
 
@@ -127,21 +152,13 @@
           </p>
 
           <div class="hero__cta-row">
-            <a href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf" class="btn btn--primary" id="hero-download-btn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              Download Resume (PDF)
-            </a>
-            <button type="button" class="btn btn--outline" id="open-resume-modal-btn">
-              Inspect Resume
-            </button>
+            <sakuga-button id="hero-download-sk">Download Resume PDF</sakuga-button>
+            <sakuga-button variant="secondary" id="open-resume-modal-btn">Inspect Resume</sakuga-button>
             <button type="button" class="btn btn--ghost" id="hero-ask-btn">
               <span class="mono-tag">⌘K</span> Ask Portfolio
             </button>
           </div>
+          <a id="resume-dl-anchor" href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf" hidden>Download Resume PDF</a>
 
           <div class="hero__channels" aria-label="Direct profile links">
             <a href="https://www.linkedin.com/in/vijay-kushwaha-b31ba6218" target="_blank" rel="noopener noreferrer" class="channel-pill">
@@ -171,22 +188,15 @@
               <span class="mono-label">SYSTEMS BLUEPRINT // LIVE INSPECTOR</span>
               <span class="workbench__sub" id="wb-subtitle">Select a production topology or trace execution</span>
             </div>
-            <button type="button" class="btn btn--accent btn--xs" id="wb-trace-btn">
-              <span class="trace-pulse" aria-hidden="true"></span>
-              Simulate Trace
-            </button>
+            <sakuga-button class="sk-btn-compact" id="wb-trace-btn">Simulate Trace</sakuga-button>
           </div>
 
-          <div class="workbench__tabs" role="tablist" aria-label="Select production architecture">
-            <button type="button" class="wb-tab is-active" role="tab" aria-selected="true" data-system="storm">
-              <span>01</span> Storm AI
-            </button>
-            <button type="button" class="wb-tab" role="tab" aria-selected="false" data-system="divers">
-              <span>02</span> DiversAbilities
-            </button>
-            <button type="button" class="wb-tab" role="tab" aria-selected="false" data-system="flow">
-              <span>03</span> Flow CFO
-            </button>
+          <div class="workbench__tabs-wrap">
+            <sakuga-tabs id="wb-sakuga-tabs" label="Select production architecture">
+              <option value="storm">Storm AI</option>
+              <option value="divers">DiversAbilities</option>
+              <option value="flow">Flow CFO</option>
+            </sakuga-tabs>
           </div>
 
           <div class="workbench__stage">
@@ -194,14 +204,40 @@
               <!-- Populated dynamically by js/app.js -->
             </div>
 
+            <div class="wb-progress-wrap" id="wb-progress-wrap" hidden>
+              <sakuga-progress id="wb-progress" label="Pipeline Execution Trace"></sakuga-progress>
+            </div>
+
             <div class="workbench__inspector" id="wb-inspector" aria-live="polite">
               <!-- Populated dynamically by js/app.js -->
+            </div>
+
+            <!-- Amicro AI Reasoning Trace Accordion Morph -->
+            <div class="amicro-trace" id="amicro-trace">
+              <div class="amicro-trace__head">
+                <button type="button" class="amicro-trace__toggle" id="amicro-trace-toggle" aria-expanded="false" aria-controls="amicro-trace-body">
+                  <span class="amicro-shape amicro-shape--diamond" aria-hidden="true"></span>
+                  <span id="amicro-trace-title">Reasoning Trace · 5 verified stages</span>
+                  <span class="amicro-trace__chev" aria-hidden="true">▾</span>
+                </button>
+                <button type="button" class="mini-copy amicro-icon-swap" id="amicro-trace-copy" aria-label="Copy reasoning trace">
+                  <span class="icon-glyph copy-label">Copy trace</span>
+                </button>
+              </div>
+              <div class="amicro-trace__body" id="amicro-trace-body">
+                <div class="amicro-trace__inner">
+                  <div class="amicro-trace__steps" id="amicro-trace-steps"></div>
+                </div>
+              </div>
             </div>
           </div>
 
           <div class="workbench__footer">
             <div class="workbench__stack" id="wb-stack"></div>
-            <a href="#systems" class="workbench__jump">Read full dossier ↓</a>
+            <div class="workbench__footer-right">
+              <sakuga-tooltip class="sk-tip-inline" text="Interactive Sakuga VFX trace: click nodes or run Simulate Trace to step the live execution pipeline." label="About Blueprint Inspector">?</sakuga-tooltip>
+              <a href="#systems" class="workbench__jump">Read full dossier ↓</a>
+            </div>
           </div>
         </div>
       </div>
@@ -244,9 +280,9 @@
 
         <div class="dossier-list">
           <!-- Dossier 01: Storm AI -->
-          <article class="dossier" data-dossier="storm">
+          <article class="dossier amicro-stagger" data-dossier="storm">
             <div class="dossier__meta">
-              <span class="dossier__num">SYS—01</span>
+              <span class="dossier__num"><span class="amicro-shape amicro-shape--squircle" aria-hidden="true"></span> SYS—01</span>
               <span class="dossier__domain">DOMAIN-SPECIFIC POLICY RAG</span>
               <span class="dossier__status">PRODUCTION · MONITORED</span>
             </div>
@@ -306,9 +342,9 @@
           </article>
 
           <!-- Dossier 02: DiversAbilities -->
-          <article class="dossier" data-dossier="divers">
+          <article class="dossier amicro-stagger" data-dossier="divers">
             <div class="dossier__meta">
-              <span class="dossier__num">SYS—02</span>
+              <span class="dossier__num"><span class="amicro-shape amicro-shape--diamond" aria-hidden="true"></span> SYS—02</span>
               <span class="dossier__domain">MULTI-TENANT ENTERPRISE RAG</span>
               <span class="dossier__status">HIGH-THROUGHPUT · SSE</span>
             </div>
@@ -370,9 +406,9 @@
           </article>
 
           <!-- Dossier 03: Flow CFO -->
-          <article class="dossier" data-dossier="flow">
+          <article class="dossier amicro-stagger" data-dossier="flow">
             <div class="dossier__meta">
-              <span class="dossier__num">SYS—03</span>
+              <span class="dossier__num"><span class="amicro-shape amicro-shape--blob" aria-hidden="true"></span> SYS—03</span>
               <span class="dossier__domain">FINANCIAL RISK MLOPS</span>
               <span class="dossier__status">V2 → V3 SHADOW MIGRATION</span>
             </div>
@@ -523,6 +559,7 @@
           <div class="section__title-row">
             <h2 class="section__title">Technical Capabilities</h2>
             <div class="filter-bar" role="group" aria-label="Filter capabilities by engineering domain">
+              <span class="amicro-filter-pill" id="amicro-filter-pill" aria-hidden="true"></span>
               <button type="button" class="filter-btn is-active" data-filter="all">All Disciplines</button>
               <button type="button" class="filter-btn" data-filter="ai">AI &amp; Agents</button>
               <button type="button" class="filter-btn" data-filter="data">Retrieval &amp; DBs</button>
@@ -674,15 +711,8 @@
               Available for AI / ML Engineer, LLM Systems, and Agentic Architecture roles. Download my full resume or reach out directly via email, LinkedIn, GitHub, or phone.
             </p>
             <div class="contact-box__cta">
-              <a href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf" class="btn btn--primary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                Download Resume PDF
-              </a>
-              <button type="button" class="btn btn--outline" id="footer-preview-resume">Preview PDF</button>
+              <sakuga-button id="contact-download-sk">Download Resume PDF</sakuga-button>
+              <sakuga-button variant="secondary" id="footer-preview-resume">Preview PDF</sakuga-button>
               <a href="mailto:vijaykushwaha86885@gmail.com?subject=AI%2FML%20Engineering%20Opportunity" class="btn btn--ghost">Compose Mail ↗</a>
             </div>
           </div>
@@ -760,11 +790,7 @@
         <button type="button" class="icon-btn" data-close-modal="cmd-modal" aria-label="Close retriever">ESC</button>
       </div>
       <div class="cmd-input-wrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="M21 21l-4.35-4.35"></path>
-        </svg>
-        <input type="search" id="cmd-input" class="cmd-input" placeholder="Query skills, LangGraph, RAGAS, Storm AI, Flow CFO, MCA, or actions..." autocomplete="off" />
+        <sakuga-input id="cmd-input" type="search" label="Query portfolio" placeholder="Query skills, LangGraph, RAGAS, Storm AI, Flow CFO, MCA..."></sakuga-input>
       </div>
       <div class="cmd-prompts" aria-label="Suggested queries">
         <button type="button" class="cmd-chip" data-query="LangGraph">LangGraph</button>
@@ -801,9 +827,17 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <!-- Sakuga VFX Toast Notification -->
+  <sakuga-toast id="sk-toast" class="sk-toast-dock" duration="2600"></sakuga-toast>
 
+  <!-- Official Sakuga VFX Components (MIT, zero-dependency, shared window.SakugaFX canvas) -->
+  <script defer src="vendor/sakuga-vfx/button.js"></script>
+  <script defer src="vendor/sakuga-vfx/tabs.js"></script>
+  <script defer src="vendor/sakuga-vfx/input.js"></script>
+  <script defer src="vendor/sakuga-vfx/progress.js"></script>
+  <script defer src="vendor/sakuga-vfx/toast.js"></script>
+  <script defer src="vendor/sakuga-vfx/tooltip.js"></script>
+  <script defer src="vendor/amicro-morph/amicro-morph.js"></script>
   <script defer src="js/data.js"></script>
   <script defer src="js/app.js"></script>
 </body>

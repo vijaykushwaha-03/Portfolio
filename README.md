@@ -6,10 +6,12 @@ Zero-build, editorial systems portfolio engineered for **Vijay Kushwaha** (AI / 
 - **Repository**: https://github.com/vijaykushwaha-03/Portfolio
 
 ## Structure
-- `index.html` — Semantic editorial layout, command palette (`Ctrl+K` / `⌘K`), resume PDF preview modal, and mobile quick-action dock.
-- `css/styles.css` — Archival Paper (light) & Blueprint (dark) design tokens, fluid responsive grids from `375px` mobile through `2560px` wide displays.
+- `index.html` — Semantic editorial layout, [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) interactive controls (`sakuga-button`, `sakuga-tabs`, `sakuga-input`, `sakuga-progress`, `sakuga-toast`, `sakuga-tooltip`), [Amicro Morphing](https://github.com/Subhan-code/Amicro--Micro-transitions-) micro-transitions (Dynamic Island, AI Reasoning Trace, Morphing Shapes, Sliding Pill), command palette (`Ctrl+K` / `⌘K`), resume PDF preview modal, and mobile quick-action dock.
+- `css/styles.css` — Archival Paper (light) & Blueprint (dark) design tokens, `--sk-*` Sakuga VFX palette mapping, and fluid responsive grids from `375px` mobile through `2560px` wide displays.
+- `vendor/sakuga-vfx/` — Official zero-dependency MIT Sakuga VFX custom elements (`button.js`, `tabs.js`, `input.js`, `progress.js`, `toast.js`, `tooltip.js`).
+- `vendor/amicro-morph/` — Zero-build MIT Amicro Morphing & Micro-Transitions (`amicro-morph.css`, `amicro-morph.js`).
 - `js/data.js` — Grounded architectural topologies (`Storm AI`, `DiversAbilities`, `Flow CFO`) and portfolio retriever index.
-- `js/app.js` — Interactive Systems Blueprint Workbench, live trace simulator, dossier tabs, capability discipline filters, grounded retriever, and PDF viewer.
+- `js/app.js` — Interactive Systems Blueprint Workbench, live Sakuga Progress trace simulator, dossier tabs, capability discipline filters, grounded retriever, and PDF viewer.
 - `assets/Vijay_Kushwaha_AI_ML_Resume.pdf` — Downloadable & previewable PDF resume.
 - `tests/e2e_browser_test.ps1` — Automated headless Microsoft Edge CDP browser & multi-viewport E2E test suite.
 
