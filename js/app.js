@@ -132,6 +132,12 @@ function initWorkbench() {
   progressEl?.addEventListener('sakuga:done', () => {
     if (traceBtn && typeof traceBtn.done === 'function') traceBtn.done();
     showToast(`${activeSystemKey.toUpperCase()} trace complete`);
+    setTimeout(() => {
+      if (!isTracing && progressWrap) {
+        progressWrap.hidden = true;
+        if (typeof progressEl.reset === 'function') progressEl.reset();
+      }
+    }, 1500);
   });
 
   traceBtn?.addEventListener('click', () => {
@@ -243,6 +249,29 @@ function initCapabilitiesFilter() {
   });
 
   applyFilter('all');
+}
+
+/* --------------------------------------------------------------------------
+   5B. GitHub Archive Domain Filtering
+   -------------------------------------------------------------------------- */
+function initRepoFilter() {
+  const buttons = $$('[data-repo-filter]');
+  const cards = $$('#repo-grid .repo-card');
+  if (!buttons.length || !cards.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.repoFilter || 'all';
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      cards.forEach((card) => {
+        card.hidden = !(cat === 'all' || card.dataset.repoCat === cat);
+      });
+    });
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -446,10 +475,12 @@ function initUtilities() {
 document.addEventListener('DOMContentLoaded', () => {
   window.AmicroMorph?.initDynamicIsland?.();
   window.AmicroMorph?.initScrollStagger?.();
+  window.AmicroMorph?.initFloatingCursor?.();
   initTheme();
   initWorkbench();
   initDossiers();
   initCapabilitiesFilter();
+  initRepoFilter();
   initModalsAndDrawer();
   initUtilities();
 });

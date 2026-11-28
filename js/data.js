@@ -236,6 +236,34 @@ const KB_ITEMS = [
     keywords: 'education mca bca lj university president institute ahmedabad cgpa 7.49 7.52 2025 2023',
     snippet: 'MCA from LJ University (2025, CGPA 7.49) and BCA from President Institute (2023, CGPA 7.52), Ahmedabad.',
     href: '#experience'
+  },
+  {
+    title: 'AIuthor — Agentic Long-Form Book Generation System',
+    category: 'GITHUB · AI & MULTI-AGENT',
+    keywords: 'aiuthor langgraph fastapi pgvector bm25 hybrid rag book generation multi-agent',
+    snippet: '8 cooperative LangGraph agents with PostgreSQL + pgvector hybrid RAG and DOCX/PDF export.',
+    href: '#github-builds'
+  },
+  {
+    title: 'SafeEye AI & Radiology Report Structuring (Vision & Healthcare)',
+    category: 'GITHUB · ML & VISION',
+    keywords: 'safeeye yolov8 gemini cctv radiology medgemma medsiglip medasr bigmart prometheus vision',
+    snippet: 'YOLOv8 + Gemini workplace safety monitor, MedGemma 27B radiology structuring, and BigMart ML FastAPI deployment.',
+    href: '#github-builds'
+  },
+  {
+    title: 'AI Calling Agent (Asterisk PBX) & MCP Servers',
+    category: 'GITHUB · VOICE & MCP',
+    keywords: 'calling agent asterisk sip whisper tts coqui mcp fastmcp samarth data.gov.in',
+    snippet: 'Local Whisper + Gemini + Coqui XTTS voice calling agent and FastMCP tool-discovery servers.',
+    href: '#github-builds'
+  },
+  {
+    title: 'Foodi MERN & FashionHub E-Commerce (Full-Stack Trade)',
+    category: 'GITHUB · FULL-STACK & COMMERCE',
+    keywords: 'mern foodi react node mongodb express fashionhub laravel php mysql trade ecommerce frontend backend',
+    snippet: 'Full-stack frontend + backend commerce systems: Foodi MERN with Admin panel and FashionHub Laravel + MySQL.',
+    href: '#github-builds'
   }
 ];
 

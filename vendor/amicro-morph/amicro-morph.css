@@ -380,4 +380,104 @@
   .amicro-filter-pill {
     transition-duration: 0.01ms !important;
   }
+  .amicro-cursor {
+    display: none !important;
+  }
 }
+
+/* 7. Amicro Floating Precision Cursor (Desktop Fine-Pointer Only) */
+.amicro-cursor {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483500;
+}
+
+@media (pointer: fine) and (hover: hover) {
+  .amicro-cursor.is-enabled {
+    display: block;
+  }
+}
+
+.amicro-cursor__dot,
+.amicro-cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0;
+  transition: opacity 180ms var(--amicro-ease-out);
+}
+
+.amicro-cursor.is-visible .amicro-cursor__dot,
+.amicro-cursor.is-visible .amicro-cursor__ring {
+  opacity: 1;
+}
+
+.amicro-cursor__dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.amicro-cursor__ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 180ms var(--amicro-ease-out),
+    width 200ms var(--amicro-spring),
+    height 200ms var(--amicro-spring),
+    margin 200ms var(--amicro-spring),
+    border-radius 200ms var(--amicro-spring),
+    border-color 180ms var(--amicro-ease-out),
+    background-color 180ms var(--amicro-ease-out);
+}
+
+.amicro-cursor.is-hover .amicro-cursor__ring {
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.amicro-cursor.is-pill .amicro-cursor__ring {
+  width: auto;
+  min-width: 68px;
+  height: 26px;
+  padding: 0 9px;
+  margin: -13px 0 0 12px;
+  border-radius: 999px;
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.amicro-cursor.is-down .amicro-cursor__ring {
+  transform: scale(0.84);
+}
+
+.amicro-cursor__label {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--bg);
+  white-space: nowrap;
+}
+
+.amicro-cursor.is-pill .amicro-cursor__label {
+  display: inline-block;
+}
+
