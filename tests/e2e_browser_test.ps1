@@ -456,6 +456,14 @@ try {
     Start-Sleep -Milliseconds 250
     $sCon = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
     [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "laptop_1366_contact.png"), [Convert]::FromBase64String($sCon.data))
+
+    $null = Invoke-Cdp 'Emulation.setDeviceMetricsOverride' @{
+      width = 375; height = 812; deviceScaleFactor = 1; mobile = $true; screenWidth = 375; screenHeight = 812
+    }
+    $null = Eval-Js "window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });"
+    Start-Sleep -Milliseconds 300
+    $sMobBot = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
+    [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "mobile_375_bottom.png"), [Convert]::FromBase64String($sMobBot.data))
   }
 
   Write-Host "`n=== 5. DIRECT FILE:// PROTOCOL VERIFICATION ==="
