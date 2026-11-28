@@ -62,6 +62,8 @@ $null = $ps.AddScript({
     '.pdf'  = 'application/pdf'
     '.svg'  = 'image/svg+xml'
     '.png'  = 'image/png'
+    '.txt'  = 'text/plain; charset=utf-8'
+    '.xml'  = 'application/xml; charset=utf-8'
   }
   $listener = New-Object System.Net.HttpListener
   $listener.Prefixes.Add("http://127.0.0.1:$listenPort/")
@@ -101,6 +103,7 @@ try {
     @{ path = '/vendor/amicro-morph/amicro-morph.js'; type = 'application/javascript' },
     @{ path = '/js/data.js'; type = 'application/javascript' },
     @{ path = '/js/app.js'; type = 'application/javascript' },
+    @{ path = '/js/chatbot.js'; type = 'application/javascript' },
     @{ path = '/vendor/sakuga-vfx/button.js'; type = 'application/javascript' },
     @{ path = '/vendor/sakuga-vfx/tabs.js'; type = 'application/javascript' },
     @{ path = '/vendor/sakuga-vfx/input.js'; type = 'application/javascript' },
@@ -108,7 +111,9 @@ try {
     @{ path = '/vendor/sakuga-vfx/toast.js'; type = 'application/javascript' },
     @{ path = '/vendor/sakuga-vfx/tooltip.js'; type = 'application/javascript' },
     @{ path = '/assets/cargofluxx_preview.png'; type = 'image/png' },
-    @{ path = '/assets/Vijay_Kushwaha_AI_ML_Resume.pdf'; type = 'application/pdf' }
+    @{ path = '/assets/Vijay_Kushwaha_AI_ML_Resume.pdf'; type = 'application/pdf' },
+    @{ path = '/robots.txt'; type = 'text/plain' },
+    @{ path = '/sitemap.xml'; type = 'application/xml' }
   )
   foreach ($item in $assetChecks) {
     $resp = Invoke-WebRequest -Uri "http://127.0.0.1:$port$($item.path)" -UseBasicParsing
@@ -405,6 +410,39 @@ try {
       document.getElementById('close-drawer-btn').click();
       out.mobileDrawerWorks = drawerOpened && document.getElementById('mobile-drawer').hidden;
 
+      // 10. Audience Lens switcher & Journey flow checks
+      const lensPanel = document.getElementById('lens-panel');
+      document.querySelector('.lens-btn[data-lens="recruiter"]').click();
+      const recOk = lensPanel.textContent.includes('HR & RECRUITER');
+      document.querySelector('.lens-btn[data-lens="tech"]').click();
+      const techOk = lensPanel.textContent.includes('ENGINEERING LEAD');
+      document.querySelector('.lens-btn[data-lens="freelance"]').click();
+      const freeOk = lensPanel.textContent.includes('FREELANCE & STARTUP');
+      document.querySelector('.lens-btn[data-lens="overview"]').click();
+      out.lensWorks = recOk && techOk && freeOk && lensPanel.textContent.includes('AT A GLANCE');
+
+      const expEl = document.getElementById('experience');
+      const sysEl = document.getElementById('systems');
+      const flowOrderOk = !!(expEl && sysEl && (expEl.compareDocumentPosition(sysEl) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const achieveCount = document.querySelectorAll('#achievements-grid .achieve-card').length;
+      const spotlightCount = document.querySelectorAll('.skills-spotlight .spotlight-card').length;
+      out.journeyFlowWorks = flowOrderOk && achieveCount === 4 && spotlightCount === 4;
+
+      // 11. Floating AI Chatbot widget UI, Inquiry form toggle, and close
+      const chatFab = document.getElementById('vk-chat-fab');
+      const chatPanel = document.getElementById('vk-chat-panel');
+      chatFab.click();
+      const chatOpened = !chatPanel.hidden && chatFab.hidden;
+      const hasWelcome = document.querySelectorAll('#vk-chat-messages .vk-msg--bot').length >= 1;
+      document.getElementById('vk-chat-notify-btn').click();
+      const inqEl = document.getElementById('vk-chat-inquiry');
+      const inqOpened = !inqEl.hidden;
+      document.getElementById('vk-inq-close').click();
+      const inqClosed = inqEl.hidden;
+      document.getElementById('vk-chat-close').click();
+      const chatClosed = chatPanel.hidden && !chatFab.hidden;
+      out.chatbotUiWorks = chatOpened && hasWelcome && inqOpened && inqClosed && chatClosed;
+
       out.jsErrors = window.__e2eErrors;
       return out;
     })()
@@ -428,9 +466,54 @@ try {
   Assert-True $res.themeToggled "Theme toggle switches to Blueprint Dark and persists in localStorage"
   Assert-True $res.linksValid "All Resume, LinkedIn, GitHub, Mail, Phone, and 3 Cert links verified"
   Assert-True $res.mobileDrawerWorks "Mobile navigation drawer opens and closes cleanly"
+  Assert-True $res.lensWorks "Audience Lens switches cleanly across Overview, HR/Recruiters, Tech Leads, and Freelance/Founders"
+  Assert-True $res.journeyFlowWorks "Journey & 4 Achievement cards precede Systems and 4 Skills Spotlight cards are rendered"
+  Assert-True $res.chatbotUiWorks "Floating AI Chatbot opens bottom-right, toggles email notification form, and closes cleanly"
+
+  # Live AI reply, clean assistant framing (no Coarena/model leak), & dynamic follow-up prompts check
+  $initialPrompts = (Eval-Js "Array.from(document.querySelectorAll('#vk-chat-prompts .vk-prompt-chip')).map(c => c.textContent).join('|')")
+  $null = Eval-Js "document.getElementById('vk-chat-fab').click(); document.querySelector('#vk-chat-prompts .vk-prompt-chip[data-prompt*=resume]').click();"
+  $botReplyOk = $false
+  $noApiLeak = $false
+  $dynamicPromptsOk = $false
+  for ($i = 0; $i -lt 30; $i++) {
+    Start-Sleep -Milliseconds 500
+    $chk = Eval-Js "(() => { const msgs = document.querySelectorAll('#vk-chat-messages .vk-msg--bot:not(.vk-msg--typing)'); const hr = document.querySelectorAll('#vk-chat-messages .vk-hr-pack').length; const panelText = document.getElementById('vk-chat-panel').textContent; const nextPrompts = Array.from(document.querySelectorAll('#vk-chat-prompts .vk-prompt-chip')).map(c => c.textContent).join('|'); return { count: msgs.length, hr: hr, nextPrompts: nextPrompts, leaked: /coarena|deepseek|verified profile rag|hr-ready/i.test(panelText) }; })()"
+    if ($chk.count -ge 2 -and $chk.hr -ge 1) {
+      $botReplyOk = $true
+      $noApiLeak = -not $chk.leaked
+      $dynamicPromptsOk = ($chk.nextPrompts -ne $initialPrompts) -and ($chk.nextPrompts.Length -gt 10)
+      break
+    }
+  }
+  Assert-True $botReplyOk "AI Chatbot answers HR query with natural personalized response and renders inline HR Resume Pack"
+  Assert-True $noApiLeak "Chatbot UI & replies contain zero internal Coarena/model/HR-Ready technical labels"
+  Assert-True $dynamicPromptsOk "Suggested questions dynamically update based on the conversation"
+  $seoJs = @'
+(() => {
+  const can = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
+  const desc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+  const ogUrl = document.querySelector('meta[property="og:url"]')?.getAttribute('content') || '';
+  const ldRaw = document.querySelector('script[type="application/ld+json"]')?.textContent || '{}';
+  let ldOk = false;
+  try {
+    const ld = JSON.parse(ldRaw);
+    ldOk = Array.isArray(ld['@graph']) && ld['@graph'].some(x => x['@type'] === 'Person' && x.name === 'Vijay Kushwaha');
+  } catch {}
+  return { ok: can.includes('vijaykushwaha-03.github.io/Portfolio') && desc.includes('AI / ML Engineer') && ogUrl.includes('Portfolio') && ldOk };
+})()
+'@
+  $seoCheck = Eval-Js $seoJs
+  Assert-True $seoCheck.ok "SEO canonical, description, Open Graph, and Schema.org Person JSON-LD verified"
+  $null = Eval-Js "document.getElementById('vk-chat-close').click();"
   Assert-True ($res.jsErrors.Count -eq 0) "Zero runtime JS errors after full interactive flow"
 
   if ($SaveScreenshots) {
+    $null = Eval-Js "window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('vk-chat-fab').click();"
+    Start-Sleep -Milliseconds 350
+    $sChat = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
+    [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "laptop_1366_chatbot.png"), [Convert]::FromBase64String($sChat.data))
+    $null = Eval-Js "document.getElementById('vk-chat-close').click();"
     $null = Eval-Js "window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('wb-trace-btn').shadowRoot.querySelector('button').click(); document.getElementById('wb-progress').set(1, true);"
     Start-Sleep -Milliseconds 450
     $sTrace = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
@@ -464,6 +547,12 @@ try {
     Start-Sleep -Milliseconds 300
     $sMobBot = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
     [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "mobile_375_bottom.png"), [Convert]::FromBase64String($sMobBot.data))
+
+    $null = Eval-Js "window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('vk-chat-fab').click();"
+    Start-Sleep -Milliseconds 300
+    $sMobChat = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }
+    [System.IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "mobile_375_chatbot.png"), [Convert]::FromBase64String($sMobChat.data))
+    $null = Eval-Js "document.getElementById('vk-chat-close').click();"
   }
 
   Write-Host "`n=== 5. DIRECT FILE:// PROTOCOL VERIFICATION ==="

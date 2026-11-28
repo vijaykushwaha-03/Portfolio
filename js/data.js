@@ -176,23 +176,23 @@ const KB_ITEMS = [
   },
   {
     title: 'Storm AI — Council Policy Intelligence System',
-    category: 'PROJECT · SYS—01',
-    keywords: 'storm ai council policy rag postgresql pgvector langgraph llms ragas grounding isolation',
-    snippet: 'Domain-specific policy RAG with council-aware context isolation, LangGraph reasoning, strict grounding, and RAGAS evaluation.',
+    category: 'COMPANY PROJECT · SYS—01 · PRODUCTION',
+    keywords: 'storm ai company vrinsoft production council policy rag postgresql pgvector langgraph llms ragas grounding isolation',
+    snippet: 'Production company policy RAG with council-aware context isolation, LangGraph reasoning, strict grounding, and RAGAS evaluation.',
     href: '#systems'
   },
   {
     title: 'DiversAbilities — Multilingual AI / RAG Platform',
-    category: 'PROJECT · SYS—02',
-    keywords: 'diversabilities multilingual rag qdrant hybrid search reranking sse streaming redis openai django ragas recommendations',
-    snippet: 'Multi-tenant Qdrant RAG platform with structured chunking, dynamic reranking, SSE streaming, Redis caching, and Global AI Search APIs.',
+    category: 'COMPANY PROJECT · SYS—02 · PRODUCTION',
+    keywords: 'diversabilities company vrinsoft production multilingual rag qdrant hybrid search reranking sse streaming redis openai django ragas recommendations',
+    snippet: 'Production company multi-tenant Qdrant RAG platform with structured chunking, dynamic reranking, SSE streaming, Redis caching, and Global AI Search APIs.',
     href: '#systems'
   },
   {
     title: 'Flow CFO — ML Financial Risk Assessment Engine',
-    category: 'PROJECT · SYS—03',
-    keywords: 'flow cfo financial risk ml 19 features scikit-learn celery django sql v2 v3 shadow evaluation rollback mlops',
-    snippet: 'Customer payment-risk ML pipeline with 19 risk features, model versioning, shadow V2-to-V3 evaluation, and rollback safeguards.',
+    category: 'COMPANY PROJECT · SYS—03 · PRODUCTION',
+    keywords: 'flow cfo company vrinsoft production financial risk ml 19 features scikit-learn celery django sql v2 v3 shadow evaluation rollback mlops',
+    snippet: 'Production company payment-risk ML pipeline with 19 risk features, model versioning, shadow V2-to-V3 evaluation, and rollback safeguards.',
     href: '#systems'
   },
   {
@@ -259,13 +259,64 @@ const KB_ITEMS = [
     href: '#github-builds'
   },
   {
-    title: 'ShipTrade (CargoFluxx) — Live Maritime Container Platform',
-    category: 'PROJECT · SYS—04 · LIVE DEPLOYED',
-    keywords: 'shiptrade cargofluxx shipping container booking vercel render react vite django rest postgresql celery otp kyc bill of lading cro ai-built',
-    snippet: 'Live full-stack maritime logistics platform (cargofluxx.vercel.app) with 10-step BL workflow, React/Vite UI, and 16-app Django DRF backend.',
+    title: 'ShipTrade (CargoFluxx) — Freelance Maritime Container Platform',
+    category: 'FREELANCE PROJECT · SYS—04 · LIVE DEPLOYED',
+    keywords: 'shiptrade cargofluxx personal freelance project shipping container booking vercel render react vite django rest postgresql celery otp kyc bill of lading cro ai-built',
+    snippet: 'Personal freelance full-stack maritime logistics platform (cargofluxx.vercel.app) with 10-step BL workflow, React/Vite UI, and 16-app Django DRF backend.',
     href: '#systems'
   }
 ];
 
-  global.__VK_DATA = { SYSTEMS, KB_ITEMS };
+  const LENS_CONTENT = {
+    overview: {
+      badge: 'AT A GLANCE · FOR EVERY VISITOR',
+      headline: 'Bridging dependable backend code with practical, trustworthy AI.',
+      copy: 'From writing my first backend APIs during college to shipping production AI platforms at Vrinsoft Technology, I care about software that actually works for people — fast, honest, well-tested, and easy to maintain.',
+      highlights: [
+        '1+ Yr Production AI & Python Backend',
+        '4 Flagship Production & Live Apps',
+        '70+ Open-Source GitHub Repositories'
+      ],
+      ctaLabel: 'Jump to My Journey ↓',
+      ctaHref: '#experience'
+    },
+    recruiter: {
+      badge: 'HR & RECRUITER SNAPSHOT',
+      headline: 'Hire-ready AI / ML & Python Backend Engineer with verified production impact.',
+      copy: 'Currently an Associate JR AI / ML Developer at Vrinsoft Technology (Aug 2025–Present), following Python/Django backend training at Wisenetic Solutions (Jan–Jul 2025). Holds MCA (2025, 7.49 CGPA) & BCA (2023, 7.52 CGPA) plus OpenAI Academy & Google Cloud credentials.',
+      highlights: [
+        'Base: Ahmedabad · Open to On-Site / Hybrid / Remote',
+        'Verified Track Record: Wisenetic → Vrinsoft',
+        'Instant PDF Resume & Public Cert Links'
+      ],
+      ctaLabel: 'Inspect Experience & Education ↓',
+      ctaHref: '#experience'
+    },
+    tech: {
+      badge: 'ENGINEERING LEAD & ARCHITECT VIEW',
+      headline: 'Stateful LangGraph agents, evaluated RAG, async APIs & safe ML rollouts.',
+      copy: 'Daily stack spans FastAPI, Django DRF, Celery + Redis queues, PostgreSQL/PGVector, Qdrant hybrid search + dynamic reranking, and RAGAS/LangSmith/LangFuse telemetry — with shadow V2→V3 evaluations and rollback safeguards in production.',
+      highlights: [
+        'LangGraph · MCP · OpenAI & Local LLMs',
+        'PGVector · Qdrant · Neo4j · Redis',
+        'RAGAS · LangSmith · APM · Shadow Eval'
+      ],
+      ctaLabel: 'Explore Blueprint Workbench & Stack ↓',
+      ctaHref: '#workbench-card'
+    },
+    freelance: {
+      badge: 'FREELANCE & STARTUP FOUNDERS',
+      headline: 'From raw idea to live AI product or SaaS MVP — built cleanly and fast.',
+      copy: 'Looking to launch a custom AI assistant, automated calling/support workflow, or full-stack web platform? I handle architecture, APIs, database design, AI integration, and deployment — proven by ShipTrade (CargoFluxx), my personal freelance product running live on Vercel & Render.',
+      highlights: [
+        'End-to-End MVP: React + Django / FastAPI',
+        'Custom RAG, Voice Agents & Workflow Automation',
+        'Transparent Communication & AI-Accelerated Speed'
+      ],
+      ctaLabel: 'Start a Project Conversation ↓',
+      ctaHref: '#contact'
+    }
+  };
+
+  global.__VK_DATA = { SYSTEMS, KB_ITEMS, LENS_CONTENT };
 })(window);
