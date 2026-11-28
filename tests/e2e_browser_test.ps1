@@ -62,6 +62,8 @@ $null = $ps.AddScript({
     '.pdf'  = 'application/pdf'
     '.svg'  = 'image/svg+xml'
     '.png'  = 'image/png'
+    '.txt'  = 'text/plain; charset=utf-8'
+    '.xml'  = 'application/xml; charset=utf-8'
   }
   $listener = New-Object System.Net.HttpListener
   $listener.Prefixes.Add("http://127.0.0.1:$listenPort/")
@@ -109,7 +111,9 @@ try {
     @{ path = '/vendor/sakuga-vfx/toast.js'; type = 'application/javascript' },
     @{ path = '/vendor/sakuga-vfx/tooltip.js'; type = 'application/javascript' },
     @{ path = '/assets/cargofluxx_preview.png'; type = 'image/png' },
-    @{ path = '/assets/Vijay_Kushwaha_AI_ML_Resume.pdf'; type = 'application/pdf' }
+    @{ path = '/assets/Vijay_Kushwaha_AI_ML_Resume.pdf'; type = 'application/pdf' },
+    @{ path = '/robots.txt'; type = 'text/plain' },
+    @{ path = '/sitemap.xml'; type = 'application/xml' }
   )
   foreach ($item in $assetChecks) {
     $resp = Invoke-WebRequest -Uri "http://127.0.0.1:$port$($item.path)" -UseBasicParsing
@@ -485,6 +489,22 @@ try {
   Assert-True $botReplyOk "AI Chatbot answers HR query with natural personalized response and renders inline HR Resume Pack"
   Assert-True $noApiLeak "Chatbot UI & replies contain zero internal Coarena/model/HR-Ready technical labels"
   Assert-True $dynamicPromptsOk "Suggested questions dynamically update based on the conversation"
+  $seoJs = @'
+(() => {
+  const can = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
+  const desc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+  const ogUrl = document.querySelector('meta[property="og:url"]')?.getAttribute('content') || '';
+  const ldRaw = document.querySelector('script[type="application/ld+json"]')?.textContent || '{}';
+  let ldOk = false;
+  try {
+    const ld = JSON.parse(ldRaw);
+    ldOk = Array.isArray(ld['@graph']) && ld['@graph'].some(x => x['@type'] === 'Person' && x.name === 'Vijay Kushwaha');
+  } catch {}
+  return { ok: can.includes('vijaykushwaha-03.github.io/Portfolio') && desc.includes('AI / ML Engineer') && ogUrl.includes('Portfolio') && ldOk };
+})()
+'@
+  $seoCheck = Eval-Js $seoJs
+  Assert-True $seoCheck.ok "SEO canonical, description, Open Graph, and Schema.org Person JSON-LD verified"
   $null = Eval-Js "document.getElementById('vk-chat-close').click();"
   Assert-True ($res.jsErrors.Count -eq 0) "Zero runtime JS errors after full interactive flow"
 
