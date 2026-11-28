@@ -202,6 +202,13 @@
         cursor.classList.add('is-visible');
       }
 
+      const noCursor = e.target?.closest?.('[data-no-cursor]');
+      if (noCursor) {
+        cursor.classList.remove('is-visible', 'is-hover', 'is-pill');
+        if (labelEl) labelEl.textContent = '';
+        return;
+      }
+
       const target = e.target?.closest?.('[data-cursor], a, button, sakuga-button, sakuga-tabs, sakuga-tooltip, .wb-node, .repo-card, .cert-card');
       const customLabel = target?.getAttribute?.('data-cursor');
       if (customLabel) {

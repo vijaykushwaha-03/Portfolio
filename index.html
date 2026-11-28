@@ -1095,18 +1095,29 @@
   </div>
 
   <!-- FLOATING VIJAY AI CHATBOT WIDGET (HR & Freelance Concierge) -->
-  <button type="button" class="vk-chat-fab" id="vk-chat-fab" aria-label="Open Vijay AI Assistant" aria-expanded="false" aria-controls="vk-chat-panel">
-    <span class="vk-chat-fab__pulse" aria-hidden="true"></span>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-    </svg>
-    <span class="vk-chat-fab__label">Ask Vijay AI</span>
+  <button type="button" class="vk-chat-fab" id="vk-chat-fab" data-no-cursor aria-label="Open Vijay AI Assistant" aria-expanded="false" aria-controls="vk-chat-panel">
+    <span class="vk-chat-fab__emblem" aria-hidden="true">
+      <svg class="vk-chat-fab__svg" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2.75L14.15 8.85L20.25 11L14.15 13.15L12 19.25L9.85 13.15L3.75 11L9.85 8.85L12 2.75Z" fill="currentColor"/>
+        <path d="M18.75 16.5L19.6 18.65L21.75 19.5L19.6 20.35L18.75 22.5L17.9 20.35L15.75 19.5L17.9 18.65L18.75 16.5Z" fill="currentColor" opacity="0.85"/>
+      </svg>
+      <span class="vk-chat-fab__status" aria-hidden="true"></span>
+    </span>
+    <span class="vk-chat-fab__text">
+      <span class="vk-chat-fab__title">Ask Vijay AI</span>
+      <span class="vk-chat-fab__hint">HR · Projects</span>
+    </span>
   </button>
 
-  <section class="vk-chat-panel" id="vk-chat-panel" aria-label="Vijay AI Portfolio Assistant" hidden>
+  <section class="vk-chat-panel" id="vk-chat-panel" data-no-cursor aria-label="Vijay AI Portfolio Assistant" hidden>
     <header class="vk-chat__head">
       <div class="vk-chat__identity">
-        <span class="vk-chat__avatar" aria-hidden="true">VK</span>
+        <span class="vk-chat__avatar" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.75L14.15 8.85L20.25 11L14.15 13.15L12 19.25L9.85 13.15L3.75 11L9.85 8.85L12 2.75Z" fill="currentColor"/>
+            <path d="M18.75 16.5L19.6 18.65L21.75 19.5L19.6 20.35L18.75 22.5L17.9 20.35L15.75 19.5L17.9 18.65L18.75 16.5Z" fill="currentColor" opacity="0.85"/>
+          </svg>
+        </span>
         <div>
           <h2 class="vk-chat__title">Vijay AI Concierge</h2>
           <p class="vk-chat__sub">HR-Ready · Coarena Model API</p>
