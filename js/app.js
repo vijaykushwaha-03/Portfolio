@@ -487,7 +487,7 @@ function initUtilities() {
 }
 
 /* --------------------------------------------------------------------------
-   8. Visitor Audience Lens (HR / Recruiters, Tech Leads, Freelance)
+   8. Visitor Audience Lens (HR / Recruiters, Tech Leads, Product & Revenue)
    -------------------------------------------------------------------------- */
 function initAudienceLens() {
   const bar = $('#lens-bar');

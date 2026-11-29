@@ -259,10 +259,10 @@ const KB_ITEMS = [
     href: '#github-builds'
   },
   {
-    title: 'ShipTrade (CargoFluxx) — Freelance Maritime Container Platform',
-    category: 'FREELANCE PROJECT · SYS—04 · LIVE DEPLOYED',
-    keywords: 'shiptrade cargofluxx personal freelance project shipping container booking vercel render react vite django rest postgresql celery otp kyc bill of lading cro ai-built',
-    snippet: 'Personal freelance full-stack maritime logistics platform (cargofluxx.vercel.app) with 10-step BL workflow, React/Vite UI, and 16-app Django DRF backend.',
+    title: 'ShipTrade (CargoFluxx) — Personal Full-Stack Container Platform',
+    category: 'PERSONAL PROJECT · SYS—04 · LIVE DEPLOYED',
+    keywords: 'shiptrade cargofluxx personal full-stack project shipping container booking vercel render react vite django rest postgresql celery otp kyc bill of lading cro ai-built',
+    snippet: 'Personal end-to-end full-stack maritime logistics platform (cargofluxx.vercel.app) with 10-step BL workflow, React/Vite UI, and 16-app Django DRF backend.',
     href: '#systems'
   }
 ];
@@ -304,17 +304,17 @@ const KB_ITEMS = [
       ctaLabel: 'Explore Blueprint Workbench & Stack ↓',
       ctaHref: '#workbench-card'
     },
-    freelance: {
-      badge: 'FREELANCE & STARTUP FOUNDERS',
-      headline: 'From raw idea to live AI product or SaaS MVP — built cleanly and fast.',
-      copy: 'Looking to launch a custom AI assistant, automated calling/support workflow, or full-stack web platform? I handle architecture, APIs, database design, AI integration, and deployment — proven by ShipTrade (CargoFluxx), my personal freelance product running live on Vercel & Render.',
+    product: {
+      badge: 'PRODUCT IMPACT & AI INTEGRATION',
+      headline: 'Turn existing products & websites into smarter, higher-revenue AI platforms.',
+      copy: 'Whether embedding AI features into an already-built product (semantic search, personalized recommendations, RAG chat, payment-risk scoring) or building pure AI/ML & full-stack systems from scratch like ShipTrade (CargoFluxx), I focus on measurable user value and business impact.',
       highlights: [
-        'End-to-End MVP: React + Django / FastAPI',
-        'Custom RAG, Voice Agents & Workflow Automation',
-        'Transparent Communication & AI-Accelerated Speed'
+        'Upgrade Existing Products with Revenue-Driving AI',
+        'Pure AI Agents, Hybrid RAG & Risk ML Engines',
+        'End-to-End Full-Stack Ownership: React + Django / FastAPI'
       ],
-      ctaLabel: 'Start a Project Conversation ↓',
-      ctaHref: '#contact'
+      ctaLabel: 'See Shipped AI Systems ↓',
+      ctaHref: '#systems'
     }
   };
 
