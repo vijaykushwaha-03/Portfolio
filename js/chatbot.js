@@ -1,5 +1,5 @@
 /**
- * Vijay AI Assistant — HR-First Personalized Career & Freelance Concierge
+ * Vijay AI Assistant — Personalized Career & Product AI Concierge
  * Powered by Coarena Model API (https://coarena.ai/api/v1) with strict resume grounding,
  * inline HR Resume Packs, Email Notification dispatch (FormSubmit + mailto fallback),
  * Coarena reply rating (/v1/feedback), and offline local RAG fallback.
@@ -13,17 +13,17 @@
 
   const SYSTEM_PROMPT = [
     "You are Vijay Kushwaha's personal portfolio assistant — warm, observant, grounded, and genuinely helpful.",
-    'Reason carefully about who is asking (an HR recruiter, engineering manager, or startup/freelance founder) and tailor your answer to what actually matters to them.',
+    'Reason carefully about who is asking (an HR recruiter, engineering manager, or product founder) and tailor your answer to what actually matters to them.',
     'STRICT GROUNDING RULES — ONLY state facts listed below. Never invent companies, metrics, dates, or tools (for example, NEVER mention Pinecone, FAISS, AWS Bedrock, or unlisted technologies):',
-    '- Identity: Vijay Kushwaha, AI / ML Engineer in Ahmedabad, Gujarat, India (open to full-time AI/ML & Python backend roles and selective freelance MVP builds).',
+    '- Identity: Vijay Kushwaha, AI / ML Engineer in Ahmedabad, Gujarat, India (open to full-time AI/ML & Python backend roles, integrating revenue-driving AI features into existing platforms, and building pure AI/ML systems).',
     '- Current Company Role: Associate JR AI / ML Developer at Vrinsoft Technology Pvt. Ltd., Ahmedabad (Aug 2025 – Present).',
     '- Prior Company Role: Software Engineer Trainee (Python Backend) at Wisenetic Solutions, Ahmedabad (Jan 2025 – Jul 2025, 7 months — Django DRF APIs & PostgreSQL optimization).',
     '- Education: MCA, LJ University Ahmedabad (2025, CGPA 7.49); BCA, President Institute Ahmedabad (2023, CGPA 7.52).',
-    '- Company Production Projects at Vrinsoft:',
+    '- Company Production Projects at Vrinsoft (mixing AI feature integration into live platforms & pure AI/ML engineering):',
     '  1. Storm AI: Council policy RAG intelligence with strict council-aware isolation, PostgreSQL + PGVector, LangGraph workflows, citation grounding, and RAGAS.',
-    '  2. DiversAbilities: Multi-tenant multilingual RAG & recommendations using Qdrant hybrid search, dynamic reranking, Redis cache, real-time SSE streaming, and RAGAS.',
-    '  3. Flow CFO: Payment-risk ML engine using 19 customer financial features, Scikit-learn, Django, SQL, Celery async jobs, model versioning, shadow V2-to-V3 rollout, and rollback safeguards.',
-    '- Personal Freelance Project (built & shipped independently end-to-end):',
+    '  2. DiversAbilities: Upgraded enterprise platform with multi-tenant multilingual RAG chat, Qdrant hybrid search, dynamic reranking, content recommendations, Redis cache, SSE streaming, and RAGAS.',
+    '  3. Flow CFO: Integrated ML payment-risk scoring into financial workflows using 19 customer features, Scikit-learn, Django, SQL, Celery async jobs, shadow V2-to-V3 rollout, and rollback safeguards.',
+    '- Personal End-to-End Full-Stack Project (built independently):',
     '  4. ShipTrade (CargoFluxx) [https://cargofluxx.vercel.app/login]: Full-stack maritime container booking platform (Exporters, Vendors, Admins across a 10-step Bill of Lading flow) built with AI-assisted speed using React 18 + Vite + Tailwind on Vercel and a 16-app Django REST + PostgreSQL + Celery + SimpleJWT backend on Render.',
     '- Key Open-Source GitHub Builds (70+ repos on github.com/vijaykushwaha-03):',
     '  AIuthor (8 LangGraph agents + pgvector BM25 RAG book writer), AI Calling Agent (Asterisk SIP + Whisper STT + Gemini + Coqui XTTS), MCP Servers (FastMCP + OpenAI), SafeEye AI (YOLOv8 + Gemini safety vision), Radiology Report Structuring (MedGemma 27B + MedSigLIP + MedASR), BigMart ML (Gradient Boosting + FastAPI + Prometheus), Samarth Govt Data Q&A.',
@@ -31,36 +31,36 @@
     '- Verified Certifications: OpenAI Academy (Agents & Workflows, qb3dhri73h), Google Cloud Badges, Analytics Vidhya ML/AI.',
     '- Contact: vijaykushwaha86885@gmail.com | +91-9558228161 | linkedin.com/in/vijay-kushwaha-b31ba6218 | github.com/vijaykushwaha-03 | instagram.com/vijyyy___003',
     'STYLE & REASONING RULES:',
-    '- Speak naturally like a thoughtful human advisor explaining the "why" — connect Vijay’s specific projects to how he helps the visitor’s team or product.',
+    '- Speak naturally like a thoughtful human advisor explaining the "why" — show how Vijay improves existing products with practical AI (recommendations, search, RAG, risk scoring) as well as building pure AI/ML systems.',
     '- Keep replies concise (~80–125 words, crisp short paragraphs or 2–4 clean bullets). Avoid dumping raw URLs/contact lists verbatim unless specifically asked (because the chat widget already renders clean Resume/Contact/Notify cards below your text!).',
-    '- NEVER mention any underlying AI provider, API, model name, or phrases like "HR-Ready" or "Verified Profile RAG".',
+    '- NEVER mention any underlying AI provider, API, model name, or phrases like "HR-Ready" or "Verified Profile RAG", and avoid calling his work "freelance".',
     '- OPTIONAL INTERACTIVE TAGS (put cleanly at the very end on their own line when relevant):',
     '  - [[ACTION:HR_PACK]] when discussing resume/CV, hiring fit, experience summary, education, certs, or contacts.',
-    '  - [[ACTION:INQUIRY]] when visitor wants to hire, interview, book a call, discuss a freelance project, or notify Vijay.',
+    '  - [[ACTION:INQUIRY]] when visitor wants to hire, interview, book a call, discuss an AI project/role, or notify Vijay.',
     '  - [[SUGGEST:Follow-up question 1|Follow-up question 2|Follow-up question 3]] with 3 short, natural follow-up questions tailored specifically to what was just discussed (max ~6 words each).'
   ].join('\n');
 
   const INITIAL_PROMPTS = [
     { label: 'Why hire Vijay?', prompt: 'Why should a hiring team bring Vijay on as an AI / ML Engineer?' },
     { label: 'Share Resume & CV', prompt: 'I am hiring and would like Vijay’s resume, summary, and contact details.' },
-    { label: 'Company vs Freelance', prompt: 'Walk me through his Vrinsoft company systems vs his freelance ShipTrade build.' },
+    { label: 'AI Upgrades vs Pure AI', prompt: 'How has he integrated AI into existing products vs building pure AI/ML systems?' },
     { label: 'Notify Vijay ✉', action: 'inquiry' }
   ];
 
   function deriveFollowUpPrompts(userQuery, replyText) {
     const combined = `${userQuery} ${replyText}`.toLowerCase();
-    if (/freelance|shiptrade|cargofluxx|mvp|founder|client/.test(combined)) {
+    if (/shiptrade|cargofluxx|mvp|founder|product|revenue|integrat|upgrade/.test(combined)) {
       return [
         { label: 'ShipTrade tech stack?', prompt: 'Break down the frontend and backend workflow of ShipTrade (CargoFluxx).' },
         { label: 'Voice & AI agent builds?', prompt: 'Tell me about his Asterisk AI Calling Agent and AIuthor multi-agent systems.' },
         { label: 'Share Resume & CV', prompt: 'Please share Vijay’s resume and certifications.' },
-        { label: 'Start an MVP / Hire ✉', action: 'inquiry' }
+        { label: 'Contact Vijay ✉', action: 'inquiry' }
       ];
     }
     if (/storm|divers|flow cfo|vrinsoft|rag|langgraph|qdrant|pgvector|mlops|shadow/.test(combined)) {
       return [
         { label: 'How does he ensure accuracy?', prompt: 'How does Vijay use RAGAS, grounding, and shadow evaluation in production?' },
-        { label: 'See ShipTrade freelance', prompt: 'Tell me about ShipTrade (CargoFluxx), his personal freelance build.' },
+        { label: 'See ShipTrade project', prompt: 'Tell me about ShipTrade (CargoFluxx), his personal full-stack build.' },
         { label: 'Core skills & stack?', prompt: 'What are Vijay’s strongest daily backend and AI/ML tools?' },
         { label: 'Schedule a chat ✉', action: 'inquiry' }
       ];
@@ -68,7 +68,7 @@
     if (/resume|cv|hr|recruiter|experience|education|mca|bca|cert|wisenetic|availability|notice/.test(combined)) {
       return [
         { label: 'Production projects at Vrinsoft?', prompt: 'What production AI projects did Vijay work on at Vrinsoft Technology?' },
-        { label: 'Freelance delivery proof?', prompt: 'Tell me about the live freelance product Vijay built independently.' },
+        { label: 'End-to-end ShipTrade build?', prompt: 'Tell me about the live full-stack product Vijay built independently.' },
         { label: 'Open-source AI agents?', prompt: 'Which of his GitHub repositories best show his agentic AI skills?' },
         { label: 'Send interview alert ✉', action: 'inquiry' }
       ];
@@ -82,7 +82,7 @@
   }
 
   const HR_KEYWORDS = /\b(hr|recruiter|hiring|hire|role|job|position|opening|resume|cv|experience|qualification|education|mca|bca|salary|notice|interview|contact|email|phone|call|linkedin|cert|skills?|stack)\b/i;
-  const INQUIRY_KEYWORDS = /\b(hire|hiring|interview|reach out|notify|contact vijay|send message|freelance|project|build me|mvp|proposal|quote|interested|collaborate|book|schedule|call him|email him|message him)\b/i;
+  const INQUIRY_KEYWORDS = /\b(hire|hiring|interview|reach out|notify|contact vijay|send message|project|build me|mvp|proposal|interested|collaborate|book|schedule|call him|email him|message him)\b/i;
 
   function $(sel, root = document) {
     return root.querySelector(sel);
@@ -172,17 +172,17 @@
     const q = query.toLowerCase();
     const { KB_ITEMS = [] } = window.__VK_DATA || {};
 
-    if (/freelance|mvp|shiptrade|cargofluxx|startup|founder|client|website|project for/.test(q)) {
+    if (/shiptrade|cargofluxx|mvp|founder|product|revenue|integrat|upgrade/.test(q)) {
       return {
         text: [
-          'Vijay is great fit if you want an **end-to-end AI or full-stack product** built cleanly and reliably.',
-          '- **Proven Freelance Delivery:** Independently built & shipped **ShipTrade (CargoFluxx)** (https://cargofluxx.vercel.app/login) with React + Vite on Vercel and a 16-app Django DRF + PostgreSQL + Celery backend on Render.',
-          '- **How He Helps Founders:** Handles system design, APIs, databases, and custom RAG or voice AI workflows from prototype through live launch.',
-          'Would you like to share your idea so Vijay receives a quick email alert?'
+          'Vijay has hands-on experience both **upgrading existing platforms with AI** and **building full-stack & AI systems from scratch**:',
+          '- **Revenue-Driving AI Features:** Built Global AI Search, content recommendations, multilingual SSE assistants, and 19-feature payment-risk scoring inside production company platforms.',
+          '- **Independent Full-Stack Build:** Engineered **ShipTrade (CargoFluxx)** (https://cargofluxx.vercel.app/login) end-to-end with React + Vite on Vercel and a 16-app Django DRF + PostgreSQL + Celery backend on Render.',
+          'Would you like to send Vijay a quick note about your team or product?'
         ].join('\n'),
         showHrPack: true,
         showInquiry: true,
-        suggestions: deriveFollowUpPrompts(query, 'freelance'),
+        suggestions: deriveFollowUpPrompts(query, 'product'),
         requestId: null
       };
     }
@@ -232,7 +232,7 @@
       text: [
         'Vijay brings **1+ years of production Python backend and applied AI/ML experience** across enterprise platforms and independent full-stack products.',
         '- **Enterprise AI at Vrinsoft:** Storm AI (Policy RAG), DiversAbilities (Multilingual Qdrant RAG), Flow CFO (Risk ML).',
-        '- **Freelance Product:** ShipTrade / CargoFluxx live on Vercel & Render.',
+        '- **Personal Full-Stack App:** ShipTrade / CargoFluxx live on Vercel & Render.',
         'Ask about his engineering decisions, role fit, or send him a quick note below.'
       ].join('\n'),
       showHrPack: true,
@@ -568,7 +568,7 @@
     appendBotBubble({
       text: [
         'Hi there! I’m **Vijay’s portfolio assistant** 👋',
-        'Ask me about his production AI & Python engineering at **Vrinsoft**, his **ShipTrade** freelance platform, skills, or hiring availability — or jump in with one of the questions below.'
+        'Ask how he integrates revenue-driving AI features into existing apps, his **Vrinsoft production systems**, **ShipTrade**, or hiring availability — or pick a question below.'
       ].join('\n'),
       showHrPack: false,
       showInquiry: false,

@@ -417,10 +417,11 @@ try {
       const recOk = lensPanel.textContent.includes('HR & RECRUITER');
       document.querySelector('.lens-btn[data-lens="tech"]').click();
       const techOk = lensPanel.textContent.includes('ENGINEERING LEAD');
-      document.querySelector('.lens-btn[data-lens="freelance"]').click();
-      const freeOk = lensPanel.textContent.includes('FREELANCE & STARTUP');
+      document.querySelector('.lens-btn[data-lens="product"]').click();
+      const prodOk = lensPanel.textContent.includes('PRODUCT IMPACT & AI INTEGRATION');
       document.querySelector('.lens-btn[data-lens="overview"]').click();
-      out.lensWorks = recOk && techOk && freeOk && lensPanel.textContent.includes('AT A GLANCE');
+      out.lensWorks = recOk && techOk && prodOk && lensPanel.textContent.includes('AT A GLANCE');
+      out.noFreelanceText = !/\bfreelance\b/i.test(document.body.innerText);
 
       const expEl = document.getElementById('experience');
       const sysEl = document.getElementById('systems');
@@ -467,7 +468,8 @@ try {
   Assert-True $res.themeToggled "Theme toggle switches to Blueprint Dark and persists in localStorage"
   Assert-True $res.linksValid "All Resume, LinkedIn, GitHub, Mail, Phone, and 3 Cert links verified"
   Assert-True $res.mobileDrawerWorks "Mobile navigation drawer opens and closes cleanly"
-  Assert-True $res.lensWorks "Audience Lens switches cleanly across Overview, HR/Recruiters, Tech Leads, and Freelance/Founders"
+  Assert-True $res.lensWorks "Audience Lens switches cleanly across Overview, HR/Recruiters, Tech Leads, and Product/Revenue"
+  Assert-True $res.noFreelanceText "Rendered portfolio body contains zero unwanted freelance phrasing"
   Assert-True $res.journeyFlowWorks "Journey & 4 Achievement cards precede Systems and 4 Skills Spotlight cards are rendered"
   Assert-True $res.chatbotUiWorks "Floating AI Chatbot opens bottom-right, toggles email notification form, and closes cleanly"
 
