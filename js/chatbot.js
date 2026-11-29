@@ -250,9 +250,12 @@
     ];
 
     for (const modelId of COARENA_MODELS) {
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 9000) : null;
       try {
         const res = await fetch(`${COARENA_BASE}/chat/completions`, {
           method: 'POST',
+          signal: controller?.signal,
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${COARENA_KEY}`
@@ -265,6 +268,7 @@
             messages
           })
         });
+        if (timer) clearTimeout(timer);
         if (!res.ok) continue;
         const requestId = res.headers.get('x-coarena-request-id') || null;
         const data = await res.json();
@@ -305,6 +309,7 @@
           requestId: requestId || data?.id || null
         };
       } catch {
+        if (timer) clearTimeout(timer);
         // Try next model or gracefully fall back to grounded local response
       }
     }

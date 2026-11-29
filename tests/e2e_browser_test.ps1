@@ -477,7 +477,7 @@ try {
   $botReplyOk = $false
   $noApiLeak = $false
   $dynamicPromptsOk = $false
-  for ($i = 0; $i -lt 30; $i++) {
+  for ($i = 0; $i -lt 45; $i++) {
     Start-Sleep -Milliseconds 500
     $chk = Eval-Js "(() => { const msgs = document.querySelectorAll('#vk-chat-messages .vk-msg--bot:not(.vk-msg--typing)'); const hr = document.querySelectorAll('#vk-chat-messages .vk-hr-pack').length; const panelText = document.getElementById('vk-chat-panel').textContent; const nextPrompts = Array.from(document.querySelectorAll('#vk-chat-prompts .vk-prompt-chip')).map(c => c.textContent).join('|'); return { count: msgs.length, hr: hr, nextPrompts: nextPrompts, leaked: /coarena|deepseek|verified profile rag|hr-ready/i.test(panelText) }; })()"
     if ($chk.count -ge 2 -and $chk.hr -ge 1) {
