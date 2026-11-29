@@ -29,7 +29,7 @@
     '  AIuthor (8 LangGraph agents + pgvector BM25 RAG book writer), AI Calling Agent (Asterisk SIP + Whisper STT + Gemini + Coqui XTTS), MCP Servers (FastMCP + OpenAI), SafeEye AI (YOLOv8 + Gemini safety vision), Radiology Report Structuring (MedGemma 27B + MedSigLIP + MedASR), BigMart ML (Gradient Boosting + FastAPI + Prometheus), Samarth Govt Data Q&A.',
     '- Core Verified Stack: Python, FastAPI, Django, Django REST Framework, LangGraph, LangChain, MCP, OpenAI & Local LLMs, Gemini, Qdrant, PGVector, Neo4j, Redis, PostgreSQL, Celery, Docker, SSE, RAGAS, LangSmith, LangFuse.',
     '- Verified Certifications: OpenAI Academy (Agents & Workflows, qb3dhri73h), Google Cloud Badges, Analytics Vidhya ML/AI.',
-    '- Contact: vijaykushwaha86885@gmail.com | +91-9558228161 | linkedin.com/in/vijay-kushwaha-b31ba6218 | github.com/vijaykushwaha-03',
+    '- Contact: vijaykushwaha86885@gmail.com | +91-9558228161 | linkedin.com/in/vijay-kushwaha-b31ba6218 | github.com/vijaykushwaha-03 | instagram.com/vijyyy___003',
     'STYLE & REASONING RULES:',
     '- Speak naturally like a thoughtful human advisor explaining the "why" — connect Vijay’s specific projects to how he helps the visitor’s team or product.',
     '- Keep replies concise (~80–125 words, crisp short paragraphs or 2–4 clean bullets). Avoid dumping raw URLs/contact lists verbatim unless specifically asked (because the chat widget already renders clean Resume/Contact/Notify cards below your text!).',
