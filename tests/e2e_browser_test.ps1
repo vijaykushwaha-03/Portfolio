@@ -394,6 +394,7 @@ try {
         hrefs.includes('assets/Vijay_Kushwaha_AI_ML_Resume.pdf') &&
         hrefs.includes('https://www.linkedin.com/in/vijay-kushwaha-b31ba6218') &&
         hrefs.includes('https://github.com/vijaykushwaha-03') &&
+        hrefs.includes('https://www.instagram.com/vijyyy___003/') &&
         hrefs.some(h => h.startsWith('mailto:vijaykushwaha86885@gmail.com')) &&
         hrefs.includes('tel:+919558228161') &&
         hrefs.includes('https://academy.openai.com/home/certificate/qb3dhri73h') &&
@@ -498,7 +499,8 @@ try {
   let ldOk = false;
   try {
     const ld = JSON.parse(ldRaw);
-    ldOk = Array.isArray(ld['@graph']) && ld['@graph'].some(x => x['@type'] === 'Person' && x.name === 'Vijay Kushwaha');
+    const p = Array.isArray(ld['@graph']) ? ld['@graph'].find(x => x['@type'] === 'Person' && x.name === 'Vijay Kushwaha') : null;
+    ldOk = !!(p && Array.isArray(p.sameAs) && p.sameAs.includes('https://www.instagram.com/vijyyy___003/'));
   } catch {}
   return { ok: can.includes('vijaykushwaha-03.github.io/Portfolio') && desc.includes('AI / ML Engineer') && ogUrl.includes('Portfolio') && ldOk };
 })()
