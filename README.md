@@ -1,9 +1,11 @@
-# Vijay Kushwaha — AI / ML Engineer Portfolio
+# Source Code — `vijaykushwaha-03/Portfolio`
 
-Zero-build, editorial systems portfolio engineered for **Vijay Kushwaha** (AI / ML Engineer — LangGraph, Hybrid RAG, RAGAS, MCP, FastAPI, Django, Financial Risk ML).
+> **Looking for the live website?** Open **[Vijay Kushwaha — AI / ML Engineer Portfolio](https://vijaykushwaha-03.github.io/Portfolio/)** or download the **[Resume PDF](https://vijaykushwaha-03.github.io/Portfolio/assets/Vijay_Kushwaha_AI_ML_Resume.pdf)**.
 
-- **Live Portfolio**: https://vijaykushwaha-03.github.io/Portfolio/
-- **Repository**: https://github.com/vijaykushwaha-03/Portfolio
+Source repository for the zero-build static web app powering `https://vijaykushwaha-03.github.io/Portfolio/`.
+
+- **Live Website**: https://vijaykushwaha-03.github.io/Portfolio/
+- **Root Redirect**: https://vijaykushwaha-03.github.io/
 
 ## Structure
 - `index.html` — Semantic editorial layout, [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) interactive controls (`sakuga-button`, `sakuga-tabs`, `sakuga-input`, `sakuga-progress`, `sakuga-toast`, `sakuga-tooltip`), [Amicro Morphing](https://github.com/Subhan-code/Amicro--Micro-transitions-) micro-transitions (Dynamic Island, AI Reasoning Trace, Morphing Shapes, Sliding Pill), command palette (`Ctrl+K` / `⌘K`), resume PDF preview modal, and mobile quick-action dock.
