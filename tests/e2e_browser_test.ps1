@@ -596,8 +596,16 @@ try {
   const risk = await send('who pays late');
   const readme = await send('how did the book writer keep track of characters');
   const readmeSource = cited();
+  const factory = await send('recognizing dangerous situations on factory floors');
+  const factorySource = cited();
+  const repair = await send('You missed my point again');
+  const repairQuiet = get('vk-chat-prompts').hidden;
+  const corrected = await send('No, I meant his college grades');
+  const correctedSource = cited();
+  const technical = await send('What happens if a prediction is wrong?');
   return { hello, decline, quiet, social, clarify, clock, project, stack, detail, next, unrelated,
-    education, resumeSource, fuzzyRepo, repoSource, repoLink, continuedSource, risk, readme, readmeSource };
+    education, resumeSource, fuzzyRepo, repoSource, repoLink, continuedSource, risk, readme, readmeSource,
+    factory, factorySource, repair, repairQuiet, corrected, correctedSource, technical };
 })()
 '@
   $intent = Eval-Js $intentJs
@@ -609,6 +617,10 @@ try {
   Assert-True ($intent.fuzzyRepo -match 'AIuthor' -and $intent.repoSource -match 'github.com/vijaykushwaha-03/AIuthor' -and $intent.continuedSource -eq $intent.repoSource) "Misspelled repository and follow-up link resolve to the same source"
   Assert-True ($intent.risk -match 'invoice' -and $intent.risk -match 'late') "Everyday phrasing receives a plain-language payment risk answer"
   Assert-True ($intent.readme -match 'memory|continuity|characters' -and $intent.readmeSource -match 'github.com/.+/blob/') "Detailed project question retrieves a linked README"
+  Assert-True ($intent.factorySource -match 'SafeEye' -and $intent.factory -match 'safety|hazard|PPE') "Semantic paraphrase retrieves workplace safety without a named project"
+  Assert-True ($intent.repairQuiet -and $intent.repair -match 'focus') "Frustrated feedback requests clarification"
+  Assert-True ($intent.corrected -match '7.49' -and $intent.correctedSource -match 'pdf#page=2') "Correction changes topic and evidence"
+  Assert-True ($intent.technical -notmatch 'Which part should I focus on') "Negative wording within a technical question is not treated as a complaint"
   $seoJs = @'
 (() => {
   const can = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';

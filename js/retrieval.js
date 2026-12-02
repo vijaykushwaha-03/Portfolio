@@ -49,7 +49,7 @@
       }
       if (counts.has(word)) terms.set(word, quality * Math.log(1 + documents.length / counts.get(word)));
     }
-    if (terms.size < queryTokens.size / 2) return [];
+    const semantic = globalThis.portfolioSemantics?.search(context) || [];
     const kind = /\b(github|githb|repo|repository|source code)\b/.test(query) ? 'github' :
       /\b(resume|cv)\b/.test(query) ? 'resume' : '';
     const ranked = documents.map(({ record, title, body }) => {
@@ -59,11 +59,21 @@
         if (title.has(term) || body.has(term)) matched++;
         score += weight * (title.has(term) ? 3 : body.has(term) ? 1 : 0);
       }
-      if (matched < queryTokens.size / 2) score = 0;
+      if (matched < queryTokens.size / 2 || terms.size < queryTokens.size / 2) score = 0;
       if (kind === record.kind) score *= 2;
       return { record, score };
     }).filter(hit => hit.score >= 3).sort((a,b) => b.score - a.score);
-    return ranked.slice(0, 4).map(hit => hit.record);
+    const meaning = semantic.filter(hit => hit.score >= 0.45 && hit.score >= semantic[0].score - 0.07);
+    if (!ranked.length) return meaning.slice(0, 4).map(hit => hit.record);
+    // Reciprocal-rank fusion lets a semantic match win even without shared tokens.
+    const fused = new Map();
+    for (const [list, weight] of [[ranked, 1], [meaning, kind ? 0.75 : 1.05]]) {
+      list.slice(0, 12).forEach(({ record }, i) => {
+        const preference = kind && record.kind === kind ? 1.35 : 1;
+        fused.set(record, (fused.get(record) || 0) + weight * preference / (3 + i));
+      });
+    }
+    return [...fused].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([record]) => record);
   }
   globalThis.retrievePortfolio = retrieve;
 })();

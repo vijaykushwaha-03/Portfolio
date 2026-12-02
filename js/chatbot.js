@@ -186,6 +186,20 @@
     const showInquiry = INQUIRY_KEYWORDS.test(query);
     let text;
     const previous = history.at(-1);
+    const correction = query.match(/\b(?:i meant|i was asking about|i(?:’m|'m| am) asking about|my question was about)\s+(.+)/i);
+    if (correction) {
+      const revised = buildReply(correction[1], []);
+      return { ...revised, text: 'Got it. ' + revised.text };
+    }
+    const intent = globalThis.portfolioSemantics?.dialogueIntent(query);
+    if (intent === 'repair') return brief('I missed what you were asking. Which part should I focus on?');
+    if (intent === 'decline') return brief('You’re welcome. I’ll leave it there.');
+    if (intent === 'positive' && !query.includes('?')) return brief('Glad that helped!');
+    if (intent === 'simplify' && previous?.sources?.length) {
+      const simple = evidenceReply('in simple words', previous.sources);
+      return { text: simple === previous.content ? 'Which part would you like me to unpack?' : simple,
+        topic: previous.topic, sources: previous.sources, quiet: true };
+    }
     const followUp = /\b(it|its|that project|this project|that system|tell me more|go on|stack)\b/.test(words);
     const hits = globalThis.retrievePortfolio(query, previous?.topic || '');
     const broadResume = /\b(resume|cv|résumé)\b/i.test(words) &&
@@ -259,12 +273,26 @@
     subtitle.textContent = idleLabel;
     inputEl.maxLength = 2400;
     let pending = false;
+    let encoderLoad;
+    function loadEncoder() {
+      if (!encoderLoad) {
+        encoderLoad = new Promise(resolve => {
+          const script = document.createElement('script');
+          script.src = 'vendor/potion/encoder.js';
+          script.onload = () => resolve(true);
+          script.onerror = () => resolve(false);
+          document.head.append(script);
+        });
+      }
+      return encoderLoad;
+    }
 
     function scrollMessagesToBottom() {
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
     function openChat() {
+      loadEncoder();
       panel.hidden = false;
       fab.hidden = true;
       fab.setAttribute('aria-expanded', 'true');
@@ -424,6 +452,13 @@
       closeInquiryPanel();
       appendUserBubble(query);
       inputEl.value = '';
+      if (!globalThis.portfolioSemantics?.initialize()) {
+        pending = true;
+        formEl.setAttribute('aria-busy', 'true');
+        await loadEncoder();
+        pending = false;
+        formEl.removeAttribute('aria-busy');
+      }
       const reply = buildReply(query, history);
       if (endpoint || (window.LanguageModel && !reply.quiet)) {
         pending = true;

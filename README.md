@@ -22,7 +22,7 @@ Source repository for the zero-build static web app powering `https://vijaykushw
 
 ### Portfolio chat
 
-The Pages frontend and optional Worker share a passage index and a lexical retriever. The index contains portfolio sections, text extracted from the résumé with PDF page links, public GitHub repository metadata, and README excerpts for featured repositories. Ranking uses term rarity, title matches, common layperson phrases, and conservative single-edit typo correction. An empty `portfolio-chat-endpoint` uses browser retrieval and an available on-device model. A configured Worker sends retrieved passages and up to three previous exchanges to Coarena.
+The Pages frontend and optional Worker share a passage index and a hybrid retriever. The index contains portfolio sections, text extracted from the résumé with PDF page links, public GitHub repository metadata, and README excerpts for featured repositories. Ranking combines sentence-vector cosine similarity with term rarity, title matches, and typo correction. The browser loads the English encoder when chat opens. It also compares short feedback messages to conversational examples to distinguish a correction, a request for simpler wording, and a polite close. An empty `portfolio-chat-endpoint` uses browser retrieval and an available on-device model. A configured Worker sends retrieved passages and up to three previous exchanges to Coarena.
 
 Refresh the index after changing the portfolio or résumé, or to pick up GitHub changes. From the repository root, run `python -m pip install beautifulsoup4 pypdf` and `python chat-service/refresh_index.py`. Publish the generated `js/evidence.js` with the frontend and redeploy any configured Worker. Visitors use that snapshot without making GitHub requests.
 
