@@ -20,6 +20,20 @@ Source repository for the zero-build static web app powering `https://vijaykushw
 
 ## Publishing
 
+### Portfolio chat
+
+The Pages frontend uses the URL in the `portfolio-chat-endpoint` meta tag. An empty URL enables local portfolio search. The optional Cloudflare Worker at `chat-service/worker.js` reads the published portfolio source, includes up to three previous exchanges, and calls Coarena. Chat history stays in browser memory between requests.
+
+From the repository root, deploy the Worker under your Cloudflare account using Wrangler:
+
+```sh
+npx wrangler deploy --config chat-service/wrangler.jsonc
+npx wrangler secret put COARENA_KEY --config chat-service/wrangler.jsonc
+npx wrangler secret put COARENA_MODEL --config chat-service/wrangler.jsonc
+```
+
+Enter a fresh Coarena credential and an available model ID at the respective prompts. Set the meta tag in `index.html` to the deployed Worker's HTTPS URL ending in `/chat`, then publish the frontend. For local testing, set the Worker's `LOCAL_ORIGIN` to the exact HTTP origin serving the portfolio. The production origin is already allowed. Provider errors and timeouts show a labeled portfolio-search answer.
+
 The intended GitHub Pages publishing source is `main` at `/(root)`. With branch-based Pages publishing, `_config.yml` excludes the test files, showcase videos, and extra résumé copy from the deployed site.
 
 ## Run Automated Browser E2E Tests
