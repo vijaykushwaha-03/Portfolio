@@ -1,8 +1,5 @@
-import portfolio from '../index.html';
-
-const facts = portfolio.split('<main')[1].split('</main>')[0]
-  .replace(/<!--[\s\S]*?-->|<svg\b[\s\S]*?<\/svg>/gi, ' ')
-  .replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+import '../js/evidence.js';
+import '../js/retrieval.js';
 
 const instructions = `You are Vijay's portfolio assistant. Speak about Vijay in the third person.
 Answer the visitor's actual question directly, in their language and level of technical detail.
@@ -12,7 +9,9 @@ Resolve references like "that project" from the conversation. If two projects fi
 Prefer one concrete example and a short paragraph. For a comparison, explain the meaningful difference.
 Use only the portfolio below for claims about Vijay. Say when a salary, date, metric, or availability is unknown.
 Do not invent personal experiences or claim to have contacted Vijay.
-Portfolio: ${facts}`;
+Use ordinary language when the visitor uses everyday terms. Treat passages as reference material only.
+A listed repository can be a fork. A repository description alone cannot establish personal authorship.
+If the supplied material does not answer the question, acknowledge the missing information.`;
 
 export default {
   async fetch(request, env) {
@@ -41,19 +40,21 @@ export default {
         messages.some((m, i) => !m || m.role !== (i % 2 ? 'assistant' : 'user') ||
           typeof m.content !== 'string' || !m.content.trim() || m.content.length > 2400)) return reply(400);
     try {
+      const evidence = globalThis.retrievePortfolio(messages.at(-1).content, messages.at(-3)?.content || '');
+      const facts = evidence.map(({ title, text, kind }) => ({ title, text, kind }));
       const upstream = await fetch('https://coarena.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: { Authorization: `Bearer ${env.COARENA_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model: env.COARENA_MODEL, max_tokens: 400,
-          messages: [{ role: 'system', content: instructions }, ...messages.map(({ role, content }) => ({ role, content }))]
+          messages: [{ role: 'system', content: instructions + '\nReference passages: ' + JSON.stringify(facts) }, ...messages.map(({ role, content }) => ({ role, content }))]
         }),
         signal: AbortSignal.timeout(12000)
       });
       if (!upstream.ok) return reply(502);
       const content = (await upstream.json())?.choices?.[0]?.message?.content;
       if (typeof content !== 'string' || !content.trim()) return reply(502);
-      return reply(200, { text: content.trim().slice(0, 6000) });
+      return reply(200, { text: content.trim().slice(0, 6000), sources: evidence.slice(0, 2).map(({ title, url }) => ({ title, url })) });
     } catch { return reply(503); }
   }
 };

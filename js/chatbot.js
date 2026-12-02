@@ -131,6 +131,30 @@
     });
   }
 
+  function evidenceReply(query, hits) {
+    const [best] = hits;
+    const sentences = best.text.split(/(?:\s+-\s+|(?<=[.!?])\s+)/).filter(Boolean);
+    const terms = query.toLowerCase().match(/[a-z0-9]+/g) || [];
+    const relevance = line => terms.filter(t => t.length > 2 && line.toLowerCase().includes(t)).length;
+    const relevant = sentences.map((line, i) => ({ line, i, score: relevance(line) }))
+      .sort((a, b) => b.score - a.score || a.i - b.i).slice(0, 2).sort((a, b) => a.i - b.i);
+    const passage = relevant.map(s => s.line).join(' ');
+    if (/\b(simple|layman|plain english|in short|books?|pays? late|hard hats?)\b/i.test(query)) {
+      const examples = [
+        [/aiuthor/i, 'AIuthor helps turn a book idea into a manuscript. Different agents plan, write, and edit it.'],
+        [/flow cfo/i, 'Flow CFO looks at past payments to estimate which invoices might be paid late.'],
+        [/safeeye/i, 'SafeEye uses camera footage to spot workplace safety issues, such as missing protective equipment.'],
+        [/storm ai/i, 'Storm AI helps people look up council policies and grounds its answers in the relevant council’s documents.'],
+        [/diversabilities/i, 'DiversAbilities helps people search their organization’s documents and ask questions in different languages.']
+      ];
+      const example = examples.find(([pattern]) => pattern.test(best.title));
+      if (example && !/\b(how did|which|stack|language|characters|memory|format|agents are)\b/i.test(query)) return example[1];
+    }
+    if (best.kind === 'github') return '**' + best.title + '**' + (passage ? ' — ' + passage : ' is listed on Vijay’s GitHub profile.');
+    if (best.kind === 'resume' && best.title.includes('|')) return best.title.split('|').slice(0, 2).map(s => s.trim()).join(' at ') + '. ' + passage;
+    return passage || best.title;
+  }
+
   function buildReply(query, history) {
     const { SYSTEMS, KB_ITEMS, LENS_CONTENT, searchPortfolio } = window.__VK_DATA;
     const words = query.toLowerCase().normalize('NFKC').replace(/[’']/g, '')
@@ -156,9 +180,27 @@
       return { text: /salary|notice period/.test(words) ? 'Vijay hasn’t listed those hiring terms. You can ask him directly.' : 'I can’t see Vijay’s calendar. Send him a note with a time that works for you.', showInquiry: true };
     if (/^(?:to )?(?:contact|call|reach|message)(?: him| vijay)?$/.test(words))
       return { text: 'You can email Vijay at ' + OWNER_EMAIL + ' or leave him a message here.', showInquiry: true };
+    if (/\b(his email|email address|email him|email vijay)\b/.test(words))
+      return { text: 'Vijay’s email is ' + OWNER_EMAIL + '.', showInquiry: true };
     const showHrPack = HR_KEYWORDS.test(query);
     const showInquiry = INQUIRY_KEYWORDS.test(query);
     let text;
+    const previous = history.at(-1);
+    const followUp = /\b(it|its|that project|this project|that system|tell me more|go on|stack)\b/.test(words);
+    const hits = globalThis.retrievePortfolio(query, previous?.topic || '');
+    const broadResume = /\b(resume|cv|résumé)\b/i.test(words) &&
+      !/education|job|college|marks|grade|degree|cgpa|technolog|skill|employ|stud/.test(words);
+    const knownPipeline = previous?.topic && Object.keys(SYSTEMS).some(key => previous.topic.toLowerCase().startsWith(key));
+    const namedPipeline = /\bstorm ai\b|\bdiversabilities\b|\bflow cfo\b/.test(words);
+    if (followUp && previous?.sources?.length && /\b(link|code|source|repo)\b/.test(words)) {
+      return { text: 'Here’s the source for ' + previous.topic + '.', topic: previous.topic, sources: previous.sources };
+    }
+    const specific = /\b(simple|layman|compare|resume|cv|features|evaluation|risk|github|repo|readme)\b/.test(words);
+    if (hits.length && !broadResume && !(followUp && knownPipeline) && (!namedPipeline || specific) &&
+        !/\b(hire|hiring)\b/.test(words)) {
+      const best = hits[0];
+      return { text: evidenceReply(query, hits), topic: best.title, sources: [best], showHrPack: false, showInquiry: false };
+    }
 
     if (/\b(resume|cv)\b/i.test(words) || words.includes('résumé')) {
       text = LENS_CONTENT.recruiter.copy;
@@ -166,7 +208,6 @@
       text = LENS_CONTENT.product.copy;
     } else {
       const prior = history.at(-1)?.topic;
-      const followUp = /\b(it|its|that project|this project|that system|tell me more|go on|stack)\b/.test(words);
       const items = KB_ITEMS.filter((item) => item.href?.startsWith('#'));
       const ranked = searchPortfolio(words, items);
       const explicit = ranked.find(({ item }) => words.split(' ').some(word =>
@@ -186,7 +227,7 @@
           return { text, topic: item.title, step, showHrPack: false, showInquiry: false };
         }
         else text = item.title + '\n' + item.snippet;
-        return { text, topic: item.title, showHrPack, showInquiry };
+        return { text, topic: item.title, sources: hits.slice(0, 1), showHrPack, showInquiry };
       }
       if (/\b(hire|hiring|recruiter|background|experience)\b/.test(words)) text = LENS_CONTENT.recruiter.copy;
       else return brief('I’m not sure what you mean by “' + query.slice(0, 100) + '”. What would you like to know?');
@@ -329,13 +370,24 @@
       promptBar.scrollLeft = 0;
     }
 
-    function appendBotBubble({ text, showHrPack, showInquiry }) {
+    function appendBotBubble({ text, showHrPack, showInquiry, sources = [] }) {
       const row = document.createElement('div');
       row.className = 'vk-msg vk-msg--bot';
 
       const bubble = document.createElement('div');
       bubble.className = 'vk-msg__bubble';
       renderMarkdownSafe(bubble, text);
+      for (const source of sources) {
+        const link = document.createElement('a');
+        link.href = source.url;
+        link.textContent = (source.kind === 'github' ? 'GitHub' : source.kind === 'resume' ? 'Résumé' : 'Portfolio') + ' · ' + source.title;
+        link.className = 'vk-msg__source';
+        if (!source.url.startsWith('#')) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        bubble.append(link);
+      }
 
       if (showHrPack) {
         bubble.appendChild(createHrPackElement());
@@ -386,14 +438,18 @@
           if (!endpoint) {
             const model = window.LanguageModel;
             if (await model.availability() === 'available') {
-              const facts = window.__VK_DATA.KB_ITEMS.map(item => item.title + ': ' + item.snippet).join('\n');
+              const evidence = globalThis.retrievePortfolio(query, history.at(-1)?.topic || '');
+              const facts = evidence.map(item => item.title + ': ' + item.text).join('\n');
               const session = await model.create({ initialPrompts: [
                 { role: 'system', content: 'You are Vijay’s portfolio assistant. Answer the visitor directly and conversationally. Use previous turns to understand references. Clarify ambiguous questions. Only use these facts for claims about Vijay:\n' + facts },
                 ...messages.slice(0, -1)
               ] });
               try {
                 const generated = await session.prompt(query, { signal: AbortSignal.timeout(20000) });
-                if (generated.trim()) reply.text = generated.trim();
+                if (generated.trim()) {
+                  reply.text = generated.trim();
+                  reply.sources = evidence.slice(0, 2);
+                }
                 subtitle.textContent = 'Answered on this device';
               } finally { session.destroy(); }
             } else subtitle.textContent = idleLabel;
@@ -406,6 +462,9 @@
             const result = await response.json();
             if (typeof result.text !== 'string' || !result.text.trim()) throw new Error('Empty reply');
             reply.text = result.text.trim();
+            if (Array.isArray(result.sources)) {
+              reply.sources = result.sources.map(source => globalThis.portfolioEvidence.find(item => item.url === source.url && item.title === source.title)).filter(Boolean).slice(0, 2);
+            }
             subtitle.textContent = idleLabel;
           }
         } catch {
@@ -415,7 +474,7 @@
           formEl.removeAttribute('aria-busy');
         }
       }
-      history.push({ role: 'Visitor', content: query }, { role: 'Assistant', content: reply.text, topic: reply.topic, step: reply.step });
+      history.push({ role: 'Visitor', content: query }, { role: 'Assistant', content: reply.text, topic: reply.topic, step: reply.step, sources: reply.sources });
       if (history.length > 6) history.splice(0, history.length - 6);
       appendBotBubble(reply);
       renderSuggestedPrompts(reply.quiet ? [] : deriveFollowUpPrompts(query, reply.text));
