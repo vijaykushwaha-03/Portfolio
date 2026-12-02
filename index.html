@@ -184,7 +184,7 @@
   </header>
 
   <!-- Mobile Navigation Drawer -->
-  <div class="drawer" id="mobile-drawer" hidden>
+  <dialog class="drawer" id="mobile-drawer" aria-label="Mobile menu" hidden>
     <div class="drawer__backdrop" data-close-drawer></div>
     <aside class="drawer__panel" aria-label="Mobile menu">
       <div class="drawer__head">
@@ -209,7 +209,7 @@
         </div>
       </div>
     </aside>
-  </div>
+  </dialog>
 
   <main id="main-content">
     <!-- HERO: Editorial Thesis + Interactive Agentic Architecture Workbench -->
@@ -424,7 +424,7 @@
 
         <div class="ledger">
           <!-- Role 1 -->
-          <article class="ledger__row">
+          <article class="ledger__row" id="experience-vrinsoft">
             <div class="ledger__period">
               <span class="ledger__dates">AUG 2025 — PRESENT</span>
               <span class="ledger__loc">Ahmedabad, India</span>
@@ -446,7 +446,7 @@
           </article>
 
           <!-- Role 2 -->
-          <article class="ledger__row">
+          <article class="ledger__row" id="experience-wisenetic">
             <div class="ledger__period">
               <span class="ledger__dates">JAN 2025 — JUL 2025</span>
               <span class="ledger__loc">Ahmedabad, India</span>
@@ -1162,7 +1162,7 @@
   </div>
 
   <!-- COMMAND PALETTE / GROUNDED PORTFOLIO RETRIEVER (Ctrl+K) -->
-  <div class="modal" id="cmd-modal" role="dialog" aria-modal="true" aria-labelledby="cmd-title" hidden>
+  <dialog class="modal" id="cmd-modal" aria-labelledby="cmd-title" hidden>
     <div class="modal__backdrop" data-close-modal="cmd-modal"></div>
     <div class="modal__dialog cmd-dialog">
       <div class="cmd-head">
@@ -1184,10 +1184,10 @@
         <!-- Populated by js/app.js -->
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- RESUME PDF PREVIEW MODAL -->
-  <div class="modal" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+  <dialog class="modal" id="resume-modal" aria-labelledby="resume-modal-title" hidden>
     <div class="modal__backdrop" data-close-modal="resume-modal"></div>
     <div class="modal__dialog resume-dialog">
       <div class="resume-dialog__head">
@@ -1205,7 +1205,7 @@
         <iframe id="resume-iframe" title="Vijay Kushwaha Resume PDF Preview" loading="lazy"></iframe>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- FLOATING VIJAY AI CHATBOT WIDGET (Career & Product AI Assistant) -->
   <button type="button" class="vk-chat-fab" id="vk-chat-fab" data-no-cursor aria-label="Open Vijay AI Assistant" aria-expanded="false" aria-controls="vk-chat-panel">
@@ -1218,7 +1218,7 @@
     </span>
     <span class="vk-chat-fab__text">
       <span class="vk-chat-fab__title">Ask Vijay AI</span>
-      <span class="vk-chat-fab__hint">Ask anything</span>
+      <span class="vk-chat-fab__hint">Work, skills &amp; hiring</span>
     </span>
   </button>
 
@@ -1237,7 +1237,7 @@
         </div>
       </div>
       <div class="vk-chat__head-actions">
-        <button type="button" class="vk-head-btn" id="vk-chat-resume-btn" title="Preview Resume PDF">CV</button>
+        <button type="button" class="vk-head-btn" id="vk-chat-resume-btn" data-preview-resume title="Preview Resume PDF">CV</button>
         <button type="button" class="vk-head-btn vk-head-btn--accent" id="vk-chat-notify-btn" title="Notify Vijay by Email">Notify</button>
         <button type="button" class="icon-btn vk-chat__close" id="vk-chat-close" aria-label="Close AI Assistant">✕</button>
       </div>
@@ -1250,14 +1250,19 @@
         <button type="button" class="mini-copy" id="vk-inq-close" aria-label="Close inquiry form">Back to chat</button>
       </div>
       <form class="vk-inq__form" id="vk-inq-form">
-        <input type="text" id="vk-inq-name" class="vk-inq__field" placeholder="Your Name (e.g. Priya, Talent Lead)" required />
-        <input type="email" id="vk-inq-email" class="vk-inq__field" placeholder="Your Email (e.g. hr@company.com)" required />
+        <input type="text" id="vk-inq-name" class="vk-inq__field" aria-label="Your name" autocomplete="name" placeholder="Your name" required />
+        <input type="email" id="vk-inq-email" class="vk-inq__field" aria-label="Your email" autocomplete="email" placeholder="Your email" required />
         <select id="vk-inq-intent" class="vk-inq__field" aria-label="Inquiry purpose">
           <option value="HR / Full-Time AI-ML Role">HR / Full-Time AI-ML Role</option>
           <option value="Interview / Screening Call">Interview / Screening Call</option>
           <option value="AI Integration / Engineering Collaboration">AI Integration / Engineering Collaboration</option>
         </select>
-        <textarea id="vk-inq-message" class="vk-inq__field vk-inq__textarea" rows="2" placeholder="Role details, project idea, or interview slot..."></textarea>
+        <textarea id="vk-inq-message" class="vk-inq__field vk-inq__textarea" aria-label="Inquiry message" rows="2" placeholder="Role details, project idea, or interview slot..."></textarea>
+        <label class="vk-inq__consent">
+          <input type="checkbox" id="vk-inq-share-chat" />
+          Include recent chat messages with my inquiry
+        </label>
+        <p class="vk-inq__status">Send Email Alert uses FormSubmit to deliver your inquiry to Vijay.</p>
         <div class="vk-inq__btns">
           <button type="submit" class="vk-pack-btn vk-pack-btn--primary" id="vk-inq-submit">Send Email Alert</button>
           <button type="button" class="vk-pack-btn" id="vk-inq-mailto">Open Mail App ↗</button>

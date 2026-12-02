@@ -198,6 +198,8 @@ try {
 
   Write-Host "`n=== 3. RESPONSIVE MULTI-DEVICE LAYOUT AUDIT ==="
   $viewports = @(
+    @{ name = 'mobile_320'; w = 320; h = 568; mobile = $true },
+    @{ name = 'landscape_844'; w = 844; h = 390; mobile = $true },
     @{ name = 'mobile_375';   w = 375;  h = 812;  mobile = $true },
     @{ name = 'tablet_768';   w = 768;  h = 1024; mobile = $true },
     @{ name = 'laptop_1366';  w = 1366; h = 768;  mobile = $false },
@@ -215,6 +217,19 @@ try {
       (() => {
         const vw = window.innerWidth;
         const docScrollW = document.documentElement.scrollWidth;
+        const get = id => document.getElementById(id);
+        get('open-cmd-btn').click();
+        const searchRect = document.querySelector('.cmd-dialog').getBoundingClientRect();
+        const searchFits = searchRect.top >= 0 && searchRect.bottom <= innerHeight;
+        get('cmd-modal').querySelector('button[data-close-modal]').click();
+        get('vk-chat-fab').click();
+        get('vk-chat-notify-btn').click();
+        const inquiry = get('vk-chat-inquiry');
+        inquiry.scrollTop = inquiry.scrollHeight;
+        const send = get('vk-inq-submit');
+        const rect = send.getBoundingClientRect();
+        const inquiryReachable = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === send;
+        get('vk-chat-close').click();
         const culprits = [];
         document.querySelectorAll('section, header, footer, h1, h2, .workbench, .dossier, .contact-box').forEach(el => {
           const r = el.getBoundingClientRect();
@@ -224,6 +239,7 @@ try {
         });
         return {
           innerWidth: vw,
+          searchFits, inquiryReachable,
           scrollWidth: docScrollW,
           overflowX: docScrollW > vw + 1,
           culprits: culprits,
@@ -237,6 +253,8 @@ try {
     Assert-True (-not $m.overflowX) "$($vp.name): zero horizontal overflow (scrollWidth=$($m.scrollWidth), innerWidth=$($m.innerWidth))"
     Assert-True ($m.culprits.Count -eq 0) "$($vp.name): all major containers stay within viewport bounds ($($m.culprits -join '; '))"
     Assert-True ($m.jsErrors -eq 0) "$($vp.name): zero console/runtime JS errors"
+    Assert-True $m.searchFits "$($vp.name): command palette fits vertically"
+    Assert-True $m.inquiryReachable "$($vp.name): inquiry send button is reachable"
     if ($vp.mobile -and $vp.w -le 639) {
       Assert-True ($m.dockDisplay -eq 'grid') "$($vp.name): mobile quick-action dock is visible"
     }
@@ -473,25 +491,78 @@ try {
   Assert-True $res.journeyFlowWorks "Journey & 4 Achievement cards precede Systems and 4 Skills Spotlight cards are rendered"
   Assert-True $res.chatbotUiWorks "Floating AI Chatbot opens bottom-right, toggles email notification form, and closes cleanly"
 
-  # Live AI reply, clean assistant framing (no Coarena/model leak), & dynamic follow-up prompts check
-  $initialPrompts = (Eval-Js "Array.from(document.querySelectorAll('#vk-chat-prompts .vk-prompt-chip')).map(c => c.textContent).join('|')")
-  $null = Eval-Js "document.getElementById('vk-chat-fab').click(); document.querySelector('#vk-chat-prompts .vk-prompt-chip[data-prompt*=resume]').click();"
-  $botReplyOk = $false
-  $noApiLeak = $false
-  $dynamicPromptsOk = $false
-  for ($i = 0; $i -lt 45; $i++) {
-    Start-Sleep -Milliseconds 500
-    $chk = Eval-Js "(() => { const msgs = document.querySelectorAll('#vk-chat-messages .vk-msg--bot:not(.vk-msg--typing)'); const hr = document.querySelectorAll('#vk-chat-messages .vk-hr-pack').length; const panelText = document.getElementById('vk-chat-panel').textContent; const nextPrompts = Array.from(document.querySelectorAll('#vk-chat-prompts .vk-prompt-chip')).map(c => c.textContent).join('|'); return { count: msgs.length, hr: hr, nextPrompts: nextPrompts, leaked: /coarena|deepseek|verified profile rag|hr-ready/i.test(panelText) }; })()"
-    if ($chk.count -ge 2 -and $chk.hr -ge 1) {
-      $botReplyOk = $true
-      $noApiLeak = -not $chk.leaked
-      $dynamicPromptsOk = ($chk.nextPrompts -ne $initialPrompts) -and ($chk.nextPrompts.Length -gt 10)
-      break
-    }
+  $regressionJs = @"
+(async () => {
+  const get = id => document.getElementById(id);
+  const click = id => get(id).click();
+  const commandTrigger = get('open-cmd-btn');
+  commandTrigger.focus();
+  click('open-cmd-btn');
+  const command = get('cmd-modal');
+  const commandInput = get('cmd-input');
+  const query = 'qzx & 917: unlisted';
+  commandInput.value = query;
+  commandInput.dispatchEvent(new Event('input', { bubbles: true }));
+  const literalSearch = get('cmd-results').querySelector('.cmd-item__title')?.textContent.includes(query);
+  command.dispatchEvent(new Event('cancel', { cancelable: true }));
+  const restoredFocus = !command.open && command.hidden && document.activeElement === commandTrigger;
+
+  const tab = document.querySelector('.d-tab[aria-selected=true]');
+  tab.focus();
+  tab.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  const next = tab.nextElementSibling;
+  const keyboardTab = document.activeElement === next && tab.tabIndex === -1 &&
+    next.getAttribute('aria-selected') === 'true' && !get(next.getAttribute('aria-controls')).hidden;
+
+  if (get('vk-chat-panel').hidden) click('vk-chat-fab');
+  const prompts = get('vk-chat-prompts').textContent;
+  document.querySelector('#vk-chat-prompts [data-prompt*=resume]').click();
+  const reply = [...document.querySelectorAll('#vk-chat-messages .vk-msg--bot')].at(-1);
+  const resumeReply = !!reply.querySelector('.vk-hr-pack') && /Vrinsoft/i.test(reply.textContent);
+  const suggestionsUpdated = get('vk-chat-prompts').textContent !== prompts;
+  click('vk-chat-resume-btn');
+  const fromChat = get('resume-modal').open;
+  get('resume-modal').dispatchEvent(new Event('cancel', { cancelable: true }));
+  const resumeFocus = fromChat && document.activeElement === get('vk-chat-resume-btn');
+
+  click('vk-chat-notify-btn');
+  const share = get('vk-inq-share-chat');
+  const uncheckedInitially = !share.checked;
+  const requests = [];
+  const originalFetch = window.fetch;
+  window.fetch = async (url, options) => {
+    requests.push(JSON.parse(options.body));
+    return { ok: true, json: async () => ({ success: false }) };
+  };
+  try {
+    get('vk-inq-name').value = 'Browser Test';
+    get('vk-inq-email').value = 'visitor@example.test';
+    get('vk-inq-message').value = 'Check privacy controls';
+    const submit = async () => {
+      get('vk-inq-form').requestSubmit();
+      await new Promise(resolve => setTimeout(resolve, 0));
+    };
+    await submit();
+    const fallbackShown = get('vk-inq-status').textContent.includes('Open Mail App');
+    share.checked = true;
+    await submit();
+    const consent = uncheckedInitially && !!requests[0] && !Object.hasOwn(requests[0], 'chat_context') &&
+      requests[1]?.chat_context.includes('Visitor:') && fallbackShown;
+    return { literalSearch, restoredFocus, keyboardTab, resumeReply, suggestionsUpdated, resumeFocus, consent };
+  } finally {
+    window.fetch = originalFetch;
+    get('vk-inq-form').reset();
   }
-  Assert-True $botReplyOk "AI Chatbot answers HR query with natural personalized response and renders inline HR Resume Pack"
-  Assert-True $noApiLeak "Chatbot UI & replies contain zero internal Coarena/model/HR-Ready technical labels"
-  Assert-True $dynamicPromptsOk "Suggested questions dynamically update based on the conversation"
+})()
+"@
+  $regression = Eval-Js $regressionJs
+  Assert-True $regression.literalSearch "Unmatched search displays the entered text"
+  Assert-True $regression.restoredFocus "Command palette restores focus on close"
+  Assert-True $regression.keyboardTab "Dossier tabs support arrow navigation"
+  Assert-True $regression.resumeReply "Local assistant uses portfolio content and shows the resume pack"
+  Assert-True $regression.suggestionsUpdated "Assistant updates suggested questions after a reply"
+  Assert-True $regression.resumeFocus "Resume opened from chat restores focus to its chat button"
+  Assert-True $regression.consent "Inquiry sends chat only with opt-in and exposes the email fallback"
   $seoJs = @'
 (() => {
   const can = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';

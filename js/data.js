@@ -150,6 +150,33 @@
   }
 };
 
+function readText(root, selector) {
+  return root.querySelector(selector).textContent.replace(/\s+/g, ' ').trim();
+}
+
+function projectEntry(key, keywords) {
+  const project = document.querySelector(`[data-dossier="${key}"]`);
+  return {
+    title: readText(project, '.dossier__title'),
+    category: readText(project, '.dossier__domain'),
+    keywords,
+    snippet: readText(project, '.dossier__summary'),
+    href: '#systems'
+  };
+}
+
+function experienceEntry(key, keywords) {
+  const role = document.getElementById(`experience-${key}`);
+  const dates = readText(role, '.ledger__dates');
+  return {
+    title: `${readText(role, '.ledger__org')} — ${readText(role, 'h3')}`,
+    category: `EXPERIENCE · ${dates}`,
+    keywords,
+    snippet: readText(role, '.ledger__bullets li'),
+    href: '#experience'
+  };
+}
+
 const KB_ITEMS = [
   {
     title: 'Download Resume PDF',
@@ -174,41 +201,11 @@ const KB_ITEMS = [
     href: 'https://github.com/vijaykushwaha-03',
     external: true
   },
-  {
-    title: 'Storm AI — Council Policy Intelligence System',
-    category: 'COMPANY PROJECT · SYS—01 · PRODUCTION',
-    keywords: 'storm ai company vrinsoft production council policy rag postgresql pgvector langgraph llms ragas grounding isolation',
-    snippet: 'Production company policy RAG with council-aware context isolation, LangGraph reasoning, strict grounding, and RAGAS evaluation.',
-    href: '#systems'
-  },
-  {
-    title: 'DiversAbilities — Multilingual AI / RAG Platform',
-    category: 'COMPANY PROJECT · SYS—02 · PRODUCTION',
-    keywords: 'diversabilities company vrinsoft production multilingual rag qdrant hybrid search reranking sse streaming redis openai django ragas recommendations',
-    snippet: 'Production company multi-tenant Qdrant RAG platform with structured chunking, dynamic reranking, SSE streaming, Redis caching, and Global AI Search APIs.',
-    href: '#systems'
-  },
-  {
-    title: 'Flow CFO — ML Financial Risk Assessment Engine',
-    category: 'COMPANY PROJECT · SYS—03 · PRODUCTION',
-    keywords: 'flow cfo company vrinsoft production financial risk ml 19 features scikit-learn celery django sql v2 v3 shadow evaluation rollback mlops',
-    snippet: 'Production company payment-risk ML pipeline with 19 risk features, model versioning, shadow V2-to-V3 evaluation, and rollback safeguards.',
-    href: '#systems'
-  },
-  {
-    title: 'Vrinsoft Technology Pvt. Ltd. — Associate JR AI / ML Developer',
-    category: 'EXPERIENCE · AUG 2025 – PRESENT',
-    keywords: 'vrinsoft experience fastapi django langgraph pgvector openai local llm celery redis apm ragas',
-    snippet: 'Architecting AI microservices (FastAPI, Django), hybrid PGVector RAG pipelines, LangGraph agents, Celery/Redis async workers, and RAGAS/APM.',
-    href: '#experience'
-  },
-  {
-    title: 'Wisenetic Solutions — Software Engineer Trainee (Python Backend)',
-    category: 'EXPERIENCE · JAN 2025 – JUL 2025',
-    keywords: 'wisenetic python backend django rest framework drf postgresql query optimization third-party apis',
-    snippet: 'Built Django REST Framework APIs, optimized PostgreSQL queries, and implemented rigorous validation & third-party API integrations.',
-    href: '#experience'
-  },
+  projectEntry('storm', 'storm ai company vrinsoft production council policy rag postgresql pgvector langgraph llms ragas grounding isolation'),
+  projectEntry('divers', 'diversabilities company vrinsoft production multilingual rag qdrant hybrid search reranking sse streaming redis openai django ragas recommendations'),
+  projectEntry('flow', 'flow cfo company vrinsoft production financial risk ml 19 features scikit-learn celery django sql v2 v3 shadow evaluation rollback mlops'),
+  experienceEntry('vrinsoft', 'vrinsoft experience fastapi django langgraph pgvector openai local llm celery redis apm ragas'),
+  experienceEntry('wisenetic', 'wisenetic python backend django rest framework drf postgresql query optimization third-party apis'),
   {
     title: 'AI Observability, Evaluation & MCP Stack',
     category: 'CAPABILITIES · EVAL',
@@ -258,13 +255,7 @@ const KB_ITEMS = [
     snippet: 'Local Whisper + Gemini + Coqui XTTS voice calling agent and FastMCP tool-discovery servers.',
     href: '#github-builds'
   },
-  {
-    title: 'ShipTrade (CargoFluxx) — Personal Full-Stack Container Platform',
-    category: 'PERSONAL PROJECT · SYS—04 · LIVE DEPLOYED',
-    keywords: 'shiptrade cargofluxx personal full-stack project shipping container booking vercel render react vite django rest postgresql celery otp kyc bill of lading cro ai-built',
-    snippet: 'Personal end-to-end full-stack maritime logistics platform (cargofluxx.vercel.app) with 10-step BL workflow, React/Vite UI, and 16-app Django DRF backend.',
-    href: '#systems'
-  }
+  projectEntry('shiptrade', 'shiptrade cargofluxx personal full-stack project shipping container booking vercel render react vite django rest postgresql celery otp kyc bill of lading cro ai-built')
 ];
 
   const LENS_CONTENT = {
@@ -283,7 +274,10 @@ const KB_ITEMS = [
     recruiter: {
       badge: 'HR & RECRUITER SNAPSHOT',
       headline: 'Hire-ready AI / ML & Python Backend Engineer with verified production impact.',
-      copy: 'Currently an Associate JR AI / ML Developer at Vrinsoft Technology (Aug 2025–Present), following Python/Django backend training at Wisenetic Solutions (Jan–Jul 2025). Holds MCA (2025, 7.49 CGPA) & BCA (2023, 7.52 CGPA) plus OpenAI Academy & Google Cloud credentials.',
+      copy: ['vrinsoft', 'wisenetic'].map((key) => {
+        const role = document.getElementById(`experience-${key}`);
+        return `${readText(role, 'h3')} at ${readText(role, '.ledger__org')} (${readText(role, '.ledger__dates')}).`;
+      }).join(' '),
       highlights: [
         'Base: Ahmedabad · Open to On-Site / Hybrid / Remote',
         'Verified Track Record: Wisenetic → Vrinsoft',
@@ -318,5 +312,19 @@ const KB_ITEMS = [
     }
   };
 
-  global.__VK_DATA = { SYSTEMS, KB_ITEMS, LENS_CONTENT };
+  function searchPortfolio(query, items = KB_ITEMS) {
+    const terms = (query.toLowerCase().match(/[a-z0-9]+/g) || [])
+      .filter((word) => word.length >= 2 && !/^(an|and|are|can|could|did|does|for|has|have|his|how|is|me|of|on|or|please|should|tell|that|the|to|vijay|was|what|which|who|why|with|would|you)$/.test(word));
+    const patterns = [...new Set(terms)].map((term) => new RegExp(`\\b${term}\\b`, 'u'));
+    return items.map((item) => {
+      const title = item.title.toLowerCase();
+      const keywords = item.keywords.toLowerCase();
+      const details = `${item.category} ${item.snippet}`.toLowerCase();
+      const score = patterns.reduce((total, pattern) => total + (pattern.test(title) ? 4 : 0)
+        + (pattern.test(keywords) ? 3 : 0) + (pattern.test(details) ? 1 : 0), 0);
+      return { item, score };
+    }).filter(({ score }) => !query.trim() || score > 0).sort((a, b) => b.score - a.score);
+  }
+
+  global.__VK_DATA = { SYSTEMS, KB_ITEMS, LENS_CONTENT, searchPortfolio };
 })(window);

@@ -14,8 +14,13 @@ Source repository for the zero-build static web app powering `https://vijaykushw
 - `vendor/amicro-morph/` — Zero-build MIT Amicro Morphing & Micro-Transitions (`amicro-morph.css`, `amicro-morph.js`).
 - `js/data.js` — Grounded architectural topologies (`Storm AI`, `DiversAbilities`, `Flow CFO`) and portfolio retriever index.
 - `js/app.js` — Interactive Systems Blueprint Workbench, live Sakuga Progress trace simulator, dossier tabs, capability discipline filters, grounded retriever, and PDF viewer.
+- `js/chatbot.js` — Browser-side portfolio assistant using the same searchable content as the command palette. The inquiry form uses FormSubmit for delivery, with an email-app fallback and opt-in sharing of recent chat messages.
 - `assets/Vijay_Kushwaha_AI_ML_Resume.pdf` — Downloadable & previewable PDF resume.
 - `tests/e2e_browser_test.ps1` — Automated headless Microsoft Edge CDP browser & multi-viewport E2E test suite.
+
+## Publishing
+
+The intended GitHub Pages publishing source is `main` at `/(root)`. With branch-based Pages publishing, `_config.yml` excludes the test files, showcase videos, and extra résumé copy from the deployed site.
 
 ## Run Automated Browser E2E Tests
 Run the full multi-viewport & interactive browser test suite on Windows PowerShell:

@@ -1,8 +1,8 @@
 (function () {
-  const { SYSTEMS, KB_ITEMS, LENS_CONTENT } = window.__VK_DATA || {
+  const { SYSTEMS, LENS_CONTENT, searchPortfolio } = window.__VK_DATA || {
     SYSTEMS: {},
-    KB_ITEMS: [],
-    LENS_CONTENT: {}
+    LENS_CONTENT: {},
+    searchPortfolio: () => []
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -205,24 +205,52 @@ function initWorkbench() {
    4. Dossier Case Study Tabs
    -------------------------------------------------------------------------- */
 function initDossiers() {
-  $$('.dossier').forEach((dossier) => {
+  $$('.dossier').forEach((dossier, index) => {
     const tabs = $$('.d-tab', dossier);
     const panels = $$('.d-panel', dossier);
 
     tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const target = tab.dataset.tab;
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        panels.forEach((p) => {
-          const show = p.dataset.panel === target;
-          p.classList.toggle('is-active', show);
-          p.hidden = !show;
-        });
+      const panel = panels.find((item) => item.dataset.panel === tab.dataset.tab);
+      tab.id = `dossier-${index}-${tab.dataset.tab}-tab`;
+      panel.id = `dossier-${index}-${tab.dataset.tab}-panel`;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+      tab.setAttribute('aria-controls', panel.id);
+      updateTab(tab, tab.getAttribute('aria-selected') === 'true');
+    });
+    bindTabs(tabs, (tab) => {
+      tabs.forEach((item) => updateTab(item, item === tab));
+      panels.forEach((panel) => {
+        const show = panel.dataset.panel === tab.dataset.tab;
+        panel.classList.toggle('is-active', show);
+        panel.hidden = !show;
       });
+    });
+  });
+}
+
+function updateTab(tab, active) {
+  tab.classList.toggle('is-active', active);
+  tab.setAttribute('aria-selected', String(active));
+  tab.tabIndex = active ? 0 : -1;
+}
+
+function bindTabs(tabs, select) {
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (event) => {
+      let next;
+      switch (event.key) {
+        case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+        case 'ArrowRight': next = (index + 1) % tabs.length; break;
+        case 'Home': next = 0; break;
+        case 'End': next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      select(tabs[next]);
+      tabs[next].focus();
     });
   });
 }
@@ -291,11 +319,18 @@ function initRepoFilter() {
 /* --------------------------------------------------------------------------
    6. Modals (Command Palette RAG Retriever & Resume Preview)
    -------------------------------------------------------------------------- */
-function openModal(id) {
+let dialogOpener;
+
+function openModal(id, opener = document.activeElement) {
   const modal = $(`#${id}`);
-  if (!modal) return;
+  if (!modal || modal.open) return;
+  const previous = $('dialog[open]');
+  if (previous) closeModal(previous.id);
+  dialogOpener = opener;
   modal.hidden = false;
+  modal.showModal();
   document.body.style.overflow = 'hidden';
+  if (id === 'mobile-drawer') $('#mobile-menu-btn')?.setAttribute('aria-expanded', 'true');
 
   if (id === 'resume-modal') {
     const frame = $('#resume-iframe');
@@ -308,63 +343,70 @@ function openModal(id) {
     if (input) {
       input.value = '';
       renderCmdResults('');
-      setTimeout(() => input.focus(), 30);
+      input.focus();
     }
   }
 }
 
 function closeModal(id) {
   const modal = $(`#${id}`);
-  if (!modal) return;
+  if (!modal?.open) return;
+  const opener = dialogOpener;
+  dialogOpener = null;
+  modal.close();
   modal.hidden = true;
   document.body.style.overflow = '';
+  if (id === 'mobile-drawer') $('#mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
+  opener?.focus({ preventScroll: true });
 }
 
 function renderCmdResults(query) {
   const container = $('#cmd-results');
   if (!container) return;
 
-  const q = query.trim().toLowerCase();
-  const terms = q.split(/\s+/).filter(Boolean);
-
-  const scored = KB_ITEMS.map((item) => {
-    if (terms.length === 0) return { item, score: 1 };
-    const hay = `${item.title} ${item.category} ${item.keywords} ${item.snippet}`.toLowerCase();
-    let score = 0;
-    terms.forEach((t) => {
-      if (item.title.toLowerCase().includes(t)) score += 4;
-      if (item.keywords.includes(t)) score += 3;
-      if (hay.includes(t)) score += 1;
-    });
-    return { item, score };
-  })
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score);
+  const scored = searchPortfolio(query);
 
   if (scored.length === 0) {
-    container.innerHTML = `<div class="cmd-item"><span class="cmd-item__title">No grounded matches for "${query}"</span><span class="cmd-item__snippet">Try searching: LangGraph, Qdrant, PGVector, RAGAS, MCP, Flow CFO, Vrinsoft, or MCA.</span></div>`;
+    const item = document.createElement('div');
+    item.className = 'cmd-item';
+    const title = document.createElement('span');
+    title.className = 'cmd-item__title';
+    title.textContent = `No grounded matches for "${query}"`;
+    const hint = document.createElement('span');
+    hint.className = 'cmd-item__snippet';
+    hint.textContent = 'Try searching for LangGraph, Qdrant, PGVector, RAGAS, MCP, Flow CFO, Vrinsoft, or MCA.';
+    item.append(title, hint);
+    container.replaceChildren(item);
     return;
   }
 
-  container.innerHTML = scored
-    .map(({ item }) => {
-      if (item.action === 'download') {
-        return `<a class="cmd-item" href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf" data-cmd-item>
-          <div class="cmd-item__top"><span class="cmd-item__title">${item.title}</span><span class="cmd-item__cat">${item.category}</span></div>
-          <span class="cmd-item__snippet">${item.snippet}</span>
-        </a>`;
-      }
-      const attrs = item.external ? 'target="_blank" rel="noopener noreferrer"' : '';
-      return `<a class="cmd-item" href="${item.href}" ${attrs} data-cmd-item>
-        <div class="cmd-item__top"><span class="cmd-item__title">${item.title}</span><span class="cmd-item__cat">${item.category}</span></div>
-        <span class="cmd-item__snippet">${item.snippet}</span>
-      </a>`;
-    })
-    .join('');
-
-  $$('[data-cmd-item]', container).forEach((el) => {
-    el.addEventListener('click', () => closeModal('cmd-modal'));
+  const results = scored.map(({ item }) => {
+    const link = document.createElement('a');
+    link.className = 'cmd-item';
+    link.dataset.cmdItem = '';
+    link.href = item.href || 'assets/Vijay_Kushwaha_AI_ML_Resume.pdf';
+    if (item.action === 'download') link.download = 'Vijay_Kushwaha_AI_ML_Resume.pdf';
+    if (item.external) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    const top = document.createElement('div');
+    top.className = 'cmd-item__top';
+    const title = document.createElement('span');
+    title.className = 'cmd-item__title';
+    title.textContent = item.title;
+    const category = document.createElement('span');
+    category.className = 'cmd-item__cat';
+    category.textContent = item.category;
+    const snippet = document.createElement('span');
+    snippet.className = 'cmd-item__snippet';
+    snippet.textContent = item.snippet;
+    top.append(title, category);
+    link.append(top, snippet);
+    link.addEventListener('click', () => closeModal('cmd-modal'));
+    return link;
   });
+  container.replaceChildren(...results);
 }
 
 function initModalsAndDrawer() {
@@ -373,6 +415,10 @@ function initModalsAndDrawer() {
 
   $('#open-resume-modal-btn')?.addEventListener('click', () => openModal('resume-modal'));
   $('#footer-preview-resume')?.addEventListener('click', () => openModal('resume-modal'));
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-preview-resume]');
+    if (trigger) openModal('resume-modal', trigger);
+  });
 
   $('#cmd-input')?.addEventListener('input', (e) => renderCmdResults(e.target.value));
   $$('.cmd-chip').forEach((chip) => {
@@ -388,44 +434,34 @@ function initModalsAndDrawer() {
   $$('[data-close-modal]').forEach((el) => {
     el.addEventListener('click', () => closeModal(el.dataset.closeModal));
   });
+  $$('dialog').forEach((dialog) => {
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeModal(dialog.id);
+    });
+  });
 
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       const cmdModal = $('#cmd-modal');
-      if (cmdModal?.hidden) openModal('cmd-modal');
-      else closeModal('cmd-modal');
-    }
-    if (e.key === 'Escape') {
-      closeModal('cmd-modal');
-      closeModal('resume-modal');
-      closeDrawer();
+      if ($('dialog[open]:not(#cmd-modal)')) return;
+      if (cmdModal?.open) closeModal('cmd-modal');
+      else openModal('cmd-modal');
     }
   });
 
   // Mobile Drawer
-  const drawer = $('#mobile-drawer');
   const menuBtn = $('#mobile-menu-btn');
-  const openDrawer = () => {
-    if (!drawer) return;
-    drawer.hidden = false;
-    menuBtn?.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-  };
-  const closeDrawer = () => {
-    if (!drawer || drawer.hidden) return;
-    drawer.hidden = true;
-    menuBtn?.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  };
+  const closeDrawer = () => closeModal('mobile-drawer');
 
-  menuBtn?.addEventListener('click', openDrawer);
+  menuBtn?.addEventListener('click', () => openModal('mobile-drawer', menuBtn));
   $('#close-drawer-btn')?.addEventListener('click', closeDrawer);
   $('[data-close-drawer]')?.addEventListener('click', closeDrawer);
   $$('[data-drawer-link]').forEach((a) => a.addEventListener('click', closeDrawer));
   $('#drawer-preview-resume')?.addEventListener('click', () => {
     closeDrawer();
-    openModal('resume-modal');
+    openModal('resume-modal', menuBtn);
   });
 }
 
@@ -502,9 +538,9 @@ function initAudienceLens() {
 
     btns.forEach((b) => {
       const active = b.dataset.lens === key;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-selected', active ? 'true' : 'false');
+      updateTab(b, active);
     });
+    panel.setAttribute('aria-labelledby', `lens-${key}-tab`);
 
     panel.replaceChildren();
 
@@ -541,10 +577,11 @@ function initAudienceLens() {
   }
 
   btns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      renderLens(btn.dataset.lens);
-    });
+    btn.id = `lens-${btn.dataset.lens}-tab`;
+    btn.setAttribute('aria-controls', panel.id);
   });
+  panel.setAttribute('role', 'tabpanel');
+  bindTabs(btns, (btn) => renderLens(btn.dataset.lens));
 
   renderLens('overview');
 }
