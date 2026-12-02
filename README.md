@@ -14,7 +14,7 @@ Source repository for the zero-build static web app powering `https://vijaykushw
 - `vendor/amicro-morph/` — Zero-build MIT Amicro Morphing & Micro-Transitions (`amicro-morph.css`, `amicro-morph.js`).
 - `js/data.js` — Grounded architectural topologies (`Storm AI`, `DiversAbilities`, `Flow CFO`) and portfolio retriever index.
 - `js/app.js` — Interactive Systems Blueprint Workbench, live Sakuga Progress trace simulator, dossier tabs, capability discipline filters, grounded retriever, and PDF viewer.
-- `js/chatbot.js` — Browser-side portfolio assistant using the same searchable content as the command palette. The inquiry form uses FormSubmit for delivery, with an email-app fallback and opt-in sharing of recent chat messages.
+- `js/chatbot.js` — Portfolio assistant with conversation history, source links, and an inquiry form with opt-in sharing of recent chat messages.
 - `assets/Vijay_Kushwaha_AI_ML_Resume.pdf` — Downloadable & previewable PDF resume.
 - `tests/e2e_browser_test.ps1` — Automated headless Microsoft Edge CDP browser & multi-viewport E2E test suite.
 
@@ -22,7 +22,9 @@ Source repository for the zero-build static web app powering `https://vijaykushw
 
 ### Portfolio chat
 
-The Pages frontend uses the URL in the `portfolio-chat-endpoint` meta tag. An empty URL enables local portfolio search. The optional Cloudflare Worker at `chat-service/worker.js` reads the published portfolio source, includes up to three previous exchanges, and calls Coarena. Chat history stays in browser memory between requests.
+The Pages frontend and optional Worker share a passage index and a lexical retriever. The index contains portfolio sections, text extracted from the résumé with PDF page links, public GitHub repository metadata, and README excerpts for featured repositories. Ranking uses term rarity, title matches, common layperson phrases, and conservative single-edit typo correction. An empty `portfolio-chat-endpoint` uses browser retrieval and an available on-device model. A configured Worker sends retrieved passages and up to three previous exchanges to Coarena.
+
+Refresh the index after changing the portfolio or résumé, or to pick up GitHub changes. From the repository root, run `python -m pip install beautifulsoup4 pypdf` and `python chat-service/refresh_index.py`. Publish the generated `js/evidence.js` with the frontend and redeploy any configured Worker. Visitors use that snapshot without making GitHub requests.
 
 From the repository root, deploy the Worker under your Cloudflare account using Wrangler:
 

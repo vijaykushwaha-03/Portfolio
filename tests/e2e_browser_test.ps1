@@ -586,14 +586,29 @@ try {
   const detail = await send('tell me more');
   const next = await send('tell me more');
   const unrelated = await send('How long does sourdough take?');
-  return { hello, decline, quiet, social, clarify, clock, project, stack, detail, next, unrelated };
+  const cited = () => get('vk-chat-messages').lastElementChild.querySelector('a.vk-msg__source')?.getAttribute('href') || '';
+  const education = await send('wher did he study and what marks did he get');
+  const resumeSource = cited();
+  const fuzzyRepo = await send('githb aiuthro');
+  const repoSource = cited();
+  const repoLink = await send('link to that project');
+  const continuedSource = cited();
+  const risk = await send('who pays late');
+  const readme = await send('how did the book writer keep track of characters');
+  const readmeSource = cited();
+  return { hello, decline, quiet, social, clarify, clock, project, stack, detail, next, unrelated,
+    education, resumeSource, fuzzyRepo, repoSource, repoLink, continuedSource, risk, readme, readmeSource };
 })()
 '@
   $intent = Eval-Js $intentJs
   Assert-True ($intent.quiet -and $intent.decline -notmatch 'portfolio|project|resume') "Declining ends suggestions"
   Assert-True ($intent.social -ne $intent.hello -and $intent.clarify -match 'time' -and $intent.clarify -notmatch 'DiversAbilities') "Small talk and mistyped timing questions keep their own intent"
   Assert-True ($intent.clock -match '\d' -and $intent.project -match 'Storm' -and $intent.stack -match 'PGVector' -and $intent.detail -ne $intent.next) "Clock and successive project follow-ups use context"
-  Assert-True ($intent.unrelated -notmatch 'DiversAbilities|Flow CFO|Vrinsoft') "Unrelated questions do not return a project"
+  Assert-True ($intent.unrelated -match 'not sure') "Unrelated questions ask for clarification"
+  Assert-True ($intent.education -match '7.49' -and $intent.resumeSource -match 'pdf#page=2$') "Layperson education question cites the relevant PDF page"
+  Assert-True ($intent.fuzzyRepo -match 'AIuthor' -and $intent.repoSource -match 'github.com/vijaykushwaha-03/AIuthor' -and $intent.continuedSource -eq $intent.repoSource) "Misspelled repository and follow-up link resolve to the same source"
+  Assert-True ($intent.risk -match 'invoice' -and $intent.risk -match 'late') "Everyday phrasing receives a plain-language payment risk answer"
+  Assert-True ($intent.readme -match 'memory|continuity|characters' -and $intent.readmeSource -match 'github.com/.+/blob/') "Detailed project question retrieves a linked README"
   $seoJs = @'
 (() => {
   const can = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
