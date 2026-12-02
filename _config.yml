@@ -1,4 +1,5 @@
 exclude:
+  - chat-service/
   - tests/
   - videos/
   - Copy of vijay_aiml_latest.pdf

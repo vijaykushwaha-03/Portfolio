@@ -131,19 +131,25 @@
     });
   }
 
-  function buildReply(query) {
+  function buildReply(query, history) {
     const { KB_ITEMS, LENS_CONTENT, searchPortfolio } = window.__VK_DATA;
     const showHrPack = HR_KEYWORDS.test(query);
     const showInquiry = INQUIRY_KEYWORDS.test(query);
     let text;
 
-    if (/\b(resume|cv)\b/i.test(query)) {
+    if (/^(hi|hey|hello|namaste)[!.\s]*$/i.test(query)) {
+      text = 'Hi! Are you exploring Vijay’s projects, or would you like a quick overview of his experience?';
+    } else if (/\b(resume|cv|résumé)\b/i.test(query)) {
       text = LENS_CONTENT.recruiter.copy;
     } else if (/\b(integrat\w*|upgrade\w*|revenue|mvp)\b/i.test(query)) {
       text = LENS_CONTENT.product.copy;
     } else {
-      const ranked = searchPortfolio(query, KB_ITEMS.filter((item) => item.href?.startsWith('#'))).slice(0, 3);
-      text = ranked.map(({ item }) => '- **' + item.title + ':** ' + item.snippet).join('\n');
+      const prior = history.at(-2)?.content || '';
+      const followUp = /\b(that project|this project|it|that system|tell me more)\b/i.test(query);
+      const terms = followUp ? prior + ' ' + query : query;
+      const ranked = searchPortfolio(terms, KB_ITEMS.filter((item) => item.href?.startsWith('#')));
+      const item = ranked[0]?.item;
+      text = item ? item.title + '\n' + item.snippet : '';
       if (!text && showHrPack) text = LENS_CONTENT.recruiter.copy;
       if (!text) text = 'I can help with Vijay’s experience, résumé, production AI systems, or public projects. Pick a question below or ask about a specific project or technology.';
     }
@@ -168,6 +174,12 @@
     if (!fab || !panel || !messagesEl || !formEl || !inputEl || !window.__VK_DATA) return;
 
     const history = [];
+    const endpoint = $('meta[name="portfolio-chat-endpoint"]')?.content.trim();
+    const subtitle = $('.vk-chat__sub', panel);
+    const idleLabel = endpoint ? 'Chat messages are sent to the AI provider' : 'Answers from the portfolio';
+    subtitle.textContent = idleLabel;
+    inputEl.maxLength = 2400;
+    let pending = false;
 
     function scrollMessagesToBottom() {
       messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -314,19 +326,45 @@
       scrollMessagesToBottom();
     }
 
-    function handleUserMessage(rawQuery) {
-      const query = (rawQuery || '').trim();
-      if (!query) return;
+    async function handleUserMessage(rawQuery) {
+      const query = (rawQuery || '').trim().slice(0, 2400);
+      if (!query || pending) return;
 
       closeInquiryPanel();
       appendUserBubble(query);
       inputEl.value = '';
-      const reply = buildReply(query);
+      const reply = buildReply(query, history);
+      if (endpoint) {
+        pending = true;
+        subtitle.textContent = 'Thinking…';
+        formEl.setAttribute('aria-busy', 'true');
+        const messages = history.map(({ role, content }) => ({
+          role: role === 'Visitor' ? 'user' : 'assistant',
+          content: content.slice(0, 2400)
+        }));
+        messages.push({ role: 'user', content: query });
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages }), signal: AbortSignal.timeout(15000)
+          });
+          if (!response.ok) throw new Error('Chat service unavailable');
+          const result = await response.json();
+          if (typeof result.text !== 'string' || !result.text.trim()) throw new Error('Empty reply');
+          reply.text = result.text.trim();
+          subtitle.textContent = idleLabel;
+        } catch {
+          subtitle.textContent = 'AI unavailable · showing portfolio information';
+        } finally {
+          pending = false;
+          formEl.removeAttribute('aria-busy');
+        }
+      }
       history.push({ role: 'Visitor', content: query }, { role: 'Assistant', content: reply.text });
       if (history.length > 6) history.splice(0, history.length - 6);
       appendBotBubble(reply);
       renderSuggestedPrompts(deriveFollowUpPrompts(query, reply.text));
-      inputEl.focus();
+      if (!panel.hidden && inquiryDrawer.hidden && !document.querySelector('dialog[open]')) inputEl.focus();
     }
     // Seed warm welcome message & initial prompts on load
     renderSuggestedPrompts(INITIAL_PROMPTS);
