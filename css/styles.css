@@ -1755,6 +1755,20 @@ sakuga-tooltip.sk-tip-inline::part(tip) {
   inset: 0;
   z-index: 60;
 }
+.drawer,
+.modal {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+}
+.drawer::backdrop,
+.modal::backdrop { background: transparent; }
+.drawer { padding: 0; }
 .drawer__backdrop {
   position: absolute;
   inset: 0;
@@ -1837,7 +1851,12 @@ sakuga-tooltip.sk-tip-inline::part(tip) {
   overflow: hidden;
 }
 
-.cmd-dialog { max-width: 680px; }
+.cmd-dialog {
+  display: flex;
+  flex-direction: column;
+  max-width: 680px;
+  max-height: calc(100dvh - 2rem);
+}
 .cmd-head {
   display: flex;
   align-items: center;
@@ -2138,10 +2157,16 @@ sakuga-tooltip.sk-tip-inline::part(tip) {
 }
 
 .vk-inq {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0.8rem 0.9rem;
   background: var(--bg);
   border-bottom: 1px solid var(--rule-strong);
 }
+.vk-inq:not([hidden]) ~ .vk-chat__messages,
+.vk-inq:not([hidden]) ~ .vk-chat__prompts,
+.vk-inq:not([hidden]) ~ .vk-chat__composer { display: none; }
 .vk-inq__head {
   display: flex;
   align-items: center;
@@ -2154,6 +2179,12 @@ sakuga-tooltip.sk-tip-inline::part(tip) {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+}
+.vk-inq__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8rem;
 }
 .vk-inq__field {
   width: 100%;
@@ -2254,26 +2285,6 @@ sakuga-tooltip.sk-tip-inline::part(tip) {
   color: var(--bg);
 }
 
-.vk-msg--typing .vk-msg__bubble {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0.72rem 0.9rem;
-}
-.vk-msg--typing span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ink-muted);
-  animation: vk-dot 1s infinite ease-in-out;
-}
-.vk-msg--typing span:nth-child(2) { animation-delay: 0.16s; }
-.vk-msg--typing span:nth-child(3) { animation-delay: 0.32s; }
-@keyframes vk-dot {
-  0%, 80%, 100% { transform: scale(0.75); opacity: 0.45; }
-  40% { transform: scale(1.05); opacity: 1; }
-}
-
 .vk-hr-pack {
   margin-top: 0.65rem;
   padding: 0.62rem 0.7rem;
@@ -2346,25 +2357,6 @@ sakuga-tooltip.sk-tip-inline::part(tip) {
   font-size: 0.63rem;
   color: var(--ink-faint);
 }
-.vk-msg__fb {
-  display: inline-flex;
-  gap: 0.25rem;
-}
-.vk-fb-btn {
-  padding: 0.08rem 0.34rem;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  background: transparent;
-  font-size: 0.72rem;
-  opacity: 0.68;
-}
-.vk-fb-btn:hover,
-.vk-fb-btn.is-selected {
-  opacity: 1;
-  border-color: var(--rule-strong);
-  background: var(--surface);
-}
-
 .vk-chat__prompts {
   display: flex;
   flex-wrap: nowrap;

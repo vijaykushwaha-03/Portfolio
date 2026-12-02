@@ -1,0 +1,4 @@
+exclude:
+  - tests/
+  - videos/
+  - Copy of vijay_aiml_latest.pdf
