@@ -563,6 +563,37 @@ try {
   Assert-True $regression.suggestionsUpdated "Assistant updates suggested questions after a reply"
   Assert-True $regression.resumeFocus "Resume opened from chat restores focus to its chat button"
   Assert-True $regression.consent "Inquiry sends chat only with opt-in and exposes the email fallback"
+  $intentJs = @'
+(async () => {
+  const get = id => document.getElementById(id);
+  if (get('vk-chat-panel').hidden) get('vk-chat-fab').click();
+  const send = async question => {
+    get('vk-chat-input').value = question;
+    get('vk-chat-form').requestSubmit();
+    const end = Date.now() + 25000;
+    while (get('vk-chat-form').hasAttribute('aria-busy') && Date.now() < end)
+      await new Promise(resolve => setTimeout(resolve, 20));
+    return get('vk-chat-messages').lastElementChild.querySelector('.vk-msg__bubble').textContent;
+  };
+  const hello = await send('hello');
+  const decline = await send('no thanks');
+  const quiet = get('vk-chat-prompts').hidden;
+  const social = await send('how are you today');
+  const clarify = await send('its righgt time ?');
+  const clock = await send('current time in Ahmedabad');
+  const project = await send('Tell me about Storm AI');
+  const stack = await send('What stack does it use?');
+  const detail = await send('tell me more');
+  const next = await send('tell me more');
+  const unrelated = await send('How long does sourdough take?');
+  return { hello, decline, quiet, social, clarify, clock, project, stack, detail, next, unrelated };
+})()
+'@
+  $intent = Eval-Js $intentJs
+  Assert-True ($intent.quiet -and $intent.decline -notmatch 'portfolio|project|resume') "Declining ends suggestions"
+  Assert-True ($intent.social -ne $intent.hello -and $intent.clarify -match 'time' -and $intent.clarify -notmatch 'DiversAbilities') "Small talk and mistyped timing questions keep their own intent"
+  Assert-True ($intent.clock -match '\d' -and $intent.project -match 'Storm' -and $intent.stack -match 'PGVector' -and $intent.detail -ne $intent.next) "Clock and successive project follow-ups use context"
+  Assert-True ($intent.unrelated -notmatch 'DiversAbilities|Flow CFO|Vrinsoft') "Unrelated questions do not return a project"
   $seoJs = @'
 (() => {
   const can = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';

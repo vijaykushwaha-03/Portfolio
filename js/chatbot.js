@@ -132,26 +132,64 @@
   }
 
   function buildReply(query, history) {
-    const { KB_ITEMS, LENS_CONTENT, searchPortfolio } = window.__VK_DATA;
+    const { SYSTEMS, KB_ITEMS, LENS_CONTENT, searchPortfolio } = window.__VK_DATA;
+    const words = query.toLowerCase().normalize('NFKC').replace(/[’']/g, '')
+      .replace(/\br(?:ighgt|igth|ihgt)\b/g, 'right').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const brief = (text) => ({ text, quiet: true });
+    if (/^(?:(?:oh|ok|okay) )?(?:no thanks|no thank you|nope|not now|maybe later|im good|all good|nothing else)(?: im good)?$/.test(words))
+      return brief('No problem. Have a good one!');
+    if (/^(thanks|thank you|thank you so much|cheers|bye|goodbye)$/.test(words))
+      return brief(/bye/.test(words) ? 'See you around!' : 'You’re welcome!');
+    if (/^(?:(?:hi|hey|hello) )?(?:how (?:are|r) (?:you|u)|hows it going|how are you doing)(?: today)?$/.test(words))
+      return brief('Doing well, thanks for asking! How’s your day going?');
+    if (/^(hi|hey|hello|namaste|good morning|good evening)( there)?$/.test(words))
+      return brief(history.length ? 'Hey again! What’s on your mind?' : 'Hey! Nice to meet you. What’s on your mind?');
+    if (/\b(?:right|good|bad|best) time\b/.test(words) && !/\b(call|contact|reach|message)\b/.test(words))
+      return brief('Do you mean the current time, or whether it’s a good time to contact Vijay?');
+    if (/\b(current time|what time is it|time now|local time)\b/.test(words)) {
+      const india = /\b(india|ahmedabad|vijay)\b/.test(words);
+      const time = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
+        ...(india ? { timeZone: 'Asia/Kolkata' } : {}) }).format(new Date());
+      return brief(india ? 'In Ahmedabad it’s ' + time + '.' : 'Your device’s local time is ' + time + '.');
+    }
+    if (/\b(salary|notice period|available now|free now|right time to (call|contact)|good time to (call|contact))\b/.test(words))
+      return { text: /salary|notice period/.test(words) ? 'Vijay hasn’t listed those hiring terms. You can ask him directly.' : 'I can’t see Vijay’s calendar. Send him a note with a time that works for you.', showInquiry: true };
+    if (/^(?:to )?(?:contact|call|reach|message)(?: him| vijay)?$/.test(words))
+      return { text: 'You can email Vijay at ' + OWNER_EMAIL + ' or leave him a message here.', showInquiry: true };
     const showHrPack = HR_KEYWORDS.test(query);
     const showInquiry = INQUIRY_KEYWORDS.test(query);
     let text;
 
-    if (/^(hi|hey|hello|namaste)[!.\s]*$/i.test(query)) {
-      text = 'Hi! Are you exploring Vijay’s projects, or would you like a quick overview of his experience?';
-    } else if (/\b(resume|cv|résumé)\b/i.test(query)) {
+    if (/\b(resume|cv)\b/i.test(words) || words.includes('résumé')) {
       text = LENS_CONTENT.recruiter.copy;
     } else if (/\b(integrat\w*|upgrade\w*|revenue|mvp)\b/i.test(query)) {
       text = LENS_CONTENT.product.copy;
     } else {
-      const prior = history.at(-2)?.content || '';
-      const followUp = /\b(that project|this project|it|that system|tell me more)\b/i.test(query);
-      const terms = followUp ? prior + ' ' + query : query;
-      const ranked = searchPortfolio(terms, KB_ITEMS.filter((item) => item.href?.startsWith('#')));
-      const item = ranked[0]?.item;
-      text = item ? item.title + '\n' + item.snippet : '';
-      if (!text && showHrPack) text = LENS_CONTENT.recruiter.copy;
-      if (!text) text = 'I can help with Vijay’s experience, résumé, production AI systems, or public projects. Pick a question below or ask about a specific project or technology.';
+      const prior = history.at(-1)?.topic;
+      const followUp = /\b(it|its|that project|this project|that system|tell me more|go on|stack)\b/.test(words);
+      const items = KB_ITEMS.filter((item) => item.href?.startsWith('#'));
+      const ranked = searchPortfolio(words, items);
+      const explicit = ranked.find(({ item }) => words.split(' ').some(word =>
+        word.length > 1 && item.keywords.split(' ').includes(word)));
+      const namedProject = items.find(entry => entry.href === '#systems' &&
+        words.includes(entry.title.split(' — ')[0].toLowerCase()));
+      const item = namedProject || (followUp && items.find(entry => entry.title === prior)) || explicit?.item;
+      if (item) {
+        const project = Object.values(SYSTEMS).find(system => item.title.toLowerCase().startsWith(system.id));
+        if (project && /\b(stack|tools|technologies|built with)\b/.test(words))
+          text = 'For ' + item.title.split(' — ')[0] + ', Vijay used ' + project.stack.join(', ') + '.';
+        else if (project && followUp && prior === item.title) {
+          const lastStep = history.at(-1)?.step ?? -1;
+          const step = lastStep + 1;
+          const node = project.nodes[step];
+          text = node ? node.name + '. ' + node.desc : 'That covers the documented pipeline. Would you like the technology stack or a different project?';
+          return { text, topic: item.title, step, showHrPack: false, showInquiry: false };
+        }
+        else text = item.title + '\n' + item.snippet;
+        return { text, topic: item.title, showHrPack, showInquiry };
+      }
+      if (/\b(hire|hiring|recruiter|background|experience)\b/.test(words)) text = LENS_CONTENT.recruiter.copy;
+      else return brief('I’m not sure what you mean by “' + query.slice(0, 100) + '”. What would you like to know?');
     }
 
     return { text, showHrPack, showInquiry };
@@ -277,6 +315,7 @@
 
     function renderSuggestedPrompts(items) {
       if (!promptBar) return;
+      promptBar.hidden = items?.length === 0;
       promptBar.replaceChildren();
       (items || INITIAL_PROMPTS).forEach((item) => {
         const btn = document.createElement('button');
@@ -334,7 +373,7 @@
       appendUserBubble(query);
       inputEl.value = '';
       const reply = buildReply(query, history);
-      if (endpoint) {
+      if (endpoint || (window.LanguageModel && !reply.quiet)) {
         pending = true;
         subtitle.textContent = 'Thinking…';
         formEl.setAttribute('aria-busy', 'true');
@@ -344,15 +383,31 @@
         }));
         messages.push({ role: 'user', content: query });
         try {
-          const response = await fetch(endpoint, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ messages }), signal: AbortSignal.timeout(15000)
-          });
-          if (!response.ok) throw new Error('Chat service unavailable');
-          const result = await response.json();
-          if (typeof result.text !== 'string' || !result.text.trim()) throw new Error('Empty reply');
-          reply.text = result.text.trim();
-          subtitle.textContent = idleLabel;
+          if (!endpoint) {
+            const model = window.LanguageModel;
+            if (await model.availability() === 'available') {
+              const facts = window.__VK_DATA.KB_ITEMS.map(item => item.title + ': ' + item.snippet).join('\n');
+              const session = await model.create({ initialPrompts: [
+                { role: 'system', content: 'You are Vijay’s portfolio assistant. Answer the visitor directly and conversationally. Use previous turns to understand references. Clarify ambiguous questions. Only use these facts for claims about Vijay:\n' + facts },
+                ...messages.slice(0, -1)
+              ] });
+              try {
+                const generated = await session.prompt(query, { signal: AbortSignal.timeout(20000) });
+                if (generated.trim()) reply.text = generated.trim();
+                subtitle.textContent = 'Answered on this device';
+              } finally { session.destroy(); }
+            } else subtitle.textContent = idleLabel;
+          } else {
+            const response = await fetch(endpoint, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ messages }), signal: AbortSignal.timeout(15000)
+            });
+            if (!response.ok) throw new Error('Chat service unavailable');
+            const result = await response.json();
+            if (typeof result.text !== 'string' || !result.text.trim()) throw new Error('Empty reply');
+            reply.text = result.text.trim();
+            subtitle.textContent = idleLabel;
+          }
         } catch {
           subtitle.textContent = 'AI unavailable · showing portfolio information';
         } finally {
@@ -360,19 +415,16 @@
           formEl.removeAttribute('aria-busy');
         }
       }
-      history.push({ role: 'Visitor', content: query }, { role: 'Assistant', content: reply.text });
+      history.push({ role: 'Visitor', content: query }, { role: 'Assistant', content: reply.text, topic: reply.topic, step: reply.step });
       if (history.length > 6) history.splice(0, history.length - 6);
       appendBotBubble(reply);
-      renderSuggestedPrompts(deriveFollowUpPrompts(query, reply.text));
+      renderSuggestedPrompts(reply.quiet ? [] : deriveFollowUpPrompts(query, reply.text));
       if (!panel.hidden && inquiryDrawer.hidden && !document.querySelector('dialog[open]')) inputEl.focus();
     }
     // Seed warm welcome message & initial prompts on load
     renderSuggestedPrompts(INITIAL_PROMPTS);
     appendBotBubble({
-      text: [
-        'Hi there! I’m **Vijay’s portfolio assistant** 👋',
-        'Ask how he integrates revenue-driving AI features into existing apps, his **Vrinsoft production systems**, **ShipTrade**, or hiring availability — or pick a question below.'
-      ].join('\n'),
+      text: 'Hi, I’m Vijay’s portfolio assistant. What would you like to know?',
       showHrPack: false,
       showInquiry: false,
     });
