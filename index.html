@@ -124,6 +124,7 @@
 
   <link rel="stylesheet" href="vendor/amicro-morph/amicro-morph.css" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/aura.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -164,6 +165,13 @@
           </svg>
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn sound-toggle" id="sound-toggle" aria-label="Interface sounds" aria-pressed="true" title="Mute interface sounds">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z"></path>
+            <path class="speaker-on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path>
+            <path class="speaker-off" d="m16 9 5 6m0-6-5 6"></path>
           </svg>
         </button>
 
@@ -255,13 +263,12 @@
           </p>
 
           <div class="hero__cta-row">
-            <sakuga-button id="hero-download-sk">Download Resume PDF</sakuga-button>
+            <a class="aura-action" href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download><span>Download Resume PDF</span><span aria-hidden="true">↓</span></a>
             <sakuga-button variant="secondary" id="open-resume-modal-btn">Inspect Resume</sakuga-button>
             <button type="button" class="btn btn--ghost" id="hero-ask-btn">
               <span class="mono-tag">⌘K</span> Ask Portfolio
             </button>
           </div>
-          <a id="resume-dl-anchor" href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download="Vijay_Kushwaha_AI_ML_Resume.pdf" hidden>Download Resume PDF</a>
 
           <div class="hero__channels" aria-label="Direct profile links">
             <a href="https://www.linkedin.com/in/vijay-kushwaha-b31ba6218" target="_blank" rel="me noopener noreferrer" class="channel-pill">
@@ -315,14 +322,14 @@
           </div>
 
           <div class="workbench__tabs-wrap">
-            <sakuga-tabs id="wb-sakuga-tabs" label="Select production architecture">
-              <option value="storm">Storm AI</option>
-              <option value="divers">DiversAbilities</option>
-              <option value="flow">Flow CFO</option>
-            </sakuga-tabs>
+            <aura-tabs id="wb-system-tabs" role="tablist" aria-label="Select production architecture">
+              <button type="button" id="tab-storm" role="tab" data-value="storm" aria-controls="wb-panel" aria-selected="true">Storm AI</button>
+              <button type="button" id="tab-divers" role="tab" data-value="divers" aria-controls="wb-panel" aria-selected="false" tabindex="-1">DiversAbilities</button>
+              <button type="button" id="tab-flow" role="tab" data-value="flow" aria-controls="wb-panel" aria-selected="false" tabindex="-1">Flow CFO</button>
+            </aura-tabs>
           </div>
 
-          <div class="workbench__stage">
+          <div class="workbench__stage" id="wb-panel" role="tabpanel" aria-labelledby="tab-storm">
             <div class="workbench__nodes" id="wb-nodes" aria-label="Architecture pipeline stages">
               <!-- Populated dynamically by js/app.js -->
             </div>
@@ -1085,7 +1092,7 @@
               Whether you’re an <strong>HR / technical recruiter</strong> hiring an AI / ML &amp; Python backend engineer, or a <strong>product team adding AI capabilities to an existing platform or building pure AI systems</strong>, I reply quickly via email, LinkedIn, GitHub, or phone.
             </p>
             <div class="contact-box__cta">
-              <sakuga-button id="contact-download-sk">Download Resume PDF</sakuga-button>
+              <a class="aura-action" href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download><span>Download Resume PDF</span><span aria-hidden="true">↓</span></a>
               <sakuga-button variant="secondary" id="footer-preview-resume">Preview PDF</sakuga-button>
               <a href="mailto:vijaykushwaha86885@gmail.com?subject=AI%2FML%20Role%20or%20Project%20Inquiry" class="btn btn--ghost">Start a Conversation ↗</a>
             </div>
@@ -1289,12 +1296,13 @@
 
   <!-- Official Sakuga VFX Components (MIT, zero-dependency, shared window.SakugaFX canvas) -->
   <script defer src="vendor/sakuga-vfx/button.js"></script>
-  <script defer src="vendor/sakuga-vfx/tabs.js"></script>
   <script defer src="vendor/sakuga-vfx/input.js"></script>
   <script defer src="vendor/sakuga-vfx/progress.js"></script>
   <script defer src="vendor/sakuga-vfx/toast.js"></script>
   <script defer src="vendor/sakuga-vfx/tooltip.js"></script>
   <script defer src="vendor/amicro-morph/amicro-morph.js"></script>
+  <script defer src="vendor/aura-clash/vfx.js"></script>
+  <script defer src="js/aura.js"></script>
   <script defer src="js/data.js"></script>
   <script defer src="js/evidence.js"></script>
   <script defer src="js/semantic.js"></script>

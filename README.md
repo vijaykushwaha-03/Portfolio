@@ -8,7 +8,7 @@ Source repository for the zero-build static web app powering `https://vijaykushw
 - **Root Redirect**: https://vijaykushwaha-03.github.io/
 
 ## Structure
-- `index.html` — Semantic editorial layout, [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) interactive controls (`sakuga-button`, `sakuga-tabs`, `sakuga-input`, `sakuga-progress`, `sakuga-toast`, `sakuga-tooltip`), [Amicro Morphing](https://github.com/Subhan-code/Amicro--Micro-transitions-) micro-transitions (Dynamic Island, AI Reasoning Trace, Morphing Shapes, Sliding Pill), command palette (`Ctrl+K` / `⌘K`), resume PDF preview modal, and mobile quick-action dock.
+- `index.html` — Semantic editorial layout, [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) interactive controls (`sakuga-button`, `sakuga-input`, `sakuga-progress`, `sakuga-toast`, `sakuga-tooltip`), [Amicro Morphing](https://github.com/Subhan-code/Amicro--Micro-transitions-) micro-transitions (Dynamic Island, AI Reasoning Trace, Morphing Shapes, Sliding Pill), command palette (`Ctrl+K` / `⌘K`), resume PDF preview modal, mobile quick-action dock, and [Aura Clash UI](vendor/aura-clash/README.md) effects and sound controls.
 - `css/styles.css` — Archival Paper (light) & Blueprint (dark) design tokens, `--sk-*` Sakuga VFX palette mapping, and fluid responsive grids from `375px` mobile through `2560px` wide displays.
 - `vendor/sakuga-vfx/` — Official zero-dependency MIT Sakuga VFX custom elements (`button.js`, `tabs.js`, `input.js`, `progress.js`, `toast.js`, `tooltip.js`).
 - `vendor/amicro-morph/` — Zero-build MIT Amicro Morphing & Micro-Transitions (`amicro-morph.css`, `amicro-morph.js`).

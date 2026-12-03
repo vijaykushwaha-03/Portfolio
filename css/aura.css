@@ -1,0 +1,26 @@
+/* Angular surfaces and impact accents adapted from Aura Clash UI. */
+.aura-action {
+  display:inline-flex; align-items:center; justify-content:center; gap:1rem;
+  padding:.7rem 1rem; border:1px solid #5a465e; border-left:4px solid #ff496b;
+  border-radius:4px 14px 4px 14px; background:#292438; color:#fff;
+  font-weight:700; text-decoration:none; box-shadow:inset 0 -2px 0 #57465f;
+}
+.aura-action:hover { background:#40314e; }
+.aura-action span:last-child { color:#ffd380; }
+aura-tabs { display:flex; flex-wrap:wrap; gap:.3rem; padding:.25rem; background:var(--bg-alt); border:1px solid var(--rule); border-radius:4px 15px; }
+aura-tabs button { flex:1 1 auto; min-height:42px; padding:.45rem .75rem; background:transparent; color:var(--ink-muted); border:0; border-radius:3px 10px; font:inherit; font-weight:600; cursor:pointer; }
+aura-tabs button:hover { background:var(--surface); color:var(--ink); }
+aura-tabs [aria-selected=true] { background:#32283d; color:#fff; box-shadow:inset 0 -3px #ff647f; }
+.aura-action:focus-visible, aura-tabs button:focus-visible, #sound-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.sound-toggle[aria-pressed=true] .speaker-off, .sound-toggle[aria-pressed=false] .speaker-on { display:none; }
+.aura-fx-stage { position:fixed; height:64px; pointer-events:none; z-index:10000; contain:strict; }
+@media (max-width:1100px) {
+  .nav, .masthead__resume, .cmd-trigger__label, .cmd-trigger .kbd { display:none; }
+  .menu-toggle { display:inline-flex; }
+}
+@media (max-width:420px) {
+  .masthead__inner, .masthead__actions, .brand { gap:.25rem; }
+  .brand__name { overflow:hidden; text-overflow:ellipsis; }
+}
+@media (prefers-reduced-motion:reduce) { .aura-fx-stage { display:none; } }
+@media (max-width:350px) { .brand__mark { display:none; } }

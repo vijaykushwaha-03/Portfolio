@@ -52,7 +52,7 @@ function initWorkbench() {
   const subtitle = $('#wb-subtitle');
   const stackWrap = $('#wb-stack');
   const traceBtn = $('#wb-trace-btn');
-  const skTabs = $('#wb-sakuga-tabs');
+  const systemTabs = $('#wb-system-tabs');
   const progressWrap = $('#wb-progress-wrap');
   const traceDrawer = window.AmicroMorph?.initReasoningTrace?.();
 
@@ -138,8 +138,8 @@ function initWorkbench() {
     renderInspector(SYSTEMS[activeSystemKey].nodes[idx]);
   });
 
-  skTabs?.addEventListener('change', (e) => {
-    const val = e.detail?.value || skTabs.value;
+  systemTabs?.addEventListener('change', (e) => {
+    const val = e.detail.value;
     if (val && SYSTEMS[val]) renderSystem(val);
   });
 
@@ -469,16 +469,6 @@ function initModalsAndDrawer() {
    7. Copy Buttons & Active Nav Highlight
    -------------------------------------------------------------------------- */
 function initUtilities() {
-  const dlAnchor = $('#resume-dl-anchor');
-  ['hero-download-sk', 'contact-download-sk'].forEach((id) => {
-    const btn = document.getElementById(id);
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      dlAnchor?.click();
-      if (typeof btn.done === 'function') btn.done();
-      showToast('Resume PDF download started');
-    });
-  });
 
   $$('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -486,16 +476,19 @@ function initUtilities() {
       if (!value) return;
       try {
         await navigator.clipboard.writeText(value);
-        showToast(`Copied: ${value}`);
       } catch {
         const ta = document.createElement('textarea');
         ta.value = value;
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand('copy');
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch {}
         ta.remove();
-        showToast(`Copied: ${value}`);
+        btn.focus();
+        if (!copied) { showToast(`Copy manually: ${value}`); return; }
       }
+      showToast(`Copied: ${value}`);
+      btn.dispatchEvent(new Event('aura-copy', {bubbles:true}));
     });
   });
 

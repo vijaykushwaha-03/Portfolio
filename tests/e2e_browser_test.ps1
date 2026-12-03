@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Automated End-to-End Browser & Responsive Test Suite for Vijay Kushwaha's Portfolio.
 .DESCRIPTION
@@ -58,6 +58,7 @@ $null = $ps.AddScript({
   $mime = @{
     '.html' = 'text/html; charset=utf-8'
     '.css'  = 'text/css; charset=utf-8'
+    '.mp3'  = 'audio/mpeg'
     '.js'   = 'application/javascript; charset=utf-8'
     '.pdf'  = 'application/pdf'
     '.svg'  = 'image/svg+xml'
@@ -102,6 +103,10 @@ try {
     @{ path = '/vendor/amicro-morph/amicro-morph.css'; type = 'text/css' },
     @{ path = '/vendor/amicro-morph/amicro-morph.js'; type = 'application/javascript' },
     @{ path = '/js/data.js'; type = 'application/javascript' },
+    @{ path = '/js/aura.js'; type = 'application/javascript' },
+    @{ path = '/css/aura.css'; type = 'text/css' },
+    @{ path = '/vendor/aura-clash/vfx.js'; type = 'application/javascript' },
+    @{ path = '/vendor/aura-clash/sounds/flash-step.mp3'; type = 'audio/mpeg' },
     @{ path = '/js/app.js'; type = 'application/javascript' },
     @{ path = '/js/chatbot.js'; type = 'application/javascript' },
     @{ path = '/vendor/sakuga-vfx/button.js'; type = 'application/javascript' },
@@ -277,6 +282,72 @@ try {
   }
   Start-Sleep -Milliseconds 250
 
+  $aura = Eval-Js @"
+    (async () => {
+      const sound = document.getElementById('sound-toggle');
+      const isOn = () => sound.getAttribute('aria-pressed') === 'true';
+      const defaultOn = isOn();
+      const lazy = !performance.getEntriesByType('resource').some(row => row.name.includes('/aura-clash/sounds/'));
+      const tab = document.getElementById('tab-storm');
+      tab.dispatchEvent(new KeyboardEvent('keydown', {key:'End', bubbles:true}));
+      const keyboard = document.activeElement.id === 'tab-flow' && document.getElementById('wb-panel').getAttribute('aria-labelledby') === 'tab-flow';
+      sound.click();
+      const muted = !isOn() && localStorage.getItem('vk-interface-sounds') === 'off';
+      sound.click();
+      const enabled = isOn() && localStorage.getItem('vk-interface-sounds') === 'on';
+      const ctx = new OfflineAudioContext(1, 8192, 32000);
+      const cues = await Promise.all(['flash-step','lv1-ignite','parry-clang','toggle-lock','toggle-off'].map(async name => {
+        const response = await fetch('vendor/aura-clash/sounds/' + name + '.mp3');
+        const decoded = await ctx.decodeAudioData(await response.arrayBuffer());
+        return decoded.getChannelData(0).some(sample => Math.abs(sample) > .02);
+      }));
+      return {defaultOn, lazy, keyboard, muted, enabled, cues:cues.every(Boolean)};
+    })()
+"@
+  foreach ($key in 'defaultOn','lazy','keyboard','muted','enabled','cues') {
+    Assert-True $aura.$key "Aura integration $key"
+  }
+  $null = Eval-Js "document.getElementById('sound-toggle').click()"
+  $null = Invoke-Cdp 'Page.reload'
+  Start-Sleep -Milliseconds 1000
+  $persisted = Eval-Js "document.getElementById('sound-toggle').getAttribute('aria-pressed') === 'false'"
+  Assert-True $persisted "Sound preference survives page reload"
+  $null = Invoke-Cdp 'Emulation.setEmulatedMedia' @{features=@(@{name='prefers-reduced-motion';value='reduce'})}
+  $reduced = Eval-Js "document.getElementById('sound-toggle').click(); !document.querySelector('.aura-fx-stage')"
+  Assert-True $reduced "Reduced motion creates zero Aura canvases"
+  $null = Invoke-Cdp 'Emulation.setEmulatedMedia' @{features=@()}
+  $activity = Eval-Js @"
+    (async () => {
+      const original = AuraClashVfx.prototype.frame;
+      let frames = 0;
+      AuraClashVfx.prototype.frame = function(now) { frames++; original.call(this, now); };
+      try {
+        document.getElementById('sound-toggle').click();
+        await new Promise(r => setTimeout(r, 800));
+        const completed = frames;
+        await new Promise(r => setTimeout(r, 250));
+        return completed > 0 && completed === frames && document.querySelectorAll('.aura-fx-stage canvas').length === 1;
+      } finally { AuraClashVfx.prototype.frame = original; }
+    })()
+"@
+  Assert-True $activity "Shared Aura canvas renders on activation and stops drawing when idle"
+  $playback = Invoke-Cdp 'Runtime.evaluate' @{userGesture=$true; awaitPromise=$true; returnByValue=$true; expression=@"
+    (async () => {
+      let played;
+      const original = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function() { played = this; return original.call(this); };
+      try {
+        const sound = document.getElementById('sound-toggle');
+        sound.click();
+        await new Promise(r => setTimeout(r, 360));
+        const audible = played && played.currentTime > 0 && !played.muted && played.volume > 0;
+        sound.click();
+        return !!audible && played.paused;
+      } finally { HTMLMediaElement.prototype.play = original; }
+    })()
+"@}
+  Assert-True $playback.result.value "User gesture plays an original cue and mute stops playback"
+
   $res = Eval-Js @"
     (() => {
       const out = {};
@@ -284,7 +355,6 @@ try {
       // 0. Sakuga VFX & Amicro Morphing runtimes loaded
       out.sakugaLoaded = !!window.SakugaFX &&
         !!customElements.get('sakuga-button') &&
-        !!customElements.get('sakuga-tabs') &&
         !!customElements.get('sakuga-input') &&
         !!customElements.get('sakuga-progress') &&
         !!customElements.get('sakuga-toast') &&
@@ -308,14 +378,14 @@ try {
       document.getElementById('amicro-trace-toggle').click();
       out.amicroTraceWorks = traceOpened && traceStepsCount === 5 && !traceBox.classList.contains('is-open');
 
-      // 1. Sakuga Tabs Workbench system switching & node inspection
-      const skTabs = document.getElementById('wb-sakuga-tabs');
-      skTabs.shadowRoot.querySelector('button[data-value="divers"]').click();
+      // 1. Aura Tabs Workbench system switching & node inspection
+      const skTabs = document.getElementById('wb-system-tabs');
+      skTabs.querySelector('button[data-value="divers"]').click();
       out.diversSelected = document.querySelector('#wb-subtitle').textContent.includes('Qdrant');
       document.querySelector('.wb-node[data-node-idx="2"]').click();
       out.diversNode3 = document.querySelector('.wb-insp__title').textContent.includes('Dynamic Reranker');
 
-      skTabs.shadowRoot.querySelector('button[data-value="flow"]').click();
+      skTabs.querySelector('button[data-value="flow"]').click();
       out.flowLoaded = document.querySelector('#wb-subtitle').textContent.includes('19 Features');
 
       // 2. Simulate Trace start & compact Sakuga Progress size check
@@ -468,11 +538,11 @@ try {
     })()
 "@
 
-  Assert-True $res.sakugaLoaded "Sakuga VFX runtime (window.SakugaFX) and all 6 custom elements registered"
+  Assert-True $res.sakugaLoaded "Sakuga VFX runtime (window.SakugaFX) and all 5 active custom elements registered"
   Assert-True $res.amicroLoaded "Amicro Morphing runtime (window.AmicroMorph) and Dynamic Island loaded"
   Assert-True $res.amicroIslandWorks "Amicro Dynamic Island expands and collapses cleanly"
   Assert-True $res.amicroTraceWorks "Amicro AI Reasoning Trace opens, shows 5 stages, and closes"
-  Assert-True $res.diversSelected "Sakuga Tabs Workbench switches to DiversAbilities"
+  Assert-True $res.diversSelected "Aura Tabs Workbench switches to DiversAbilities"
   Assert-True $res.diversNode3 "Blueprint Workbench node click inspects Dynamic Reranker"
   Assert-True $res.flowLoaded "Blueprint Workbench switches to Flow CFO (19 Features)"
   Assert-True ($res.traceStarted -and $res.traceStopped) "Simulate Trace runs with compact Sakuga Progress (<=145px) and stops cleanly"
@@ -714,9 +784,9 @@ try {
       const fBtn = document.querySelector('.filter-btn[data-filter="eval"]');
       if (fBtn) fBtn.click();
       const vis = Array.from(document.querySelectorAll('#capability-matrix .matrix__row')).filter(r => !r.hidden).length;
-      const skTabs = document.getElementById('wb-sakuga-tabs');
-      if (skTabs && skTabs.shadowRoot) {
-        skTabs.shadowRoot.querySelector('button[data-value="divers"]')?.click();
+      const skTabs = document.getElementById('wb-system-tabs');
+      if (skTabs) {
+        skTabs.querySelector('button[data-value="divers"]')?.click();
       }
       return {
         ready: document.readyState,
