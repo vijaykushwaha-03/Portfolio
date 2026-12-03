@@ -483,6 +483,12 @@ function initModalsAndDrawer() {
   const closeDrawer = () => closeModal('mobile-drawer');
 
   menuBtn?.addEventListener('click', () => openModal('mobile-drawer', menuBtn));
+  matchMedia('(max-width: 1100px)').addEventListener('change', event => {
+    if (!event.matches && $('#mobile-drawer')?.open) {
+      closeDrawer();
+      ($('.nav__link.is-active') || $('.nav__link'))?.focus({ preventScroll: true });
+    }
+  });
   $('#close-drawer-btn')?.addEventListener('click', closeDrawer);
   $('[data-close-drawer]')?.addEventListener('click', closeDrawer);
   $$('[data-drawer-link]').forEach((a) => a.addEventListener('click', closeDrawer));
@@ -526,14 +532,19 @@ function initUtilities() {
     .filter(Boolean);
 
   if ('IntersectionObserver' in window && sections.length) {
+    const visible = new Set();
     const obs = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            navLinks.forEach((l) => {
-              l.classList.toggle('is-active', l.getAttribute('href') === `#${entry.target.id}`);
-            });
-          }
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        const current = sections.find(section => visible.has(section));
+        navLinks.forEach(link => {
+          const active = current && link.hash === '#' + current.id;
+          link.classList.toggle('is-active', Boolean(active));
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
         });
       },
       { rootMargin: '-35% 0px -55% 0px' }

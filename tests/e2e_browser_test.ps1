@@ -201,6 +201,73 @@ try {
   $null = Invoke-Cdp 'Page.navigate' @{ url = "http://127.0.0.1:$port/" }
   Start-Sleep -Seconds 2
 
+  function Activate-Link($selector, $touch = $false) {
+    $jsSelector = ConvertTo-Json $selector -Compress
+    $point = Eval-Js "(() => { const r = document.querySelector($jsSelector).getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()"
+    if ($touch) {
+      $null = Invoke-Cdp 'Input.dispatchTouchEvent' @{type='touchStart';touchPoints=@($point)}
+      $null = Invoke-Cdp 'Input.dispatchTouchEvent' @{type='touchEnd';touchPoints=@()}
+    } else {
+      foreach ($kind in 'mousePressed','mouseReleased') {
+        $null = Invoke-Cdp 'Input.dispatchMouseEvent' @{type=$kind;x=$point.x;y=$point.y;button='left';clickCount=1}
+      }
+    }
+  }
+  function Wait-ForPageState($condition) {
+    return Eval-Js "(async () => {const until=performance.now()+2500; while (performance.now()<until) {if ($condition) return true; await new Promise(r=>setTimeout(r,40));} return false;})()"
+  }
+  foreach ($mobile in $false,$true) {
+    $width = if ($mobile) {375} else {1366}
+    $null = Invoke-Cdp 'Emulation.setDeviceMetricsOverride' @{width=$width;height=812;deviceScaleFactor=1;mobile=$mobile}
+    $null = Invoke-Cdp 'Emulation.setTouchEmulationEnabled' @{enabled=$mobile}
+    if (!$mobile) {
+      foreach ($section in 'experience','systems','capabilities','credentials') {
+        Activate-Link ".nav__link[href='#$section']"
+        $reached = Wait-ForPageState "location.hash==='#$section' && document.getElementById('$section').getBoundingClientRect().top >= 0 && document.getElementById('$section').getBoundingClientRect().top < innerHeight/3 && document.querySelector('.nav__link[aria-current=location]')?.hash==='#$section'"
+        Assert-True $reached "Desktop navigation scrolls to $section and highlights its link"
+      }
+    }
+    if ($mobile) {
+      Activate-Link '#mobile-menu-btn' $true
+      Activate-Link '.drawer__link[href="#contact"]' $true
+    } else {
+      Activate-Link '.nav__link[href="#contact"]'
+    }
+    $atContact = Wait-ForPageState "location.hash==='#contact' && scrollY>innerHeight && document.querySelector('#contact').getBoundingClientRect().top < innerHeight/2"
+    Assert-True $atContact "Contact navigation reaches the section at ${width}px"
+    Activate-Link '.brand__name' $mobile
+    Assert-True (Wait-ForPageState "scrollY===0") "Clicking the header name returns to the document start at ${width}px"
+    Assert-True (Wait-ForPageState "!document.querySelector('.nav__link.is-active')") "Home clears the previous section highlight at ${width}px"
+    if (!$mobile) {
+      $null = Eval-Js "history.back()"
+      Assert-True (Wait-ForPageState "location.hash==='#contact' && scrollY>innerHeight") "Browser Back restores the previous section after Home"
+      $null = Eval-Js "document.querySelector('.brand').focus({preventScroll:true})"
+      foreach ($type in 'keyDown','keyUp') {
+        $null = Invoke-Cdp 'Input.dispatchKeyEvent' @{type=$type;key='Enter';code='Enter';windowsVirtualKeyCode=13}
+      }
+      Assert-True (Wait-ForPageState "location.hash==='#top' && scrollY===0") "Enter on the focused name returns to the top"
+    }
+    $null = Eval-Js "window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})"
+    $blocked = Eval-Js @'
+      Array.from(document.querySelectorAll('.footer__links a')).flatMap(link => {
+        const r = link.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);
+        return link.contains(hit) ? [] : [link.textContent + ' under ' + (hit?.closest('button,a')?.id || hit?.className || 'outside viewport')];
+      }).join(', ')
+'@
+    Assert-True (!$blocked) "All footer actions receive pointer input at ${width}px ($blocked)"
+    Activate-Link 'footer a[href="#top"]' $mobile
+    Assert-True (Wait-ForPageState "scrollY===0") "Footer Top returns to the document start at ${width}px"
+  }
+  $null = Invoke-Cdp 'Emulation.setTouchEmulationEnabled' @{enabled=$false}
+  Activate-Link '#mobile-menu-btn'
+  $openBeforeResize = Eval-Js "document.getElementById('mobile-drawer').open"
+  $null = Invoke-Cdp 'Emulation.setDeviceMetricsOverride' @{width=1366;height=768;deviceScaleFactor=1;mobile=$false}
+  $unlocked = Wait-ForPageState "!document.getElementById('mobile-drawer').open && getComputedStyle(document.body).overflowY !== 'hidden'"
+  Assert-True ($openBeforeResize -and $unlocked) "Expanding to desktop dismisses the mobile drawer and unlocks scrolling"
+  if (!$unlocked) { $null = Eval-Js "document.querySelector('#close-drawer-btn').click()" }
+  $null = Eval-Js "window.scrollTo({top:0,behavior:'instant'})"
+
   Write-Host "`n=== 3. RESPONSIVE MULTI-DEVICE LAYOUT AUDIT ==="
   $viewports = @(
     @{ name = 'mobile_320'; w = 320; h = 568; mobile = $true },

@@ -1701,7 +1701,8 @@ sakuga-tooltip.sk-tip-inline::part(tip) {
    FOOTER & MOBILE DOCK
    ========================================================================== */
 .footer {
-  padding-block: 1.75rem;
+  /* Leave room for the fixed chat launcher below the last row of links. */
+  padding-block: 1.75rem 5rem;
   background: var(--bg);
 }
 .footer__inner {
@@ -2504,7 +2505,7 @@ sakuga-tooltip.sk-tip-inline::part(tip) {
     padding-bottom: 0;
   }
   .footer {
-    padding-block: 1.35rem 1.75rem;
+    padding-block: 1.35rem 4rem;
   }
   .footer__links {
     width: 100%;
