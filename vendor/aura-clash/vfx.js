@@ -294,6 +294,58 @@ class VfxCanvas {
     });
   }
 
+  ring(x, y, {
+    r0 = 12,
+    r1 = 96,
+    dur = 380,
+    color = '#ffbe2e',
+    outerColor = '#e8194a',
+    width = 8,
+    aspect = 1.0,
+    tilt = 0,
+    delay = 0,
+  } = {}) {
+    return this.add({
+      dur,
+      delay,
+      draw(c, k, _T, dark) {
+        const ease = 1 - Math.pow(1 - k, 3);
+        const r = r0 + (r1 - r0) * ease;
+        const w = Math.max(0.8, width * (1 - k * 0.88));
+        const a = 1 - k * k;
+
+        c.save();
+        c.translate(x, y);
+        c.rotate(tilt);
+        c.scale(1, aspect);
+        if (dark) c.globalCompositeOperation = 'lighter';
+
+        c.beginPath();
+        c.arc(0, 0, r, 0, Math.PI * 2);
+
+        // Soft outer luminous bloom (sleeker on light paper so it stays crisp and translucent)
+        const paperThin = dark ? 1.0 : 0.68;
+        c.strokeStyle = outerColor;
+        c.globalAlpha = a * (dark ? 0.34 : 0.20);
+        c.lineWidth = w * 2.4 * paperThin;
+        c.stroke();
+
+        // Crisp colored plasma shell
+        c.strokeStyle = color;
+        c.globalAlpha = a * (dark ? 0.94 : 0.85);
+        c.lineWidth = w * 1.05 * paperThin;
+        c.stroke();
+
+        // Incandescent white-hot inner edge
+        c.strokeStyle = '#ffffff';
+        c.globalAlpha = a;
+        c.lineWidth = Math.max(0.8, w * 0.36 * paperThin);
+        c.stroke();
+        c.restore();
+      },
+    });
+  }
+
   glint(x, y, { r = 24, dur = 240, color = '#ffbe2e', rot = 0.25, delay = 0 } = {}) {
     return this.add({
       dur,

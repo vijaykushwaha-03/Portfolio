@@ -43,9 +43,13 @@
     stage.style.top = (box.top + box.height / 2 - 32) + 'px';
     fx.dark = document.documentElement.dataset.theme === 'blueprint';
     fx.clear();
-    fx.glint(width * 0.78, 28, {r: 11, dur: 220});
-    if (cue === 'lv1-ignite') {
-      fx.slash(12, 47, width - 12, 17, {width: 4, bend: -5, dur: 240});
+    const accent = getComputedStyle(control).getPropertyValue('--signal').trim() || '#ffbe62';
+    fx.glint(width * 0.78, 28, {r: 15, dur: 260, color:accent});
+    if (cue === 'lv1-ignite' || control.matches('[role=tab]')) {
+      fx.slash(5, 52, width - 5, 12, {width: 11, bend: -9, dur: 330, midColor:accent});
+    } else if (control.matches('.wb-node, [data-copy]')) {
+      fx.ring(width / 2, 32, {r0:5, r1:29, dur:340, width:4, color:accent});
+      fx.sparks(width / 2, 32, {n:8, size:3, speed:110, dur:300});
     } else {
       fx.sparks(width * 0.78, 28, {n: 5, size: 2, speed: 72, dur: 240});
     }
@@ -79,11 +83,11 @@
     options[next].click();
   });
   document.addEventListener('click', event => {
-    const control = event.target.closest('.aura-action, .masthead__resume, #wb-trace-btn, #theme-toggle, .filter-btn');
+    const control = event.target.closest('.aura-action, .lab-entry, .masthead__resume, #wb-trace-btn, #theme-toggle, .filter-btn, .wb-node, .d-tab, .lens-btn');
     if (!control) return;
     const cue = control.id === 'theme-toggle'
       ? (document.documentElement.dataset.theme === 'blueprint' ? 'toggle-off' : 'toggle-lock')
-      : (control.matches('.filter-btn') ? 'flash-step' : 'lv1-ignite');
+      : (control.matches('.filter-btn, .d-tab, .lens-btn, .wb-node') ? 'flash-step' : 'lv1-ignite');
     feedback(control, cue);
   }, true);
   document.addEventListener('aura-copy', event => feedback(event.target, 'parry-clang'));

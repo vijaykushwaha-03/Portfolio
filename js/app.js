@@ -63,6 +63,24 @@ function initWorkbench() {
   let hideProgressTimer = null;
   let isTracing = false;
   let progressEl = null;
+  const labMap = $('#lab-map');
+  const symbols = {
+    scope: 'M4 5l8-3 8 3v6c0 5-5 9-8 11-3-2-8-6-8-11z M8 12l3 3 5-6',
+    search: 'M16 16l5 5 M18 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0z',
+    graph: 'M4 12l8-8 8 8-8 8z M4 12h16 M12 4v16',
+    gate: 'M3 7h10m4 0h4 M3 17h4m4 0h10 M13 4v6 M7 14v6',
+    pulse: 'M2 13h4l3-8 5 15 3-8h5',
+    docs: 'M5 3h10l4 4v14H5z M14 3v6h5 M8 12h8m-8 4h6',
+    ranks: 'M4 6h16 M4 12h12 M4 18h7',
+    store: 'M4 6q8-6 16 0v12q-8 6-16 0z M4 6q8 6 16 0 M4 12q8 6 16 0',
+    bars: 'M3 20h18 M6 17v-5m6 5V4m6 13V8',
+    split: 'M4 12h5l7-7h4 M9 12l7 7h4',
+  };
+  const projects = {
+    storm: {name:'Storm AI', icons:['scope','search','graph','gate','pulse']},
+    divers: {name:'DiversAbilities', icons:['docs','search','ranks','store','pulse']},
+    flow: {name:'Flow CFO', icons:['bars','graph','split','gate','store']},
+  };
 
   const unmountProgress = () => {
     clearTimeout(hideProgressTimer);
@@ -87,6 +105,10 @@ function initWorkbench() {
   };
 
   const renderInspector = (node, tracing = false) => {
+    const nodes = SYSTEMS[activeSystemKey].nodes;
+    const selected = nodes.indexOf(node);
+    $('#lab-position').textContent = String(selected + 1).padStart(2, '0') + ' / ' + String(nodes.length).padStart(2, '0');
+    $$('.wb-node', nodesWrap).forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
     inspector.innerHTML = `
       <div class="wb-insp__head">
         <h3 class="wb-insp__title">${node.step} — ${node.name}</h3>
@@ -105,6 +127,11 @@ function initWorkbench() {
     activeSystemKey = key;
     const sys = SYSTEMS[key];
     if (!sys) return;
+    const project = projects[key];
+    labMap.dataset.system = key;
+    document.getElementById('lab-device-mark').setAttribute('href', '#mark-' + key);
+    $('#lab-project').textContent = project.name;
+    $('.workbench__jump').href = '#dossier-' + key;
 
     if (subtitle) subtitle.textContent = sys.subtitle;
     if (stackWrap) {
@@ -114,9 +141,9 @@ function initWorkbench() {
     nodesWrap.innerHTML = sys.nodes
       .map(
         (node, idx) => `
-        <button type="button" class="wb-node ${idx === 0 ? 'is-selected' : ''}" data-node-idx="${idx}">
-          <span class="wb-node__step">${node.step}</span>
-          <span class="wb-node__name">${node.name}</span>
+        <button type="button" class="wb-node ${idx === 0 ? 'is-selected' : ''}" data-node-idx="${idx}" aria-controls="wb-inspector" aria-label="${node.step} — ${node.name}" title="${node.name}">
+          <span class="lab-node-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${symbols[project.icons[idx]]}"/></svg></span>
+          <span class="wb-node__step">${node.step}</span><span class="wb-node__name">${node.name}</span>
         </button>`
       )
       .join('');

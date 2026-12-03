@@ -127,6 +127,15 @@
   <link rel="stylesheet" href="css/aura.css" />
 </head>
 <body>
+  <svg class="project-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark-storm" viewBox="0 0 32 32"><path d="M5 8l11-5 11 5v8c0 6-7 11-11 14C12 27 5 22 5 16z M12 10h9l-5 6h4l-8 8 3-7h-5z"/></symbol>
+    <symbol id="mark-divers" viewBox="0 0 32 32"><path d="M3 5h21v15H12l-6 5v-5H3z M12 24h10l5 4v-7h2V11 M7 11h12m-12 4h8"/></symbol>
+    <symbol id="mark-flow" viewBox="0 0 32 32"><path d="M4 4v23h25 M8 22v-5m6 5V12m6 10V9m6 13V6 M7 12l7-6 5 1 6-5"/></symbol>
+    <symbol id="mark-shiptrade" viewBox="0 0 32 32"><path d="M3 18l13-4 13 4-5 7H9z M8 16V9h16v7 M13 9V5h6v4 M2 28q4-3 7 0 4 3 7 0 4-3 7 0 4 3 7 0"/></symbol>
+    <symbol id="mark-agents" viewBox="0 0 32 32"><path d="M7 8l16 5-9 12z"/><circle cx="7" cy="8" r="3"/><circle cx="23" cy="13" r="3"/><circle cx="14" cy="25" r="3"/></symbol>
+    <symbol id="mark-vision" viewBox="0 0 32 32"><path d="M2 16q14-20 28 0-14 20-28 0z"/><circle cx="16" cy="16" r="5"/></symbol>
+    <symbol id="mark-fullstack" viewBox="0 0 32 32"><path d="M2 10l14-7 14 7-14 7z M3 16l13 7 13-7 M3 22l13 7 13-7"/></symbol>
+  </svg>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Top Architectural Masthead -->
@@ -263,6 +272,7 @@
           </p>
 
           <div class="hero__cta-row">
+            <a href="#workbench-card" class="lab-entry"><span aria-hidden="true">⌁</span> Explore my systems <span aria-hidden="true">↘</span></a>
             <a class="aura-action" href="assets/Vijay_Kushwaha_AI_ML_Resume.pdf" download><span>Download Resume PDF</span><span aria-hidden="true">↓</span></a>
             <sakuga-button variant="secondary" id="open-resume-modal-btn">Inspect Resume</sakuga-button>
             <button type="button" class="btn btn--ghost" id="hero-ask-btn">
@@ -270,6 +280,91 @@
             </button>
           </div>
 
+        </div>
+
+        <!-- Signature Interactive Workbench: Production Pipeline Inspector -->
+        <div class="workbench" id="workbench-card" role="region" tabindex="-1" aria-label="Interactive AI Architecture Blueprint Workbench">
+          <div class="workbench__bar">
+            <div class="workbench__title-wrap">
+              <h2 class="lab-heading">Systems Blueprint <span>// Live Inspector</span></h2>
+            </div>
+            <sakuga-button variant="secondary" class="sk-btn-compact" id="wb-trace-btn">Simulate Trace</sakuga-button>
+          </div>
+
+          <div class="workbench__tabs-wrap">
+            <aura-tabs id="wb-system-tabs" role="tablist" aria-label="Select production architecture">
+              <button type="button" id="tab-storm" role="tab" data-value="storm" aria-controls="wb-panel" aria-selected="true">Storm AI</button>
+              <button type="button" id="tab-divers" role="tab" data-value="divers" aria-controls="wb-panel" aria-selected="false" tabindex="-1">DiversAbilities</button>
+              <button type="button" id="tab-flow" role="tab" data-value="flow" aria-controls="wb-panel" aria-selected="false" tabindex="-1">Flow CFO</button>
+            </aura-tabs>
+          </div>
+
+          <div class="workbench__stage" id="wb-panel" role="tabpanel" aria-labelledby="tab-storm">
+            <div class="lab-map" id="lab-map" data-system="storm">
+              <div class="lab-map__heading">
+                                <svg class="lab-device" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+                  <g stroke="currentColor" stroke-linejoin="round">
+                    <path d="M6 57l54-28 54 28-54 30z" opacity=".28"/>
+                    <path d="M10 50l50-26 50 26v7L60 85 10 57z" fill="#242d40"/>
+                    <path d="M10 50l50 27 50-27 M60 77v8"/>
+                    <path d="M18 36l42-22 42 22v11L60 70 18 47z" fill="#273046"/>
+                    <path d="M18 36l42 23 42-23 M60 59v11 M26 45l12 7m4 2 4 2"/>
+                    <g transform="matrix(1 .52 -1 .52 60 18)" stroke-width="1.8"><use id="lab-device-mark" href="#mark-storm" width="36" height="36"/></g>
+                    <path d="M3 37l10-5m94 0 9-5 M8 66l11 6m84-4 10-6" opacity=".75"/>
+                  </g>
+                </svg>
+                <h3 id="lab-project">Storm AI</h3>
+                <p id="wb-subtitle">Select a production topology or trace execution</p>
+              </div>
+              <svg class="lab-circuit" viewBox="0 0 500 150" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M-10 22h78l26 26h65l21 21h125l29-29h60l29-29h87 M-10 28h76l26 26h65l21 21h129l29-29h60l29-29h85"/>
+                  <path d="M-8 111h42l20-20h67l26 26h73l33-33h77l34 34h150 M-8 118h46l20-20h60l26 26h78l33-33h72l34 34h153"/>
+                  <path d="M218 -5v29l17 17h43l13-13V-5 M226 -5v26l13 13h35l9-9V-5"/>
+                </g>
+                <g fill="currentColor"><circle cx="94" cy="48" r="3"/><circle cx="305" cy="69" r="3"/><circle cx="364" cy="118" r="3"/></g>
+              </svg>
+              <div class="workbench__nodes" id="wb-nodes" role="group" aria-label="Inspect a pipeline stage">
+              <!-- Populated dynamically by js/app.js -->
+              </div>
+              <div class="lab-readout"><span>Selected stage</span><strong id="lab-position">01 / 05</strong></div>
+            </div>
+
+            <div class="wb-progress-wrap" id="wb-progress-wrap" hidden></div>
+
+            <div class="workbench__inspector" id="wb-inspector" aria-live="polite">
+              <!-- Populated dynamically by js/app.js -->
+            </div>
+
+            <!-- Amicro AI Reasoning Trace Accordion Morph -->
+            <div class="amicro-trace" id="amicro-trace">
+              <div class="amicro-trace__head">
+                <button type="button" class="amicro-trace__toggle" id="amicro-trace-toggle" aria-expanded="false" aria-controls="amicro-trace-body">
+                  <span class="amicro-shape amicro-shape--diamond" aria-hidden="true"></span>
+                  <span id="amicro-trace-title">Reasoning Trace · 5 verified stages</span>
+                  <span class="amicro-trace__chev" aria-hidden="true">▾</span>
+                </button>
+                <button type="button" class="mini-copy amicro-icon-swap" id="amicro-trace-copy" aria-label="Copy reasoning trace">
+                  <span class="icon-glyph copy-label">Copy trace</span>
+                </button>
+              </div>
+              <div class="amicro-trace__body" id="amicro-trace-body">
+                <div class="amicro-trace__inner">
+                  <div class="amicro-trace__steps" id="amicro-trace-steps"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="workbench__footer">
+            <div class="workbench__stack" id="wb-stack"></div>
+            <div class="workbench__footer-right">
+              <sakuga-tooltip class="sk-tip-inline" text="Interactive Sakuga VFX trace: click nodes or run Simulate Trace to step the live execution pipeline." label="About Blueprint Inspector">?</sakuga-tooltip>
+              <a href="#systems" class="workbench__jump">Read full dossier ↓</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero__resources">
           <div class="hero__channels" aria-label="Direct profile links">
             <a href="https://www.linkedin.com/in/vijay-kushwaha-b31ba6218" target="_blank" rel="me noopener noreferrer" class="channel-pill">
               <span>LinkedIn</span>
@@ -307,64 +402,6 @@
             </div>
             <div class="lens-panel" id="lens-panel" aria-live="polite">
               <!-- Populated dynamically by js/app.js -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Signature Interactive Workbench: Production Pipeline Inspector -->
-        <div class="workbench" id="workbench-card" aria-label="Interactive AI Architecture Blueprint Workbench">
-          <div class="workbench__bar">
-            <div class="workbench__title-wrap">
-              <span class="mono-label">SYSTEMS BLUEPRINT // LIVE INSPECTOR</span>
-              <span class="workbench__sub" id="wb-subtitle">Select a production topology or trace execution</span>
-            </div>
-            <sakuga-button variant="secondary" class="sk-btn-compact" id="wb-trace-btn">Simulate Trace</sakuga-button>
-          </div>
-
-          <div class="workbench__tabs-wrap">
-            <aura-tabs id="wb-system-tabs" role="tablist" aria-label="Select production architecture">
-              <button type="button" id="tab-storm" role="tab" data-value="storm" aria-controls="wb-panel" aria-selected="true">Storm AI</button>
-              <button type="button" id="tab-divers" role="tab" data-value="divers" aria-controls="wb-panel" aria-selected="false" tabindex="-1">DiversAbilities</button>
-              <button type="button" id="tab-flow" role="tab" data-value="flow" aria-controls="wb-panel" aria-selected="false" tabindex="-1">Flow CFO</button>
-            </aura-tabs>
-          </div>
-
-          <div class="workbench__stage" id="wb-panel" role="tabpanel" aria-labelledby="tab-storm">
-            <div class="workbench__nodes" id="wb-nodes" aria-label="Architecture pipeline stages">
-              <!-- Populated dynamically by js/app.js -->
-            </div>
-
-            <div class="wb-progress-wrap" id="wb-progress-wrap" hidden></div>
-
-            <div class="workbench__inspector" id="wb-inspector" aria-live="polite">
-              <!-- Populated dynamically by js/app.js -->
-            </div>
-
-            <!-- Amicro AI Reasoning Trace Accordion Morph -->
-            <div class="amicro-trace" id="amicro-trace">
-              <div class="amicro-trace__head">
-                <button type="button" class="amicro-trace__toggle" id="amicro-trace-toggle" aria-expanded="false" aria-controls="amicro-trace-body">
-                  <span class="amicro-shape amicro-shape--diamond" aria-hidden="true"></span>
-                  <span id="amicro-trace-title">Reasoning Trace · 5 verified stages</span>
-                  <span class="amicro-trace__chev" aria-hidden="true">▾</span>
-                </button>
-                <button type="button" class="mini-copy amicro-icon-swap" id="amicro-trace-copy" aria-label="Copy reasoning trace">
-                  <span class="icon-glyph copy-label">Copy trace</span>
-                </button>
-              </div>
-              <div class="amicro-trace__body" id="amicro-trace-body">
-                <div class="amicro-trace__inner">
-                  <div class="amicro-trace__steps" id="amicro-trace-steps"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="workbench__footer">
-            <div class="workbench__stack" id="wb-stack"></div>
-            <div class="workbench__footer-right">
-              <sakuga-tooltip class="sk-tip-inline" text="Interactive Sakuga VFX trace: click nodes or run Simulate Trace to step the live execution pipeline." label="About Blueprint Inspector">?</sakuga-tooltip>
-              <a href="#systems" class="workbench__jump">Read full dossier ↓</a>
             </div>
           </div>
         </div>
@@ -511,9 +548,9 @@
 
         <div class="dossier-list">
           <!-- Dossier 01: Storm AI -->
-          <article class="dossier amicro-stagger" data-dossier="storm">
+          <article class="dossier amicro-stagger" data-dossier="storm" id="dossier-storm">
             <div class="dossier__meta">
-              <span class="dossier__num"><span class="amicro-shape amicro-shape--squircle" aria-hidden="true"></span> SYS—01</span>
+              <span class="dossier__num"><svg class="project-emblem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#mark-storm"/></svg> SYS—01</span>
               <span class="dossier__domain">COMPANY PROJECT · DOMAIN POLICY RAG</span>
               <span class="dossier__status">VRINSOFT · PRODUCTION</span>
             </div>
@@ -573,9 +610,9 @@
           </article>
 
           <!-- Dossier 02: DiversAbilities -->
-          <article class="dossier amicro-stagger" data-dossier="divers">
+          <article class="dossier amicro-stagger" data-dossier="divers" id="dossier-divers">
             <div class="dossier__meta">
-              <span class="dossier__num"><span class="amicro-shape amicro-shape--diamond" aria-hidden="true"></span> SYS—02</span>
+              <span class="dossier__num"><svg class="project-emblem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#mark-divers"/></svg> SYS—02</span>
               <span class="dossier__domain">COMPANY PROJECT · MULTI-TENANT RAG</span>
               <span class="dossier__status">VRINSOFT · PRODUCTION · SSE</span>
             </div>
@@ -637,9 +674,9 @@
           </article>
 
           <!-- Dossier 03: Flow CFO -->
-          <article class="dossier amicro-stagger" data-dossier="flow">
+          <article class="dossier amicro-stagger" data-dossier="flow" id="dossier-flow">
             <div class="dossier__meta">
-              <span class="dossier__num"><span class="amicro-shape amicro-shape--blob" aria-hidden="true"></span> SYS—03</span>
+              <span class="dossier__num"><svg class="project-emblem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#mark-flow"/></svg> SYS—03</span>
               <span class="dossier__domain">COMPANY PROJECT · FINANCIAL RISK ML</span>
               <span class="dossier__status">VRINSOFT · PRODUCTION · V2→V3</span>
             </div>
@@ -701,7 +738,7 @@
           <!-- Dossier 04: ShipTrade (CargoFluxx) -->
           <article class="dossier amicro-stagger" data-dossier="shiptrade">
             <div class="dossier__meta">
-              <span class="dossier__num"><span class="amicro-shape amicro-shape--squircle" aria-hidden="true"></span> SYS—04</span>
+              <span class="dossier__num"><svg class="project-emblem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#mark-shiptrade"/></svg> SYS—04</span>
               <span class="dossier__domain">PERSONAL PROJECT · MARITIME LOGISTICS</span>
               <span class="dossier__status">INDEPENDENT BUILD · LIVE DEPLOYED</span>
             </div>
@@ -797,7 +834,7 @@
           <div class="repo-grid" id="repo-grid">
             <a href="https://github.com/vijaykushwaha-03/AIuthor-Agentic-Long-Form-Book-Generation-System" target="_blank" rel="noopener noreferrer" class="repo-card amicro-stagger" data-repo-cat="agents" data-cursor="GITHUB ↗">
               <div class="repo-card__top">
-                <span class="repo-card__cat">AI &amp; MULTI-AGENT</span>
+                <svg class="project-emblem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#mark-agents"/></svg><span class="repo-card__cat">AI &amp; MULTI-AGENT</span>
                 <span class="repo-card__ext" aria-hidden="true">Repo ↗</span>
               </div>
               <h4>AIuthor — Agentic Book Generation System</h4>
@@ -809,7 +846,7 @@
 
             <a href="https://github.com/vijaykushwaha-03/AI-Calling-Agent-using-asterisk" target="_blank" rel="noopener noreferrer" class="repo-card amicro-stagger" data-repo-cat="agents" data-cursor="GITHUB ↗">
               <div class="repo-card__top">
-                <span class="repo-card__cat">VOICE AI AGENT</span>
+                <svg class="project-emblem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#mark-agents"/></svg><span class="repo-card__cat">VOICE AI AGENT</span>
                 <span class="repo-card__ext" aria-hidden="true">Repo ↗</span>
               </div>
               <h4>AI Calling Agent (Asterisk PBX)</h4>
@@ -821,7 +858,7 @@
 
             <a href="https://github.com/vijaykushwaha-03/MCP-servers" target="_blank" rel="noopener noreferrer" class="repo-card amicro-stagger" data-repo-cat="agents" data-cursor="GITHUB ↗">
               <div class="repo-card__top">
-                <span class="repo-card__cat">AGENT PROTOCOL</span>
+                <svg class="project-emblem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#mark-agents"/></svg><span class="repo-card__cat">AGENT PROTOCOL</span>
                 <span class="repo-card__ext" aria-hidden="true">Repo ↗</span>
               </div>
               <h4>MCP Servers — Model Context Protocol</h4>
@@ -833,7 +870,7 @@
 
             <a href="https://github.com/vijaykushwaha-03/SafeEye-" target="_blank" rel="noopener noreferrer" class="repo-card amicro-stagger" data-repo-cat="vision" data-cursor="GITHUB ↗">
               <div class="repo-card__top">
-                <span class="repo-card__cat">VISION + LLM</span>
+                <svg class="project-emblem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#mark-vision"/></svg><span class="repo-card__cat">VISION + LLM</span>
                 <span class="repo-card__ext" aria-hidden="true">Repo ↗</span>
               </div>
               <h4>SafeEye AI — Workplace Safety Compliance</h4>
@@ -845,7 +882,7 @@
 
             <a href="https://github.com/vijaykushwaha-03/AI-Assisted-Radiology-Report-Structuring-Longitudinal-Comparison-System" target="_blank" rel="noopener noreferrer" class="repo-card amicro-stagger" data-repo-cat="vision" data-cursor="GITHUB ↗">
               <div class="repo-card__top">
-                <span class="repo-card__cat">HEALTHCARE AI</span>
+                <svg class="project-emblem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#mark-vision"/></svg><span class="repo-card__cat">HEALTHCARE AI</span>
                 <span class="repo-card__ext" aria-hidden="true">Repo ↗</span>
               </div>
               <h4>Radiology Report Structuring &amp; Comparison</h4>
@@ -857,7 +894,7 @@
 
             <a href="https://github.com/vijaykushwaha-03/BigMart_dataset" target="_blank" rel="noopener noreferrer" class="repo-card amicro-stagger" data-repo-cat="vision" data-cursor="GITHUB ↗">
               <div class="repo-card__top">
-                <span class="repo-card__cat">ML DEPLOYMENT</span>
+                <svg class="project-emblem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#mark-vision"/></svg><span class="repo-card__cat">ML DEPLOYMENT</span>
                 <span class="repo-card__ext" aria-hidden="true">Repo ↗</span>
               </div>
               <h4>BigMart Sales Prediction — ML Deployment</h4>
@@ -869,7 +906,7 @@
 
             <a href="https://github.com/vijaykushwaha-03/AI-Powerd-Samarth---Intelligent-Government-Data-Q-A-System" target="_blank" rel="noopener noreferrer" class="repo-card amicro-stagger" data-repo-cat="agents" data-cursor="GITHUB ↗">
               <div class="repo-card__top">
-                <span class="repo-card__cat">RAG &amp; DATA Q&amp;A</span>
+                <svg class="project-emblem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#mark-agents"/></svg><span class="repo-card__cat">RAG &amp; DATA Q&amp;A</span>
                 <span class="repo-card__ext" aria-hidden="true">Repo ↗</span>
               </div>
               <h4>Samarth — Government Data Q&amp;A System</h4>
@@ -881,7 +918,7 @@
 
             <a href="https://cargofluxx.vercel.app/login" target="_blank" rel="noopener noreferrer" class="repo-card amicro-stagger" data-repo-cat="fullstack" data-cursor="LIVE ↗">
               <div class="repo-card__top">
-                <span class="repo-card__cat">PERSONAL BUILD · LIVE DEPLOYED</span>
+                <svg class="project-emblem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#mark-fullstack"/></svg><span class="repo-card__cat">PERSONAL BUILD · LIVE DEPLOYED</span>
                 <span class="repo-card__ext" aria-hidden="true">Live App ↗</span>
               </div>
               <h4>ShipTrade (CargoFluxx) — Maritime Container Platform</h4>

@@ -19,6 +19,6 @@ The portfolio uses the MIT-licensed Canvas2D effects and five original samples f
 
 ## Runtime
 
-The adapted engine in vfx.js draws only the upstream slash, sparks, and glint effects. One shared canvas is created on the first visible interaction. Its logical surface is at most 208 by 64 pixels and its pixel ratio is capped at two. The animation loop stops after the last clearing frame. Reduced-motion mode skips effects.
+The adapted engine in vfx.js draws only the upstream slash, ring, sparks, and glint effects. One shared canvas is created on the first visible interaction. Its logical surface is at most 208 by 64 pixels and its pixel ratio is capped at two. The animation loop stops after the last clearing frame. Reduced-motion mode skips effects.
 
 The five samples are encoded as mono MP3 files. One audio player loads the selected cue upon interaction. Sound defaults to enabled, and muting stops active playback. All asset paths are relative to the page so they work below the GitHub Pages project path. See the accompanying LICENSE for attribution.

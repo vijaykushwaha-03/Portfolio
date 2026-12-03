@@ -339,7 +339,10 @@ try {
       try {
         const sound = document.getElementById('sound-toggle');
         sound.click();
-        await new Promise(r => setTimeout(r, 360));
+        const deadline = performance.now() + 4000;
+        while (played && !played.error && played.currentTime === 0 && performance.now() < deadline) {
+          await new Promise(r => setTimeout(r, 50));
+        }
         const audible = played && played.currentTime > 0 && !played.muted && played.volume > 0;
         sound.click();
         return !!audible && played.paused;
@@ -384,6 +387,13 @@ try {
       out.diversSelected = document.querySelector('#wb-subtitle').textContent.includes('Qdrant');
       document.querySelector('.wb-node[data-node-idx="2"]').click();
       out.diversNode3 = document.querySelector('.wb-insp__title').textContent.includes('Dynamic Reranker');
+      out.mapSelection = document.querySelector('#lab-map').dataset.system === 'divers' &&
+        document.querySelector('#lab-position').textContent === '03 / 05' &&
+        document.querySelector('.wb-node[aria-pressed=true]').dataset.nodeIdx === '2' &&
+        document.querySelector('#lab-device-mark').getAttribute('href') === '#mark-divers' &&
+        document.querySelector('.workbench__jump').hash === '#dossier-divers';
+      out.projectIcons = [...document.querySelectorAll('.project-emblem use')].length === 12 &&
+        [...document.querySelectorAll('.project-emblem use')].every(icon => document.querySelector(icon.getAttribute('href')));
 
       skTabs.querySelector('button[data-value="flow"]').click();
       out.flowLoaded = document.querySelector('#wb-subtitle').textContent.includes('19 Features');
@@ -544,6 +554,8 @@ try {
   Assert-True $res.amicroTraceWorks "Amicro AI Reasoning Trace opens, shows 5 stages, and closes"
   Assert-True $res.diversSelected "Aura Tabs Workbench switches to DiversAbilities"
   Assert-True $res.diversNode3 "Blueprint Workbench node click inspects Dynamic Reranker"
+  Assert-True $res.mapSelection "Stage control, project emblem, inspector and case study destination stay synchronized"
+  Assert-True $res.projectIcons "All four case studies and eight repository cards resolve their project symbols"
   Assert-True $res.flowLoaded "Blueprint Workbench switches to Flow CFO (19 Features)"
   Assert-True ($res.traceStarted -and $res.traceStopped) "Simulate Trace runs with compact Sakuga Progress (<=145px) and stops cleanly"
   Assert-True $res.repoFilterWorks "GitHub Builds filter switches cleanly (8 -> 4 AI/Agents -> 3 ML/Vision -> 1 Full-Stack -> 8)"
@@ -711,6 +723,30 @@ try {
   $null = Eval-Js "document.getElementById('vk-chat-close').click();"
   Assert-True ($res.jsErrors.Count -eq 0) "Zero runtime JS errors after full interactive flow"
 
+  $null = Invoke-Cdp 'Emulation.setDeviceMetricsOverride' @{width=375; height=812; deviceScaleFactor=1; mobile=$true}
+  $null = Invoke-Cdp 'Emulation.setTouchEmulationEnabled' @{enabled=$true}
+  $tap = Eval-Js @"
+    (() => {
+      document.getElementById('tab-flow').click();
+      const node = document.querySelector('.wb-node[data-node-idx="2"]');
+      node.scrollIntoView({block:'center',behavior:'instant'});
+      const r = node.getBoundingClientRect();
+      return {x:r.left+r.width/2,y:r.top+r.height/2};
+    })()
+"@
+  $null = Invoke-Cdp 'Input.dispatchTouchEvent' @{type='touchStart';touchPoints=@(@{x=$tap.x;y=$tap.y})}
+  $null = Invoke-Cdp 'Input.dispatchTouchEvent' @{type='touchEnd';touchPoints=@()}
+  $touchResult = Eval-Js "document.querySelector('#lab-position').textContent === '03 / 05' && document.querySelector('#wb-inspector').textContent.includes('Shadow Eval')"
+  Assert-True $touchResult "Mobile touch selects the shadow evaluation stage and updates the inspector"
+  if ($SaveScreenshots) {
+    $null = Eval-Js "document.getElementById('workbench-card').scrollIntoView({behavior:'instant'});"
+    $null = Eval-Js "document.getElementById('sk-toast').hide();"
+    Start-Sleep -Milliseconds 700
+    $mapShot = Invoke-Cdp 'Page.captureScreenshot' @{format='png'}
+    [IO.File]::WriteAllBytes((Join-Path $ScreenshotDir "mobile_375_workbench.png"), [Convert]::FromBase64String($mapShot.data))
+  }
+  $null = Invoke-Cdp 'Emulation.setTouchEmulationEnabled' @{enabled=$false}
+  $null = Invoke-Cdp 'Emulation.setDeviceMetricsOverride' @{width=1366; height=768; deviceScaleFactor=1; mobile=$false}
   if ($SaveScreenshots) {
     $null = Eval-Js "window.scrollTo({ top: 0, behavior: 'instant' }); document.getElementById('vk-chat-fab').click();"
     Start-Sleep -Milliseconds 350
