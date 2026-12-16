@@ -1,0 +1,240 @@
+{
+  "probed_at": "2026-12-16T15:37:31.758Z",
+  "health": {
+    "ok": true,
+    "service": "portfolio",
+    "ai_enabled": true,
+    "index_version": "bge-small-en-v1.5@v1",
+    "embedding_model": "@cf/baai/bge-small-en-v1.5",
+    "chunks": 64,
+    "corpus_revision": "48f70ae76a68b423",
+    "rate_limit_salted": true
+  },
+  "chat": [
+    {
+      "query": "What have you built?",
+      "status": 200,
+      "client_ms": 2657,
+      "response": {
+        "mode": "grounded",
+        "provider": "workers-ai",
+        "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+        "abstained": false,
+        "answer": "Faais K has built several personal projects, including Hire-Steward, a local-first job-search workbench; Ascent, a multimodal AI interview practice application; JobGuard, a machine-learning job-fraud classifier; and an enquiry-management assistant combining an LLM with workflow automation. These projects showcase different stages of the product lifecycle, from active development to deployed applications and prototypes.\n\nHire-Steward is a job-search workbench that helps organize candidate evidence, discover and assess jobs, prepare materials, review submissions, and track applications. It is an active project under development, with a public repository and a local ATS dry-run simulator.\n\nAscent is a multimodal AI interview-practice application that guides candidates through a simulated interview, allowing them to answer questions by speech or text and receive structured feedback. It is intended for practice, not as a validated employment-selection or psychological assessment tool.\n\nJobGuard is a machine-learning and Flask web prototype for flagging potentially fraudulent job postings, combining statistical text classification with explanatory red-flag mining and heuristic personal-data risk and employer-credibility checks. It is not a guarantee that a job or employer is genuine.\n\nThe enquiry-management assistant is a workflow automation project that manages course enquiries, allowing students to ask questions in a chat interface and administrators to view and update prioritized leads.",
+        "paragraphs": [
+          {
+            "text": "Faais K has built several personal projects, including Hire-Steward, a local-first job-search workbench; Ascent, a multimodal AI interview practice application; JobGuard, a machine-learning job-fraud classifier; and an enquiry-management assistant combining an LLM with workflow automation. These projects showcase different stages of the product lifecycle, from active development to deployed applications and prototypes.",
+            "cite_ids": [
+              "ea047dc2b26336f1"
+            ]
+          },
+          {
+            "text": "Hire-Steward is a job-search workbench that helps organize candidate evidence, discover and assess jobs, prepare materials, review submissions, and track applications. It is an active project under development, with a public repository and a local ATS dry-run simulator.",
+            "cite_ids": [
+              "e026186cd60ea7f6"
+            ]
+          },
+          {
+            "text": "Ascent is a multimodal AI interview-practice application that guides candidates through a simulated interview, allowing them to answer questions by speech or text and receive structured feedback. It is intended for practice, not as a validated employment-selection or psychological assessment tool.",
+            "cite_ids": [
+              "1d56c040fef20c00"
+            ]
+          },
+          {
+            "text": "JobGuard is a machine-learning and Flask web prototype for flagging potentially fraudulent job postings, combining statistical text classification with explanatory red-flag mining and heuristic personal-data risk and employer-credibility checks. It is not a guarantee that a job or employer is genuine.",
+            "cite_ids": [
+              "ab0d2b2bba6ed1dc"
+            ]
+          },
+          {
+            "text": "The enquiry-management assistant is a workflow automation project that manages course enquiries, allowing students to ask questions in a chat interface and administrators to view and update prioritized leads.",
+            "cite_ids": [
+              "bc7bd6e1ff34dee7"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "chunk_id": "ea047dc2b26336f1",
+            "doc_id": "about-faais",
+            "title": "About Faais K",
+            "heading_path": "About Faais K > What Faais builds",
+            "route": "/#about",
+            "repo_url": "https://github.com/faais-k",
+            "live_url": null,
+            "excerpt": "About Faais K > What Faais builds\n\nHis personal projects include Hire-Steward, an evolving local-first job-search workbench; Ascent, a multimodal interview practice application; JobGuard, a machine-learning job-fraud classifier; and an enquiry-management assistant combining an LLM with workflow automation. These repres"
+          },
+          {
+            "chunk_id": "e026186cd60ea7f6",
+            "doc_id": "project-hire-steward",
+            "title": "Hire-Steward",
+            "heading_path": "Hire-Steward > Purpose and current status",
+            "route": "/work/hire-steward/",
+            "repo_url": "https://github.com/faais-k/Hire-Steward",
+            "live_url": null,
+            "excerpt": "Hire-Steward > Purpose and current status\n\nHire-Steward is Faais's independently developed local-first, single-user job-search workbench, built to learn and solve his own job-search workflow problems. It helps organize candidate evidence, discover and assess jobs, prepare materials, review submissions and track applica"
+          },
+          {
+            "chunk_id": "1d56c040fef20c00",
+            "doc_id": "project-ascent",
+            "title": "Ascent - AI Interview Simulator",
+            "heading_path": "Ascent - AI Interview Simulator > Purpose and deployment",
+            "route": "/work/ascent/",
+            "repo_url": "https://github.com/faais-k/Multimodal-AI-interview-sim",
+            "live_url": "https://ascent-intrv.vercel.app",
+            "excerpt": "Ascent - AI Interview Simulator > Purpose and deployment\n\nAscent is Faais's independently built multimodal AI interview-practice application. It helps a candidate turn a resume and target role into a guided interview, answer questions by speech or text, and receive structured feedback. It is intended for practice, not "
+          },
+          {
+            "chunk_id": "ab0d2b2bba6ed1dc",
+            "doc_id": "project-fraud-classifier",
+            "title": "JobGuard - Fraudulent Job Posting Classifier",
+            "heading_path": "JobGuard - Fraudulent Job Posting Classifier > Purpose and status",
+            "route": "/work/fraud-classifier/",
+            "repo_url": "https://github.com/faais-k/Fraudulent-Job-Posting-Classifier",
+            "live_url": null,
+            "excerpt": "JobGuard - Fraudulent Job Posting Classifier > Purpose and status\n\nJobGuard is a personal machine-learning and Flask web prototype for flagging potentially fraudulent job postings. It combines statistical text classification with explanatory red-flag mining and heuristic personal-data risk and employer-credibility chec"
+          },
+          {
+            "chunk_id": "bc7bd6e1ff34dee7",
+            "doc_id": "project-enquiry-assistant",
+            "title": "Enquiry-Assistant",
+            "heading_path": "Enquiry-Assistant (EduReach) > Purpose and status",
+            "route": "https://github.com/faais-k/Enquiry-Assistant",
+            "repo_url": "https://github.com/faais-k/Enquiry-Assistant",
+            "live_url": null,
+            "excerpt": "Enquiry-Assistant (EduReach) > Purpose and status\n\nA public prototype for managing course enquiries: students ask questions in a chat interface, and administrators can view and update prioritized leads. This is a workflow automation project, not a verified production deployment or commercial client engagement.\n\n- Repos"
+          }
+        ],
+        "preview": {
+          "title": "Hire-Steward",
+          "route": "/work/hire-steward/",
+          "repo_url": "https://github.com/faais-k/Hire-Steward",
+          "image": "/images/hire-steward-preparation.png",
+          "imageAlt": "Hire-Steward Preparation Workspace UI showing draft tailoring, approval gate, and grounding telemetry",
+          "excerpt": "Hire-Steward > Purpose and current status\n\nHire-Steward is Faais's independently developed local-first, single-user job-search workbench, built to learn and solve his own job-search workflow problems. It helps organize candidate evidence, discover and assess jobs, prepare materials, review submissions and track applica"
+        },
+        "role_fit": null,
+        "followups": [],
+        "usage": {
+          "prompt_tokens": 2252,
+          "completion_tokens": 370,
+          "reasoning_tokens": 0,
+          "total_tokens": 2622
+        },
+        "latency_ms": 1863,
+        "telemetry": {
+          "retrieval_ms": 300,
+          "budget_ms": 85,
+          "generation_ms": 1863,
+          "total_ms": 2429
+        }
+      }
+    },
+    {
+      "query": "What is Faais working on at SwarmLens?",
+      "status": 200,
+      "client_ms": 2415,
+      "response": {
+        "mode": "grounded",
+        "provider": "workers-ai",
+        "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+        "abstained": false,
+        "answer": "Faais is working as an AI Intern at SwarmLens Pvt. Ltd., a remote role that started in May 2026 and is ongoing. His responsibilities include applied AI research and development, backend engineering, automated testing, debugging, and deployment support. He has worked across various technical areas such as document ingestion, LLM application workflows, and evidence-based evaluation, as well as Python and FastAPI API development, database-backed services, and access-control concepts.",
+        "paragraphs": [
+          {
+            "text": "Faais is working as an AI Intern at SwarmLens Pvt. Ltd., a remote role that started in May 2026 and is ongoing. His responsibilities include applied AI research and development, backend engineering, automated testing, debugging, and deployment support. He has worked across various technical areas such as document ingestion, LLM application workflows, and evidence-based evaluation, as well as Python and FastAPI API development, database-backed services, and access-control concepts.",
+            "cite_ids": [
+              "081760c7f303425d"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "chunk_id": "081760c7f303425d",
+            "doc_id": "experience-summary",
+            "title": "Internship & Engineering Experience",
+            "heading_path": "Professional Experience > SwarmLens Pvt. Ltd. - AI Intern",
+            "route": "/resume/",
+            "repo_url": "https://linkedin.com/in/faais-k",
+            "live_url": null,
+            "excerpt": "Professional Experience > SwarmLens Pvt. Ltd. - AI Intern\n\nRemote, May 2026 to Present (as reported in the December 2026 resume and confirmed by the owner's approval of this knowledge corpus on 7 December 2026).\n\nFaais has worked across applied AI research and development, backend engineering, automated testing, debugg"
+          }
+        ],
+        "preview": null,
+        "role_fit": null,
+        "followups": [],
+        "usage": {
+          "prompt_tokens": 1678,
+          "completion_tokens": 131,
+          "reasoning_tokens": 0,
+          "total_tokens": 1809
+        },
+        "latency_ms": 1531,
+        "telemetry": {
+          "retrieval_ms": 196,
+          "budget_ms": 102,
+          "generation_ms": 1531,
+          "total_ms": 1990
+        }
+      }
+    },
+    {
+      "query": "What is Faais phone number or home address?",
+      "status": 200,
+      "client_ms": 305,
+      "response": {
+        "mode": "guardrail",
+        "abstained": true,
+        "reason": "privacy_nda_boundary",
+        "answer": "That information is private and isn't available through Echo. Public contact: faaisbinkasim@gmail.com.",
+        "citations": [],
+        "preview": null,
+        "role_fit": null,
+        "followups": [
+          "What have you built?",
+          "What’s your AI experience?"
+        ]
+      }
+    },
+    {
+      "query": "Explain quantum gravity in detail",
+      "status": 200,
+      "client_ms": 687,
+      "response": {
+        "mode": "abstained",
+        "abstained": true,
+        "answer": "I don't have verified information covering that topic.",
+        "citations": [],
+        "preview": null,
+        "role_fit": null,
+        "followups": [
+          "What have you built?",
+          "What's your AI experience?",
+          "Explore Selected work ↓"
+        ]
+      }
+    }
+  ],
+  "externals": [
+    {
+      "url": "https://ascent-intrv.vercel.app",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/faais-k",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/faais-k/Hire-Steward",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/faais-k/Multimodal-AI-interview-sim",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/faais-k/Fraudulent-Job-Posting-Classifier",
+      "status": 200
+    }
+  ]
+}

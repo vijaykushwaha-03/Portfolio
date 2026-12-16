@@ -1,0 +1,342 @@
+[
+ {
+  "file": "source-code/index.html",
+  "bytes": 62255,
+  "sha256": "10cd410109db3c54a0875b890a0577aa26b7cd0fa5dedcb75be24d28ee4f678f"
+ },
+ {
+  "file": "source-code/lab.html",
+  "bytes": 12372,
+  "sha256": "c1cbf293ffd778a8695d94d041c356a2f5f3ea8673153785c243047e974ef6bd"
+ },
+ {
+  "file": "source-code/resume.html",
+  "bytes": 18083,
+  "sha256": "fb261d42abe3ad72efa2cef17c642592c579e9b1119190816b372910e2ddc578"
+ },
+ {
+  "file": "source-code/robots.txt",
+  "bytes": 23,
+  "sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
+ },
+ {
+  "file": "source-code/scripts__copy-email.js",
+  "bytes": 890,
+  "sha256": "1f67bb03fd62f84a20ffd819db40825db1d6f30c5c27baa77ea46fef07aa16d4"
+ },
+ {
+  "file": "source-code/scripts__init-motion.js",
+  "bytes": 11412,
+  "sha256": "9872110c45312117c40b138db1e0ce5bd768a6414871cf488222bd095275bd23"
+ },
+ {
+  "file": "source-code/scripts__theme-init.js",
+  "bytes": 54717,
+  "sha256": "0c960a6ead37b273315ea0e64a4d76e61b385b1c24d843750dc47ddebe1fb302"
+ },
+ {
+  "file": "source-code/scripts__work-plates.js",
+  "bytes": 1706,
+  "sha256": "4e0c6e09fff62b3c285b43e206be785d9844859db6f5495ee684f4a0dbe1f65f"
+ },
+ {
+  "file": "source-code/search-index.json",
+  "bytes": 63302,
+  "sha256": "6b995b313a6a0caf83d7fab64d61de61b69360f232c8c887dfa022fec5b1b0bc"
+ },
+ {
+  "file": "source-code/static/apple-touch-icon.png",
+  "bytes": 2300,
+  "sha256": "b40aa5796bc5eeb0cb0c7c5d9f869253cf5da78e4a71c8b8756f34aef919c4c5"
+ },
+ {
+  "file": "source-code/static/assets/echo-workstation-v3.bin",
+  "bytes": 4464352,
+  "sha256": "91f75c89838b5b29bd86887a9ed10b786787e9359dfbdd6656f6477157ce95af"
+ },
+ {
+  "file": "source-code/static/assets/echo-workstation-v3.bin.gz",
+  "bytes": 2584011,
+  "sha256": "0ab4d05226e4c6fbffb23136d47e27d34243c8b2ae269d16182e884127f11b8f"
+ },
+ {
+  "file": "source-code/static/Faais_K_Resume.pdf",
+  "bytes": 63539,
+  "sha256": "dd5ccbc412ccc4aa9697ec5356111ca4c5af22a79b7b481b859e5b07fae1a7a2"
+ },
+ {
+  "file": "source-code/static/favicon-16x16.png",
+  "bytes": 778,
+  "sha256": "6d5af9d063bd16e88e9656b2b11e24db67c921f3b0b449af10c38984b7da6079"
+ },
+ {
+  "file": "source-code/static/favicon-32x32.png",
+  "bytes": 864,
+  "sha256": "3eb11be81d9ca755b0a24a4a265b03a66d671af74383502cf51566d3c9c1e0d4"
+ },
+ {
+  "file": "source-code/static/favicon.ico",
+  "bytes": 3977,
+  "sha256": "95996dd227669f708476ae93a7c2a0e0f8beaa186f4a0334f49955c27a7e1b3c"
+ },
+ {
+  "file": "source-code/static/favicon.svg",
+  "bytes": 489,
+  "sha256": "9e39b35b062da500ea361a891beb4e0ab135be3210686184223ed60114927267"
+ },
+ {
+  "file": "source-code/static/fonts/manrope-latin-wght-normal.woff2",
+  "bytes": 24532,
+  "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e"
+ },
+ {
+  "file": "source-code/static/fonts/space-grotesk-latin-wght-normal.woff2",
+  "bytes": 22288,
+  "sha256": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d"
+ },
+ {
+  "file": "source-code/static/images/ascent-editorial-dark-680w.webp",
+  "bytes": 26630,
+  "sha256": "fad5e4601fda62cee63469a213173e965e7a50085f93dbc59836138a923a0759"
+ },
+ {
+  "file": "source-code/static/images/ascent-editorial-dark.webp",
+  "bytes": 113446,
+  "sha256": "903ebb08d8862857fa5f327130f5f60128acfc716cf9f89ff77ff2afbc2bd349"
+ },
+ {
+  "file": "source-code/static/images/ascent-editorial-light-680w.webp",
+  "bytes": 21428,
+  "sha256": "184bd4705169728f4a7ae5b44412fb2acacd37c970a65d92743e73eaa75e6fc7"
+ },
+ {
+  "file": "source-code/static/images/ascent-editorial-light.webp",
+  "bytes": 85836,
+  "sha256": "c3a23531a790ec93d88abc54bbeab47162fadb2dd98a012c1668e81c70d90756"
+ },
+ {
+  "file": "source-code/static/images/ascent-setup-680w.avif",
+  "bytes": 7186,
+  "sha256": "f50060ed6e47acebe539ea97a233c2a623b4fc642964323dc28e3159de8ca395"
+ },
+ {
+  "file": "source-code/static/images/ascent-setup-680w.webp",
+  "bytes": 8598,
+  "sha256": "d19353fb7c4032cc7f66b1582d0e8f377bd91f796b41dcc2f4e252ab6408aadd"
+ },
+ {
+  "file": "source-code/static/images/ascent-setup.avif",
+  "bytes": 15935,
+  "sha256": "ae69af995b4cfa8d0d49dc7e643579c584da6a75288e730d3fe9ac994b9e1d36"
+ },
+ {
+  "file": "source-code/static/images/ascent-setup.png",
+  "bytes": 44488,
+  "sha256": "0c35a010b55ba4195d4efacb7f32363d329bce319e43f6a964ca615df9f24d44"
+ },
+ {
+  "file": "source-code/static/images/ascent-setup.webp",
+  "bytes": 16990,
+  "sha256": "f229465d647ad07d1d48b84ee8d35be373e634718641f36cc2171b7b82985dd9"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-ai-gateway-680w.avif",
+  "bytes": 24971,
+  "sha256": "7b09a006a4319b6120408373d787ce3f0aca8ca716541cc428399fec64a2499a"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-ai-gateway-680w.webp",
+  "bytes": 26656,
+  "sha256": "4937da7df50693eb18ae01d4d6a343d60e27ca1b99b635c444a71406040ae4fd"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-ai-gateway.avif",
+  "bytes": 74992,
+  "sha256": "3b60fc3e05376673406a27fd9d49040383240f9ae2f345293814086c1178f378"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-ai-gateway.png",
+  "bytes": 117243,
+  "sha256": "66a6216c1acee0cf60803d466d40e6b1eabe6dcda151a28d983d283204f74547"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-ai-gateway.webp",
+  "bytes": 49000,
+  "sha256": "834ebd5829b636c65b1e3ce672d136ee93a64bdf89c609e6b796c737ba47cef4"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-editorial-dark-680w.webp",
+  "bytes": 32982,
+  "sha256": "1b96441be05a45f94b1df4584d858b9fb900f38bbe3a8f6f1efe6fc96149b5e6"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-editorial-dark.webp",
+  "bytes": 147122,
+  "sha256": "3be7e97cc8fbb960692c16f0dbf0299fbfbefdf30a080cd9e9fe8e18234b2cb8"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-editorial-light-680w.webp",
+  "bytes": 28034,
+  "sha256": "575b40a742e3018c959fe546ef7c81a654ad5dfe72cab2830efdd44aef638589"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-editorial-light.webp",
+  "bytes": 104238,
+  "sha256": "3787691c10cd5346048326ebb3c9c60b586a3b61aefe1c0a5b2ec25e42781e7e"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-overview-680w.avif",
+  "bytes": 17249,
+  "sha256": "01fe1539447dcba8e1b9682bde115b356bd0ec7a2aecaf39608abe061c75f6cf"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-overview-680w.webp",
+  "bytes": 17638,
+  "sha256": "e9fa5b53ef1ed74666d310d8d33f5e603907cb1e03df486c80562c45fca1fb09"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-overview.avif",
+  "bytes": 49415,
+  "sha256": "7d9fb9c2c5bf2c41f6ccbabebf6c508ecb81569a9847e5fabcead9230d4adfd8"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-overview.png",
+  "bytes": 87598,
+  "sha256": "f8dd28ad187be861cb9d408643b49fe57c47a362e09d38481d3e16b3468360f1"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-overview.webp",
+  "bytes": 33510,
+  "sha256": "f7ff2ec12f8bcbe4e66bb9f27e7bd539e39243905601e7f527a3277f07d934b2"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-preparation-680w.avif",
+  "bytes": 19240,
+  "sha256": "fb1e504daf4faaeeebbd4bb99d60e993a802190a74339af14b7bc9337d3aafb6"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-preparation-680w.webp",
+  "bytes": 20882,
+  "sha256": "83c4482e5ea4fba57544ecda1efe8913ff338901ca8c61effd41fdd080c7f9be"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-preparation.avif",
+  "bytes": 53388,
+  "sha256": "130932332d2992cdc3a5c887efdf25d74b1bcc331d8b6f84f5cd43fcac8aa68e"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-preparation.png",
+  "bytes": 86317,
+  "sha256": "2a670680d49a7fd97cbb36c913c61fa6afa4e4a35044a7c86a8ce8e1ea593415"
+ },
+ {
+  "file": "source-code/static/images/hire-steward-preparation.webp",
+  "bytes": 34624,
+  "sha256": "bf5b7ee479f96094891dfa374daf4e3c126a315eb9262f55bd6dc7df261a00d0"
+ },
+ {
+  "file": "source-code/static/images/jobguard-editorial-dark-680w.webp",
+  "bytes": 43268,
+  "sha256": "3bf2d3976960690e3f60c260dbac60952830e6afebdc680139b00c1327305fdc"
+ },
+ {
+  "file": "source-code/static/images/jobguard-editorial-dark.webp",
+  "bytes": 193686,
+  "sha256": "9f4fdd16f240d98132c34b71abdf2b7b8503e8c4d5ac9ffd2dc400403caee120"
+ },
+ {
+  "file": "source-code/static/images/jobguard-editorial-light-680w.webp",
+  "bytes": 31456,
+  "sha256": "aa3d7914e7c3834eb34438d01fed9ec10a3f367c6630f380e8c00e8873156cb3"
+ },
+ {
+  "file": "source-code/static/images/jobguard-editorial-light.webp",
+  "bytes": 122578,
+  "sha256": "9c76a8164ec7bae2e47525e7b2c049de7f14c0d3747a698ab62f06914aa124a2"
+ },
+ {
+  "file": "source-code/static/images/jobguard-ui-680w.avif",
+  "bytes": 12933,
+  "sha256": "8d375f644a67370d2b94f0b250ccf324059a22f1afbc4e59a418d0122162caf3"
+ },
+ {
+  "file": "source-code/static/images/jobguard-ui-680w.webp",
+  "bytes": 15280,
+  "sha256": "fe79d8e25b8ca232e3ccbd90bf8ab9fa6283f198a64b881f44c7baff0f1a5cc7"
+ },
+ {
+  "file": "source-code/static/images/jobguard-ui.avif",
+  "bytes": 31215,
+  "sha256": "f8fa732bf1a9d81c5ae06a2e7dd6ce9490e7577df8e5b7e59fcdd15589b95e9a"
+ },
+ {
+  "file": "source-code/static/images/jobguard-ui.png",
+  "bytes": 100164,
+  "sha256": "26b8b387e9d5c191e868e488bfe4e82aee1882de3a5c089e981528718f84890b"
+ },
+ {
+  "file": "source-code/static/images/jobguard-ui.webp",
+  "bytes": 35818,
+  "sha256": "2e39ac4224462fc4c969b2e2ade9bc9e3be06b774ea77395d78ca29724b24dad"
+ },
+ {
+  "file": "source-code/static/images/kb-fallback-dark.webp",
+  "bytes": 37334,
+  "sha256": "234fe7af53867c11c712670339d89f3cd5fbe4796138a7402047a05cd10b6788"
+ },
+ {
+  "file": "source-code/static/images/kb-fallback-light.webp",
+  "bytes": 44050,
+  "sha256": "1edd03a71dc4b49196c926299eccf222e6c399abe6caae11e5a125722712bcec"
+ },
+ {
+  "file": "source-code/vendor__lenis.mjs",
+  "bytes": 39827,
+  "sha256": "a781b19cd9c020f5f880e27e97cef1996cd9057399b11ed7fe771dfcf47a1ede"
+ },
+ {
+  "file": "source-code/workstation3d.C5kzcr2T.js",
+  "bytes": 13268,
+  "sha256": "60bdb4830f34f3fcbf815c6bf0092ae9302f5d1f94223fba0fdc2e09aaf87988"
+ },
+ {
+  "file": "source-code/work__ascent.html",
+  "bytes": 28174,
+  "sha256": "f6171834df247a83c3756a2731702b1361a5dc269f61bc9e055074a5a011a889"
+ },
+ {
+  "file": "source-code/work__fraud-classifier.html",
+  "bytes": 28750,
+  "sha256": "c06cf5bb245d68217b9a1a2a551da6fc480cd4ee38626a88080d565373409bdd"
+ },
+ {
+  "file": "source-code/work__hire-steward.html",
+  "bytes": 30937,
+  "sha256": "f66cfc814c7e113dc34afcb401e900ada243784cebb08b30db831e62d42dfb2a"
+ },
+ {
+  "file": "source-code/_astro__ChatDock.astro_astro_type_script_index_0_lang.DDYrh0UN.js",
+  "bytes": 24389,
+  "sha256": "c5ab6c286113ca9485e797376203a5d6f480b862b08d531083e970ab6d4831cb"
+ },
+ {
+  "file": "source-code/_astro__HeroSection.astro_astro_type_script_index_0_lang.CbSZbXIo.js",
+  "bytes": 69323,
+  "sha256": "86db16c389fc8b1fe775ceed1d6835e69141d88b93a79f5f085cf766b546e969"
+ },
+ {
+  "file": "source-code/_astro__index.DOrU-4XH.css",
+  "bytes": 69945,
+  "sha256": "abf67d3524b5e2859ac6bdf9fae4a006023002e5d56e8a6f268881ee84f85081"
+ },
+ {
+  "file": "source-code/_astro__WorkSection.astro_astro_type_script_index_0_lang.BYA5JXeg.js",
+  "bytes": 7278,
+  "sha256": "bb13dff3845bed3e73be6d062796415e5d29698d72613b698410ff7cb09c6324"
+ },
+ {
+  "file": "source-code/_astro___slug_.astro_astro_type_script_index_0_lang.DJeisXk3.js",
+  "bytes": 630,
+  "sha256": "b519483252b785da9b2932c6dace473d295f2dc0522acce8a40e54e1e2b5a9e1"
+ }
+]

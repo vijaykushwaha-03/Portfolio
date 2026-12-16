@@ -1,0 +1,399 @@
+{
+  "pages": [
+    {
+      "url": "/",
+      "status": 200,
+      "ct": "text/html",
+      "bytes": 62201,
+      "location": null
+    },
+    {
+      "url": "/lab/",
+      "status": 200,
+      "ct": "text/html",
+      "bytes": 12360,
+      "location": null
+    },
+    {
+      "url": "/resume/",
+      "status": 200,
+      "ct": "text/html",
+      "bytes": 18050,
+      "location": null
+    },
+    {
+      "url": "/work/hire-steward/",
+      "status": 200,
+      "ct": "text/html",
+      "bytes": 30895,
+      "location": null
+    },
+    {
+      "url": "/work/ascent/",
+      "status": 200,
+      "ct": "text/html",
+      "bytes": 28133,
+      "location": null
+    },
+    {
+      "url": "/work/fraud-classifier/",
+      "status": 200,
+      "ct": "text/html",
+      "bytes": 28712,
+      "location": null
+    }
+  ],
+  "assets": [
+    {
+      "asset": "/Faais_K_Resume.pdf?v=dd5ccbc4",
+      "status": 200,
+      "ct": "application/pdf",
+      "size": null
+    },
+    {
+      "asset": "/_astro/ChatDock.astro_astro_type_script_index_0_lang.DDYrh0UN.js",
+      "status": 200,
+      "ct": "text/javascript",
+      "size": 24365
+    },
+    {
+      "asset": "/_astro/HeroSection.astro_astro_type_script_index_0_lang.CbSZbXIo.js",
+      "status": 200,
+      "ct": "text/javascript",
+      "size": 69323
+    },
+    {
+      "asset": "/_astro/WorkSection.astro_astro_type_script_index_0_lang.BYA5JXeg.js",
+      "status": 200,
+      "ct": "text/javascript",
+      "size": 7276
+    },
+    {
+      "asset": "/_astro/_slug_.astro_astro_type_script_index_0_lang.DJeisXk3.js",
+      "status": 200,
+      "ct": "text/javascript",
+      "size": 630
+    },
+    {
+      "asset": "/_astro/index.DOrU-4XH.css",
+      "status": 200,
+      "ct": "text/css",
+      "size": 69945
+    },
+    {
+      "asset": "/apple-touch-icon.png",
+      "status": 200,
+      "ct": "image/png",
+      "size": null
+    },
+    {
+      "asset": "/favicon-16x16.png",
+      "status": 200,
+      "ct": "image/png",
+      "size": null
+    },
+    {
+      "asset": "/favicon-32x32.png",
+      "status": 200,
+      "ct": "image/png",
+      "size": null
+    },
+    {
+      "asset": "/favicon.ico",
+      "status": 200,
+      "ct": "image/vnd.microsoft.icon",
+      "size": null
+    },
+    {
+      "asset": "/favicon.svg",
+      "status": 200,
+      "ct": "image/svg+xml",
+      "size": null
+    },
+    {
+      "asset": "/fonts/manrope-latin-wght-normal.woff2",
+      "status": 200,
+      "ct": "font/woff2",
+      "size": null
+    },
+    {
+      "asset": "/fonts/space-grotesk-latin-wght-normal.woff2",
+      "status": 200,
+      "ct": "font/woff2",
+      "size": null
+    },
+    {
+      "asset": "/images/ascent-editorial-dark-680w.webp?v=fad5e460",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/ascent-editorial-dark.webp?v=903ebb08",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/ascent-editorial-light-680w.webp?v=184bd470",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/ascent-editorial-light.webp?v=c3a23531",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/ascent-setup-680w.avif?v=f50060ed",
+      "status": 200,
+      "ct": "image/avif",
+      "size": null
+    },
+    {
+      "asset": "/images/ascent-setup-680w.webp?v=d19353fb",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/ascent-setup.avif?v=ae69af99",
+      "status": 200,
+      "ct": "image/avif",
+      "size": null
+    },
+    {
+      "asset": "/images/ascent-setup.png?v=0c35a010",
+      "status": 200,
+      "ct": "image/png",
+      "size": null
+    },
+    {
+      "asset": "/images/ascent-setup.webp?v=f229465d",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-ai-gateway-680w.avif?v=7b09a006",
+      "status": 200,
+      "ct": "image/avif",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-ai-gateway-680w.webp?v=4937da7d",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-ai-gateway.avif?v=3b60fc3e",
+      "status": 200,
+      "ct": "image/avif",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-ai-gateway.png?v=66a6216c",
+      "status": 200,
+      "ct": "image/png",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-ai-gateway.webp?v=834ebd58",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-editorial-dark-680w.webp?v=1b96441b",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-editorial-dark.webp?v=3be7e97c",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-editorial-light-680w.webp?v=575b40a7",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-editorial-light.webp?v=3787691c",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-overview-680w.avif?v=01fe1539",
+      "status": 200,
+      "ct": "image/avif",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-overview-680w.webp?v=e9fa5b53",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-overview.avif?v=7d9fb9c2",
+      "status": 200,
+      "ct": "image/avif",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-overview.png?v=f8dd28ad",
+      "status": 200,
+      "ct": "image/png",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-overview.webp?v=f7ff2ec1",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-preparation-680w.avif?v=fb1e504d",
+      "status": 200,
+      "ct": "image/avif",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-preparation-680w.webp?v=83c4482e",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-preparation.avif?v=13093233",
+      "status": 200,
+      "ct": "image/avif",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-preparation.png?v=2a670680",
+      "status": 200,
+      "ct": "image/png",
+      "size": null
+    },
+    {
+      "asset": "/images/hire-steward-preparation.webp?v=bf5b7ee4",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/jobguard-editorial-dark-680w.webp?v=3bf2d397",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/jobguard-editorial-dark.webp?v=9f4fdd16",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/jobguard-editorial-light-680w.webp?v=aa3d7914",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/jobguard-editorial-light.webp?v=9c76a816",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/jobguard-ui-680w.avif?v=8d375f64",
+      "status": 200,
+      "ct": "image/avif",
+      "size": null
+    },
+    {
+      "asset": "/images/jobguard-ui-680w.webp?v=fe79d8e2",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/jobguard-ui.avif?v=f8fa732b",
+      "status": 200,
+      "ct": "image/avif",
+      "size": null
+    },
+    {
+      "asset": "/images/jobguard-ui.png?v=26b8b387",
+      "status": 200,
+      "ct": "image/png",
+      "size": null
+    },
+    {
+      "asset": "/images/jobguard-ui.webp?v=2e39ac42",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/kb-fallback-dark.webp?v=234fe7af",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/images/kb-fallback-light.webp?v=1edd03a7",
+      "status": 200,
+      "ct": "image/webp",
+      "size": null
+    },
+    {
+      "asset": "/scripts/copy-email.js?v=1f67bb03",
+      "status": 200,
+      "ct": "text/javascript",
+      "size": 890
+    },
+    {
+      "asset": "/scripts/init-motion.js?v=9872110c",
+      "status": 200,
+      "ct": "text/javascript",
+      "size": 11412
+    },
+    {
+      "asset": "/scripts/theme-init.js?v=0c960a6e",
+      "status": 200,
+      "ct": "text/javascript",
+      "size": 54717
+    },
+    {
+      "asset": "/scripts/work-plates.js?v=4e0c6e09",
+      "status": 200,
+      "ct": "text/javascript",
+      "size": 1706
+    },
+    {
+      "asset": "/vendor/lenis.mjs?v=a781b19c",
+      "status": 200,
+      "ct": "text/javascript",
+      "size": 39827
+    }
+  ],
+  "externalLinks": [
+    "https://ascent-intrv.vercel.app",
+    "https://github.com/faais-k",
+    "https://github.com/faais-k/Fraudulent-Job-Posting-Classifier",
+    "https://github.com/faais-k/Hire-Steward",
+    "https://github.com/faais-k/Multimodal-AI-interview-sim",
+    "https://linkedin.com/in/faais-k",
+    "https://mail.google.com/mail/?view=cm&fs=1&to=faaisbinkasim%40gmail.com"
+  ]
+}

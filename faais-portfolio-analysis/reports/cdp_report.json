@@ -1,0 +1,1344 @@
+{
+  "pages": {
+    "/": {
+      "desktop": {
+        "title": "Faais K | AI & Backend Engineer",
+        "theme": "light",
+        "motion": "full",
+        "scrollWidth": 1430,
+        "innerWidth": 1440,
+        "scrollHeight": 5834,
+        "overflowX": false,
+        "imgCount": 7,
+        "brokenImgs": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Hi,   I   am   Faais"
+          },
+          {
+            "tag": "H2",
+            "text": "Echo"
+          },
+          {
+            "tag": "H2",
+            "text": "Selected work."
+          },
+          {
+            "tag": "H3",
+            "text": "Hire-Steward"
+          },
+          {
+            "tag": "H3",
+            "text": "Ascent: AI Interview Simulator"
+          },
+          {
+            "tag": "H3",
+            "text": "JobGuard: Fraudulent Job Posting Classifier"
+          },
+          {
+            "tag": "H2",
+            "text": "Systems built to be inspected."
+          },
+          {
+            "tag": "H3",
+            "text": "Hybrid search with strict abstention"
+          },
+          {
+            "tag": "H3",
+            "text": "Lock-free multi-provider gateways"
+          },
+          {
+            "tag": "H3",
+            "text": "Split-safe modeling & open audits"
+          },
+          {
+            "tag": "H3",
+            "text": "Async Python APIs, RBAC & safe network boundaries"
+          },
+          {
+            "tag": "H3",
+            "text": "Speech, browser vision & repeatable test suites"
+          },
+          {
+            "tag": "H3",
+            "text": "Experience & education"
+          },
+          {
+            "tag": "H2",
+            "text": "I enjoy pulling systems apart until I see how they break, th"
+          },
+          {
+            "tag": "H3",
+            "text": "Debugging logs & post-mortems"
+          }
+        ],
+        "svgs": 3,
+        "navLinks": [
+          {
+            "text": "Overview Work",
+            "href": "/#work",
+            "current": null,
+            "rect": {
+              "x": 522.921875,
+              "y": 18.0625,
+              "width": 58.921875,
+              "height": 40,
+              "top": 18.0625,
+              "right": 581.84375,
+              "bottom": 58.0625,
+              "left": 522.921875
+            }
+          },
+          {
+            "text": "Notes",
+            "href": "/lab/",
+            "current": null,
+            "rect": {
+              "x": 584.390625,
+              "y": 18.0625,
+              "width": 65.125,
+              "height": 40,
+              "top": 18.0625,
+              "right": 649.515625,
+              "bottom": 58.0625,
+              "left": 584.390625
+            }
+          },
+          {
+            "text": "Resume",
+            "href": "/resume/",
+            "current": null,
+            "rect": {
+              "x": 652.0625,
+              "y": 18.0625,
+              "width": 79.59375,
+              "height": 40,
+              "top": 18.0625,
+              "right": 731.65625,
+              "bottom": 58.0625,
+              "left": 652.0625
+            }
+          },
+          {
+            "text": "Contact",
+            "href": "/#contact",
+            "current": null,
+            "rect": {
+              "x": 734.203125,
+              "y": 18.0625,
+              "width": 80.421875,
+              "height": 40,
+              "top": 18.0625,
+              "right": 814.625,
+              "bottom": 58.0625,
+              "left": 734.203125
+            }
+          },
+          {
+            "text": "Replay keyboard intro →",
+            "href": "/?replay=intro#assistant",
+            "current": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        ],
+        "headerHeight": 50.9375,
+        "hasSkipLink": true,
+        "kbState": "ready",
+        "kbRenderMode": "webgl",
+        "kbCanvasRect": {
+          "x": 461.80194091796875,
+          "y": 243.03134155273438,
+          "width": 506.46490478515625,
+          "height": 377.9529113769531,
+          "top": 243.03134155273438,
+          "right": 968.266845703125,
+          "bottom": 620.9842529296875,
+          "left": 461.80194091796875
+        },
+        "hasLenis": true,
+        "fontsLoaded": [
+          "Space Grotesk:loaded",
+          "Manrope:loaded"
+        ]
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflowX": false,
+        "navOverflow": false,
+        "headerHeight": 52.375,
+        "kbState": "fallback",
+        "kbRenderMode": "image"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "/lab/": {
+      "desktop": {
+        "title": "Engineering Notes | Faais K",
+        "theme": "light",
+        "motion": "full",
+        "scrollWidth": 1430,
+        "innerWidth": 1440,
+        "scrollHeight": 2392,
+        "overflowX": false,
+        "imgCount": 0,
+        "brokenImgs": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Debugging logs & honest post-mortems"
+          },
+          {
+            "tag": "H2",
+            "text": "Why I deleted Celery and Redis an hour after adding them"
+          },
+          {
+            "tag": "H3",
+            "text": "Takeaway"
+          },
+          {
+            "tag": "H3",
+            "text": "Context"
+          },
+          {
+            "tag": "H3",
+            "text": "What failed"
+          },
+          {
+            "tag": "H3",
+            "text": "What changed"
+          },
+          {
+            "tag": "H2",
+            "text": "Fencing live cloud AI behind deterministic rubrics"
+          },
+          {
+            "tag": "H3",
+            "text": "Takeaway"
+          },
+          {
+            "tag": "H3",
+            "text": "Context"
+          },
+          {
+            "tag": "H3",
+            "text": "What failed"
+          },
+          {
+            "tag": "H3",
+            "text": "What changed"
+          },
+          {
+            "tag": "H2",
+            "text": "What high hold-out F1 hid in my fraud classifier"
+          },
+          {
+            "tag": "H3",
+            "text": "Takeaway"
+          },
+          {
+            "tag": "H3",
+            "text": "Context"
+          },
+          {
+            "tag": "H3",
+            "text": "What failed"
+          }
+        ],
+        "svgs": 0,
+        "navLinks": [
+          {
+            "text": "Overview",
+            "href": "/",
+            "current": null,
+            "rect": {
+              "x": 478.234375,
+              "y": 18.0625,
+              "width": 86.8125,
+              "height": 40,
+              "top": 18.0625,
+              "right": 565.046875,
+              "bottom": 58.0625,
+              "left": 478.234375
+            }
+          },
+          {
+            "text": "Work",
+            "href": "/#work",
+            "current": null,
+            "rect": {
+              "x": 567.59375,
+              "y": 18.0625,
+              "width": 58.921875,
+              "height": 40,
+              "top": 18.0625,
+              "right": 626.515625,
+              "bottom": 58.0625,
+              "left": 567.59375
+            }
+          },
+          {
+            "text": "Notes",
+            "href": "/lab/",
+            "current": "page",
+            "rect": {
+              "x": 629.0625,
+              "y": 18.0625,
+              "width": 65.125,
+              "height": 40,
+              "top": 18.0625,
+              "right": 694.1875,
+              "bottom": 58.0625,
+              "left": 629.0625
+            }
+          },
+          {
+            "text": "Resume",
+            "href": "/resume/",
+            "current": null,
+            "rect": {
+              "x": 696.734375,
+              "y": 18.0625,
+              "width": 79.59375,
+              "height": 40,
+              "top": 18.0625,
+              "right": 776.328125,
+              "bottom": 58.0625,
+              "left": 696.734375
+            }
+          },
+          {
+            "text": "Contact",
+            "href": "/#contact",
+            "current": null,
+            "rect": {
+              "x": 778.875,
+              "y": 18.0625,
+              "width": 80.421875,
+              "height": 40,
+              "top": 18.0625,
+              "right": 859.296875,
+              "bottom": 58.0625,
+              "left": 778.875
+            }
+          },
+          {
+            "text": "Replay keyboard intro →",
+            "href": "/?replay=intro#assistant",
+            "current": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        ],
+        "headerHeight": 50.9375,
+        "hasSkipLink": true,
+        "kbState": null,
+        "kbRenderMode": null,
+        "kbCanvasRect": null,
+        "hasLenis": true,
+        "fontsLoaded": [
+          "Space Grotesk:loaded",
+          "Manrope:loaded"
+        ]
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflowX": false,
+        "navOverflow": false,
+        "headerHeight": 52.375,
+        "kbState": null,
+        "kbRenderMode": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "/resume/": {
+      "desktop": {
+        "title": "Resume | Faais K",
+        "theme": "light",
+        "motion": "full",
+        "scrollWidth": 1430,
+        "innerWidth": 1440,
+        "scrollHeight": 4541,
+        "overflowX": false,
+        "imgCount": 0,
+        "brokenImgs": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Faais K"
+          },
+          {
+            "tag": "H2",
+            "text": "Experience"
+          },
+          {
+            "tag": "H3",
+            "text": "AI Intern"
+          },
+          {
+            "tag": "H3",
+            "text": "Software Engineer Intern (MEAN Stack)"
+          },
+          {
+            "tag": "H2",
+            "text": "Selected systems"
+          },
+          {
+            "tag": "H3",
+            "text": "Hire-Steward"
+          },
+          {
+            "tag": "H3",
+            "text": "Ascent: AI Interview Simulator"
+          },
+          {
+            "tag": "H3",
+            "text": "JobGuard: Fraudulent Job Posting Classifier"
+          },
+          {
+            "tag": "H2",
+            "text": "Capabilities"
+          },
+          {
+            "tag": "H3",
+            "text": "AI, Retrieval & Evaluation"
+          },
+          {
+            "tag": "H3",
+            "text": "Backend, Security & Durability"
+          },
+          {
+            "tag": "H2",
+            "text": "Education & certifications"
+          },
+          {
+            "tag": "H2",
+            "text": "Let’s build something dependable."
+          }
+        ],
+        "svgs": 0,
+        "navLinks": [
+          {
+            "text": "Overview",
+            "href": "/",
+            "current": null,
+            "rect": {
+              "x": 478.234375,
+              "y": 18.0625,
+              "width": 86.8125,
+              "height": 40,
+              "top": 18.0625,
+              "right": 565.046875,
+              "bottom": 58.0625,
+              "left": 478.234375
+            }
+          },
+          {
+            "text": "Work",
+            "href": "/#work",
+            "current": null,
+            "rect": {
+              "x": 567.59375,
+              "y": 18.0625,
+              "width": 58.921875,
+              "height": 40,
+              "top": 18.0625,
+              "right": 626.515625,
+              "bottom": 58.0625,
+              "left": 567.59375
+            }
+          },
+          {
+            "text": "Notes",
+            "href": "/lab/",
+            "current": null,
+            "rect": {
+              "x": 629.0625,
+              "y": 18.0625,
+              "width": 65.125,
+              "height": 40,
+              "top": 18.0625,
+              "right": 694.1875,
+              "bottom": 58.0625,
+              "left": 629.0625
+            }
+          },
+          {
+            "text": "Resume",
+            "href": "/resume/",
+            "current": "page",
+            "rect": {
+              "x": 696.734375,
+              "y": 18.0625,
+              "width": 79.59375,
+              "height": 40,
+              "top": 18.0625,
+              "right": 776.328125,
+              "bottom": 58.0625,
+              "left": 696.734375
+            }
+          },
+          {
+            "text": "Contact",
+            "href": "/#contact",
+            "current": null,
+            "rect": {
+              "x": 778.875,
+              "y": 18.0625,
+              "width": 80.421875,
+              "height": 40,
+              "top": 18.0625,
+              "right": 859.296875,
+              "bottom": 58.0625,
+              "left": 778.875
+            }
+          },
+          {
+            "text": "Replay keyboard intro →",
+            "href": "/?replay=intro#assistant",
+            "current": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        ],
+        "headerHeight": 50.9375,
+        "hasSkipLink": true,
+        "kbState": null,
+        "kbRenderMode": null,
+        "kbCanvasRect": null,
+        "hasLenis": true,
+        "fontsLoaded": [
+          "Space Grotesk:loaded",
+          "Manrope:loaded"
+        ]
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflowX": false,
+        "navOverflow": false,
+        "headerHeight": 52.375,
+        "kbState": null,
+        "kbRenderMode": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "/work/hire-steward/": {
+      "desktop": {
+        "title": "Hire-Steward | Faais K",
+        "theme": "light",
+        "motion": "full",
+        "scrollWidth": 1430,
+        "innerWidth": 1440,
+        "scrollHeight": 7105,
+        "overflowX": false,
+        "imgCount": 4,
+        "brokenImgs": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Hire-Steward"
+          },
+          {
+            "tag": "H2",
+            "text": "Visuals & architecture"
+          },
+          {
+            "tag": "H2",
+            "text": "Summary & verification scope"
+          },
+          {
+            "tag": "H3",
+            "text": "Outcome"
+          },
+          {
+            "tag": "H3",
+            "text": "Verified proof"
+          },
+          {
+            "tag": "H3",
+            "text": "Honest scope note"
+          },
+          {
+            "tag": "H2",
+            "text": "How it works & engineering decisions"
+          },
+          {
+            "tag": "H3",
+            "text": "Problem & motivation"
+          },
+          {
+            "tag": "H3",
+            "text": "Implementation & core challenges"
+          },
+          {
+            "tag": "H3",
+            "text": "Alternatives & redesigns"
+          },
+          {
+            "tag": "H3",
+            "text": "Outcomes, verification & lesson"
+          },
+          {
+            "tag": "H2",
+            "text": "Execution flow & technology"
+          },
+          {
+            "tag": "H3",
+            "text": "End-to-end request pipeline"
+          },
+          {
+            "tag": "H2",
+            "text": "Additional captures"
+          },
+          {
+            "tag": "H2",
+            "text": "Next projects"
+          }
+        ],
+        "svgs": 1,
+        "navLinks": [
+          {
+            "text": "Overview",
+            "href": "/",
+            "current": null,
+            "rect": {
+              "x": 478.234375,
+              "y": 18.0625,
+              "width": 86.8125,
+              "height": 40,
+              "top": 18.0625,
+              "right": 565.046875,
+              "bottom": 58.0625,
+              "left": 478.234375
+            }
+          },
+          {
+            "text": "Work",
+            "href": "/#work",
+            "current": "page",
+            "rect": {
+              "x": 567.59375,
+              "y": 18.0625,
+              "width": 58.921875,
+              "height": 40,
+              "top": 18.0625,
+              "right": 626.515625,
+              "bottom": 58.0625,
+              "left": 567.59375
+            }
+          },
+          {
+            "text": "Notes",
+            "href": "/lab/",
+            "current": null,
+            "rect": {
+              "x": 629.0625,
+              "y": 18.0625,
+              "width": 65.125,
+              "height": 40,
+              "top": 18.0625,
+              "right": 694.1875,
+              "bottom": 58.0625,
+              "left": 629.0625
+            }
+          },
+          {
+            "text": "Resume",
+            "href": "/resume/",
+            "current": null,
+            "rect": {
+              "x": 696.734375,
+              "y": 18.0625,
+              "width": 79.59375,
+              "height": 40,
+              "top": 18.0625,
+              "right": 776.328125,
+              "bottom": 58.0625,
+              "left": 696.734375
+            }
+          },
+          {
+            "text": "Contact",
+            "href": "/#contact",
+            "current": null,
+            "rect": {
+              "x": 778.875,
+              "y": 18.0625,
+              "width": 80.421875,
+              "height": 40,
+              "top": 18.0625,
+              "right": 859.296875,
+              "bottom": 58.0625,
+              "left": 778.875
+            }
+          },
+          {
+            "text": "Replay keyboard intro →",
+            "href": "/?replay=intro#assistant",
+            "current": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        ],
+        "headerHeight": 50.9375,
+        "hasSkipLink": true,
+        "kbState": null,
+        "kbRenderMode": null,
+        "kbCanvasRect": null,
+        "hasLenis": true,
+        "fontsLoaded": [
+          "Space Grotesk:loaded",
+          "Manrope:loaded"
+        ]
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflowX": false,
+        "navOverflow": false,
+        "headerHeight": 52.375,
+        "kbState": null,
+        "kbRenderMode": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "/work/ascent/": {
+      "desktop": {
+        "title": "Ascent: AI Interview Simulator | Faais K",
+        "theme": "light",
+        "motion": "full",
+        "scrollWidth": 1430,
+        "innerWidth": 1440,
+        "scrollHeight": 6589,
+        "overflowX": false,
+        "imgCount": 2,
+        "brokenImgs": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Ascent: AI Interview Simulator"
+          },
+          {
+            "tag": "H2",
+            "text": "Visuals & architecture"
+          },
+          {
+            "tag": "H2",
+            "text": "Summary & verification scope"
+          },
+          {
+            "tag": "H3",
+            "text": "Outcome"
+          },
+          {
+            "tag": "H3",
+            "text": "Verified proof"
+          },
+          {
+            "tag": "H3",
+            "text": "Honest scope note"
+          },
+          {
+            "tag": "H2",
+            "text": "How it works & engineering decisions"
+          },
+          {
+            "tag": "H3",
+            "text": "Problem & motivation"
+          },
+          {
+            "tag": "H3",
+            "text": "Implementation & core challenges"
+          },
+          {
+            "tag": "H3",
+            "text": "Alternatives & redesigns"
+          },
+          {
+            "tag": "H3",
+            "text": "Outcomes, verification & lesson"
+          },
+          {
+            "tag": "H2",
+            "text": "Execution flow & technology"
+          },
+          {
+            "tag": "H3",
+            "text": "End-to-end request pipeline"
+          },
+          {
+            "tag": "H2",
+            "text": "Next projects"
+          },
+          {
+            "tag": "H3",
+            "text": "Hire-Steward"
+          }
+        ],
+        "svgs": 1,
+        "navLinks": [
+          {
+            "text": "Overview",
+            "href": "/",
+            "current": null,
+            "rect": {
+              "x": 478.234375,
+              "y": 18.0625,
+              "width": 86.8125,
+              "height": 40,
+              "top": 18.0625,
+              "right": 565.046875,
+              "bottom": 58.0625,
+              "left": 478.234375
+            }
+          },
+          {
+            "text": "Work",
+            "href": "/#work",
+            "current": "page",
+            "rect": {
+              "x": 567.59375,
+              "y": 18.0625,
+              "width": 58.921875,
+              "height": 40,
+              "top": 18.0625,
+              "right": 626.515625,
+              "bottom": 58.0625,
+              "left": 567.59375
+            }
+          },
+          {
+            "text": "Notes",
+            "href": "/lab/",
+            "current": null,
+            "rect": {
+              "x": 629.0625,
+              "y": 18.0625,
+              "width": 65.125,
+              "height": 40,
+              "top": 18.0625,
+              "right": 694.1875,
+              "bottom": 58.0625,
+              "left": 629.0625
+            }
+          },
+          {
+            "text": "Resume",
+            "href": "/resume/",
+            "current": null,
+            "rect": {
+              "x": 696.734375,
+              "y": 18.0625,
+              "width": 79.59375,
+              "height": 40,
+              "top": 18.0625,
+              "right": 776.328125,
+              "bottom": 58.0625,
+              "left": 696.734375
+            }
+          },
+          {
+            "text": "Contact",
+            "href": "/#contact",
+            "current": null,
+            "rect": {
+              "x": 778.875,
+              "y": 18.0625,
+              "width": 80.421875,
+              "height": 40,
+              "top": 18.0625,
+              "right": 859.296875,
+              "bottom": 58.0625,
+              "left": 778.875
+            }
+          },
+          {
+            "text": "Replay keyboard intro →",
+            "href": "/?replay=intro#assistant",
+            "current": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        ],
+        "headerHeight": 50.9375,
+        "hasSkipLink": true,
+        "kbState": null,
+        "kbRenderMode": null,
+        "kbCanvasRect": null,
+        "hasLenis": true,
+        "fontsLoaded": [
+          "Space Grotesk:loaded",
+          "Manrope:loaded"
+        ]
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflowX": false,
+        "navOverflow": false,
+        "headerHeight": 52.375,
+        "kbState": null,
+        "kbRenderMode": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "/work/fraud-classifier/": {
+      "desktop": {
+        "title": "JobGuard: Fraudulent Job Posting Classifier | Faais K",
+        "theme": "light",
+        "motion": "full",
+        "scrollWidth": 1430,
+        "innerWidth": 1440,
+        "scrollHeight": 6507,
+        "overflowX": false,
+        "imgCount": 2,
+        "brokenImgs": [],
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "JobGuard: Fraudulent Job Posting Classifier"
+          },
+          {
+            "tag": "H2",
+            "text": "Visuals & architecture"
+          },
+          {
+            "tag": "H2",
+            "text": "Summary & verification scope"
+          },
+          {
+            "tag": "H3",
+            "text": "Outcome"
+          },
+          {
+            "tag": "H3",
+            "text": "Verified proof"
+          },
+          {
+            "tag": "H3",
+            "text": "Honest scope note"
+          },
+          {
+            "tag": "H2",
+            "text": "How it works & engineering decisions"
+          },
+          {
+            "tag": "H3",
+            "text": "Problem & motivation"
+          },
+          {
+            "tag": "H3",
+            "text": "Implementation & core challenges"
+          },
+          {
+            "tag": "H3",
+            "text": "Alternatives & redesigns"
+          },
+          {
+            "tag": "H3",
+            "text": "Outcomes, verification & lesson"
+          },
+          {
+            "tag": "H2",
+            "text": "Execution flow & technology"
+          },
+          {
+            "tag": "H3",
+            "text": "End-to-end request pipeline"
+          },
+          {
+            "tag": "H2",
+            "text": "Next projects"
+          },
+          {
+            "tag": "H3",
+            "text": "Hire-Steward"
+          }
+        ],
+        "svgs": 1,
+        "navLinks": [
+          {
+            "text": "Overview",
+            "href": "/",
+            "current": null,
+            "rect": {
+              "x": 478.234375,
+              "y": 18.0625,
+              "width": 86.8125,
+              "height": 40,
+              "top": 18.0625,
+              "right": 565.046875,
+              "bottom": 58.0625,
+              "left": 478.234375
+            }
+          },
+          {
+            "text": "Work",
+            "href": "/#work",
+            "current": "page",
+            "rect": {
+              "x": 567.59375,
+              "y": 18.0625,
+              "width": 58.921875,
+              "height": 40,
+              "top": 18.0625,
+              "right": 626.515625,
+              "bottom": 58.0625,
+              "left": 567.59375
+            }
+          },
+          {
+            "text": "Notes",
+            "href": "/lab/",
+            "current": null,
+            "rect": {
+              "x": 629.0625,
+              "y": 18.0625,
+              "width": 65.125,
+              "height": 40,
+              "top": 18.0625,
+              "right": 694.1875,
+              "bottom": 58.0625,
+              "left": 629.0625
+            }
+          },
+          {
+            "text": "Resume",
+            "href": "/resume/",
+            "current": null,
+            "rect": {
+              "x": 696.734375,
+              "y": 18.0625,
+              "width": 79.59375,
+              "height": 40,
+              "top": 18.0625,
+              "right": 776.328125,
+              "bottom": 58.0625,
+              "left": 696.734375
+            }
+          },
+          {
+            "text": "Contact",
+            "href": "/#contact",
+            "current": null,
+            "rect": {
+              "x": 778.875,
+              "y": 18.0625,
+              "width": 80.421875,
+              "height": 40,
+              "top": 18.0625,
+              "right": 859.296875,
+              "bottom": 58.0625,
+              "left": 778.875
+            }
+          },
+          {
+            "text": "Replay keyboard intro →",
+            "href": "/?replay=intro#assistant",
+            "current": null,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        ],
+        "headerHeight": 50.9375,
+        "hasSkipLink": true,
+        "kbState": null,
+        "kbRenderMode": null,
+        "kbCanvasRect": null,
+        "hasLenis": true,
+        "fontsLoaded": [
+          "Space Grotesk:loaded",
+          "Manrope:loaded"
+        ]
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflowX": false,
+        "navOverflow": false,
+        "headerHeight": 52.375,
+        "kbState": null,
+        "kbRenderMode": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  },
+  "interactions": {
+    "intro": {
+      "introHidden": true,
+      "skipVisible": false,
+      "kbState": "ready",
+      "kbMode": "webgl",
+      "kbCtrlExists": true,
+      "introCharsRevealed": 0,
+      "totalIntroChars": 35
+    },
+    "settings": {
+      "openState": {
+        "expanded": "true",
+        "popHidden": false
+      },
+      "afterMotion": {
+        "motionAttr": "reduced",
+        "motionVal": "Off",
+        "lsMotion": "reduced"
+      },
+      "afterSound": {
+        "soundVal": "On",
+        "soundPressed": "true",
+        "lsSound": "on"
+      },
+      "closedHidden": true
+    },
+    "themeDark": {
+      "theme": "dark",
+      "metaColor": "#151714",
+      "lsTheme": "dark",
+      "artSrc": "https://portfolio.faais-k.workers.dev/images/hire-steward-editorial-dark-680w.webp?v=1b96441b"
+    },
+    "workAndLightbox": {
+      "archPanelHidden": false,
+      "artPanelHidden": true,
+      "lbOpen": true,
+      "lbHasSvg": true,
+      "zoomReadout": "150%",
+      "lbClosed": true,
+      "detailsOpen": true
+    },
+    "copyEmail": {
+      "btnText": "Copy email",
+      "statusText": "Copy unavailable; use faaisbinkasim@gmail.com."
+    }
+  },
+  "chatTests": {
+    "greeting": {
+      "chatActive": "true",
+      "streamState": "idle",
+      "telemetry": "Assistant guide",
+      "msgCount": 2,
+      "lastMsgState": "conversational",
+      "lastMsgText": "Hi! I am Faais K's portfolio assistant. Ask about his AI and backend projects, internship experience, engineering notes, or availability, and I will answer from verified portfolio records.",
+      "followups": [
+        "What have you built?",
+        "What's your AI experience?",
+        "How can a hiring team reach Faais?"
+      ]
+    },
+    "ragQuery": {
+      "streamState": "idle",
+      "telemetry": "Local excerpts · 6 hits",
+      "msgState": "search-only",
+      "pill": "Offline excerpt",
+      "answer": "Live model generation is unavailable right now. Here are the closest verified portfolio excerpts instead.",
+      "citeCount": 0,
+      "drawerVisible": false,
+      "drawerText": null,
+      "hasPreviewCard": true,
+      "followups": [
+        "What have you built?",
+        "Explore Selected work ↓"
+      ]
+    },
+    "dockControls": {
+      "afterOverview": {
+        "chatActive": "false",
+        "resumeHidden": false
+      },
+      "afterResume": {
+        "chatActive": "true"
+      },
+      "confirmOpen": false,
+      "afterReset": {
+        "chatActive": "false",
+        "threadChildren": 0,
+        "resumeHidden": true
+      }
+    }
+  },
+  "endpoints": {
+    "apiCallsObserved": [
+      {
+        "url": "https://portfolio.faais-k.workers.dev/api/chat",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "url": "https://portfolio.faais-k.workers.dev/api/chat",
+        "method": "POST",
+        "status": 200
+      }
+    ],
+    "/search-index.json": {
+      "status": 200,
+      "ct": "application/json",
+      "bytes": 63278,
+      "sample": "{\n  \"index_version\": \"bge-small-en-v1.5@v1\",\n  \"corpus_revision\": \"48f70ae76a68b423\",\n  \"generated_at\": \"2026-12-15T00:02:18.866Z\",\n  \"chunks\": [\n    {\n      \"chunk_id\": \"61819a189420675c\",\n      \"doc"
+    },
+    "/api/health": {
+      "status": 200,
+      "ct": "application/json; charset=utf-8",
+      "bytes": 211,
+      "sample": "{\"ok\":true,\"service\":\"portfolio\",\"ai_enabled\":true,\"index_version\":\"bge-small-en-v1.5@v1\",\"embedding_model\":\"@cf/baai/bge-small-en-v1.5\",\"chunks\":64,\"corpus_revision\":\"48f70ae76a68b423\",\"rate_limit_sa"
+    },
+    "/api/chat_POST": {
+      "status": 200,
+      "headers": {
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cache-control": "no-store",
+        "cf-ray": "a6aebd1e6917b4b0-AMS",
+        "content-encoding": "zstd",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Wed, 16 Dec 2026 15:32:14 GMT",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=w%2FpYOK2jTla%2Btmqw4%2BbsG%2FdTHwMmtwthDhAeV8dIpJ9ZxVHw4KQPfH3%2F0m9Z%2BxkmPXJJPDMUW0yGtV5OYTeakaKEztrHwbFYT%2BVsf%2FLX4bzxLJGFLPcvSgrEv%2FIu%2B8hHHzlDPs34i8sqLTbcuS53ecZ%2BNOKUiCk%2BRCgqzg%3D%3D\"}]}",
+        "server": "cloudflare",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "mode": "grounded",
+        "provider": "workers-ai",
+        "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+        "abstained": false,
+        "answer": "Hire-Steward is designed to stay grounded through explicit state transitions, consent enforcement, request validation, isolation of workspace and test databases, checksums, transactional import/export, backup and restore testing, controlled network access, and failure-aware readiness. This approach ensures that the system remains local-first and does not claim to be a multi-tenant hosted SaaS product. Additionally, the app uses same-origin checks and loopback binding as local safety boundaries, not remote authentication. The system must distinguish verified facts, missing evidence, permission, and actual execution, which is crucial for staying grounded in its development and usage.",
+        "paragraphs": [
+          {
+            "text": "Hire-Steward is designed to stay grounded through explicit state transitions, consent enforcement, request validation, isolation of workspace and test databases, checksums, transactional import/export, backup and restore testing, controlled network access, and failure-aware readiness. This approach ensures that the system remains local-first and does not claim to be a multi-tenant hosted SaaS product. Additionally, the app uses same-origin checks and loopback binding as local safety boundaries, not remote authentication. The system must distinguish verified facts, missing evidence, permission, and actual execution, which is crucial for staying grounded in its development and usage.",
+            "cite_ids": [
+              "e026186cd60ea7f6",
+              "c149b828ad98690c",
+              "1c36e4c664e0c218"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "chunk_id": "e026186cd60ea7f6",
+            "doc_id": "project-hire-steward",
+            "title": "Hire-Steward",
+            "heading_path": "Hire-Steward > Purpose and current status",
+            "route": "/work/hire-steward/",
+            "repo_url": "https://github.com/faais-k/Hire-Steward",
+            "live_url": null,
+            "excerpt": "Hire-Steward > Purpose and current status\n\nHire-Steward is Faais's independently developed local-first, single-user job-search workbench, built to learn and solve his own job-search workflow problems. It helps organize candidate evidence, discover and assess jobs, prepare materials, review submissions and track applica"
+          },
+          {
+            "chunk_id": "c149b828ad98690c",
+            "doc_id": "project-hire-steward",
+            "title": "Hire-Steward",
+            "heading_path": "Hire-Steward > Data protection and reliability",
+            "route": "/work/hire-steward/",
+            "repo_url": "https://github.com/faais-k/Hire-Steward",
+            "live_url": null,
+            "excerpt": "Hire-Steward > Data protection and reliability\n\nThe local architecture uses explicit state transitions, consent enforcement, request validation, isolation of workspace and test databases, checksums, transactional import/export, backup and restore testing, controlled network access, and failure-aware readiness. Same-ori"
+          },
+          {
+            "chunk_id": "1c36e4c664e0c218",
+            "doc_id": "note-fencing-cloud-ai",
+            "title": "Fencing cloud AI until offline rules are verified",
+            "heading_path": "Fencing cloud AI until local behavior is verified > Problem",
+            "route": "/lab/#fencing-cloud-ai-until-verified",
+            "repo_url": "https://github.com/faais-k/Hire-Steward",
+            "live_url": null,
+            "excerpt": "Fencing cloud AI until local behavior is verified > Problem\n\nHire-Steward processes personal evidence and consequential job-application material. A useful AI adapter is not sufficient to justify external dispatch or fabricated qualifications. The system must distinguish verified facts, missing evidence, permission and "
+          }
+        ],
+        "preview": {
+          "title": "Hire-Steward",
+          "route": "/work/hire-steward/",
+          "repo_url": "https://github.com/faais-k/Hire-Steward",
+          "image": "/images/hire-steward-preparation.png",
+          "imageAlt": "Hire-Steward Preparation Workspace UI showing draft tailoring, approval gate, and grounding telemetry",
+          "excerpt": "Hire-Steward > Purpose and current status\n\nHire-Steward is Faais's independently developed local-first, single-user job-search workbench, built to learn and solve his own job-search workflow problems. It helps organize candidate evidence, discover and assess jobs, prepare materials, review submissions and track applica"
+        },
+        "role_fit": null,
+        "followups": [
+          "What are the implications of this approach on the development and usage of Hire-Steward?"
+        ],
+        "usage": {
+          "prompt_tokens": 1849,
+          "completion_tokens": 195,
+          "reasoning_tokens": 0,
+          "total_tokens": 2044
+        },
+        "latency_ms": 1168,
+        "telemetry": {
+          "retrieval_ms": 2652,
+          "budget_ms": 2619,
+          "generation_ms": 1168,
+          "total_ms": 8554
+        }
+      }
+    }
+  }
+}
